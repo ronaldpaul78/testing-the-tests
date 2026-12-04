@@ -1,0 +1,27 @@
+% source: mutations.summary.by_safeguard.{threats[0], killed, non_equivalent_total, equivalent}
+% source_totals: mutations.summary.totals.{killed, non_equivalent_total, equivalent}
+\begin{tabular}{llrr}
+\toprule
+Safeguard & Representative threat & Detected & Equiv. \\
+\midrule
+Ablation correctness & Wrong RTS recursion & 10/10 & 0 \\
+Acceptance criteria & MaxDD criterion relaxed & 4/4 & 1 \\
+Conservative fills & Optimistic intrabar ordering & 2/2 & 0 \\
+Data forensics & Server time as fixed UTC+2 for all epochs & 2/2 & 0 \\
+Forward-only HMM & Forward-backward smoothing (predict\_proba) & 4/4 & 0 \\
+Next-open execution & Fills at the signal bar close & 6/6 & 0 \\
+Noise-floor statistics & Decision threshold relaxed & 11/11 & 0 \\
+One open position & Overlapping positions & 1/1 & 0 \\
+Purged validation & Train overlaps test labels & 7/7 & 0 \\
+Realistic costs & Exit without spread or slippage & 15/15 & 0 \\
+Risk controls & Kill-switch state lost on restart & 7/7 & 0 \\
+Sealed hold-out & Hold-out data accepted & 3/3 & 0 \\
+Signal specification & Volatility not annualised & 4/4 & 0 \\
+Tax asymmetry & Shorts pay withheld dividend & 1/1 & 0 \\
+Trial registry and DSR & DSR ignores previous trials & 4/4 & 0 \\
+Truncation invariance & Hurst uses future prices & 13/13 & 0 \\
+Time-zone sessions & Rollover at fixed UTC hour & 4/4 & 0 \\
+\midrule
+Total & All catalogued leakage/cost threats & 98/98 & 1 \\
+\bottomrule
+\end{tabular}

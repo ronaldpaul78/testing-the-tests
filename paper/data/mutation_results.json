@@ -1,0 +1,1866 @@
+{
+  "meta": {
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.34.237.2"
+    },
+    "catalogue_file": "paper/mutations/catalogue.json",
+    "catalogue_schema_version": "1.0",
+    "catalogue_sha256": "53595fa45ddad01ae5e76a4e3860a3c8c2639f7e378d444849ffd668853dea89",
+    "generated_at": "2026-11-30T23:07:54.522391+00:00",
+    "git_commit": "18f71f9b2c2f26806860c4c9454d6488da77cf8c",
+    "n_mutants": 99,
+    "only": null,
+    "schema_version": "1.0",
+    "versions": {
+      "hmmlearn": "0.3.3",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "pytest": "9.2.0",
+      "python": "3.13.0",
+      "scikit_learn": "1.9.1"
+    },
+    "wall_time_s": 2008.489
+  },
+  "mutants": [
+    {
+      "duration_s": 5.137,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_cv.py::test_kfold_never_trains_on_overlapping_labels",
+      "id": "cv.sin_purga",
+      "module": "gold_quant_bot/models/cv.py",
+      "origin": "historical",
+      "safeguard": "purged_cv",
+      "status": "killed",
+      "threat": "train overlaps test labels"
+    },
+    {
+      "duration_s": 5.054,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_cv.py::test_kfold_embargo_after_test_block",
+      "id": "cv.sin_embargo",
+      "module": "gold_quant_bot/models/cv.py",
+      "origin": "historical",
+      "safeguard": "purged_cv",
+      "status": "killed",
+      "threat": "no post-test embargo"
+    },
+    {
+      "duration_s": 4.972,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_cv.py::test_walk_forward_trains_only_on_resolved_past_labels",
+      "id": "cv.wf_sin_embargo",
+      "module": "gold_quant_bot/models/cv.py",
+      "origin": "historical",
+      "safeguard": "purged_cv",
+      "status": "killed",
+      "threat": "walk-forward without embargo"
+    },
+    {
+      "duration_s": 5.027,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_cv.py::test_walk_forward_trains_only_on_resolved_past_labels",
+      "id": "cv.wf_usa_t0",
+      "module": "gold_quant_bot/models/cv.py",
+      "origin": "historical",
+      "safeguard": "purged_cv",
+      "status": "killed",
+      "threat": "train labels not yet resolved"
+    },
+    {
+      "duration_s": 14.953,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_regime.py::test_filter_is_causal_under_truncation",
+      "id": "regime.suavizado_hmmlearn",
+      "module": "gold_quant_bot/models/regime.py",
+      "origin": "historical",
+      "safeguard": "forward_only_hmm",
+      "status": "killed",
+      "threat": "forward-backward smoothing (predict_proba)"
+    },
+    {
+      "duration_s": 14.788,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_regime.py::test_states_are_ordered_by_volatility",
+      "id": "regime.sin_orden_canonico",
+      "module": "gold_quant_bot/models/regime.py",
+      "origin": "historical",
+      "safeguard": "forward_only_hmm",
+      "status": "killed",
+      "threat": "state labels switch between windows"
+    },
+    {
+      "duration_s": 15.307,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_regime.py::test_filter_is_causal_under_truncation",
+      "id": "regime.escala_con_datos_nuevos",
+      "module": "gold_quant_bot/models/regime.py",
+      "origin": "historical",
+      "safeguard": "forward_only_hmm",
+      "status": "killed",
+      "threat": "scaling with out-of-sample statistics"
+    },
+    {
+      "duration_s": 16.106,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_regime.py::test_hurst_is_causal_and_needs_full_window",
+      "id": "regime.hurst_futuro",
+      "module": "gold_quant_bot/models/regime.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "Hurst uses future prices"
+    },
+    {
+      "duration_s": 13.459,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_meta_model.py::test_no_fake_skill_on_pure_noise",
+      "id": "meta.entrena_con_test",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "origin": "historical",
+      "safeguard": "purged_cv",
+      "status": "killed",
+      "threat": "model trained on its own test block"
+    },
+    {
+      "duration_s": 14.522,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_meta_model.py::test_model_is_trained_only_on_purged_and_embargoed_events",
+      "id": "meta.sin_purga_ni_embargo",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "origin": "historical",
+      "safeguard": "purged_cv",
+      "status": "killed",
+      "threat": "splitter's purge bypassed"
+    },
+    {
+      "duration_s": 15.808,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_meta_model.py::test_regime_hook_fits_only_on_past_returns",
+      "id": "meta.hmm_con_toda_la_serie",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "origin": "historical",
+      "safeguard": "forward_only_hmm",
+      "status": "killed",
+      "threat": "HMM fitted with future data"
+    },
+    {
+      "duration_s": 14.025,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_meta_model.py::test_fold_features_hook_only_sees_resolved_training_events",
+      "id": "meta.hook_recibe_test",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "origin": "historical",
+      "safeguard": "purged_cv",
+      "status": "killed",
+      "threat": "fold features fitted on test events"
+    },
+    {
+      "duration_s": 4.365,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_executes_at_next_open_not_signal_close",
+      "id": "engine.entra_al_close_de_la_senal",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "note": "Patr\u00f3n adaptado al c\u00f3digo actual (slippage por vela tras a\u00f1adir slippage_bps); misma mutaci\u00f3n.",
+      "origin": "historical",
+      "safeguard": "next_open_execution",
+      "status": "killed",
+      "threat": "fills at the signal bar close"
+    },
+    {
+      "duration_s": 4.426,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_same_bar_touching_both_is_a_stop",
+      "id": "engine.tp_antes_que_sl",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "conservative_fills",
+      "status": "killed",
+      "threat": "optimistic intrabar ordering"
+    },
+    {
+      "duration_s": 4.249,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_executes_at_next_open_not_signal_close",
+      "id": "engine.salida_sin_spread",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "note": "Patr\u00f3n adaptado al c\u00f3digo actual (slippage por vela tras a\u00f1adir slippage_bps); misma mutaci\u00f3n.",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "exit without spread or slippage"
+    },
+    {
+      "duration_s": 4.388,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_rollover_widens_spread_following_new_york_dst",
+      "id": "engine.rollover_utc_fijo",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "zoneinfo_sessions",
+      "status": "killed",
+      "threat": "rollover at fixed UTC hour"
+    },
+    {
+      "duration_s": 4.647,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_no_overlapping_positions_and_reentry_after_exit",
+      "id": "engine.posiciones_solapadas",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "one_position",
+      "status": "killed",
+      "threat": "overlapping positions"
+    },
+    {
+      "duration_s": 4.551,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_uses_real_spread_from_data_when_available",
+      "id": "engine.spread_de_la_misma_vela",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "uses the bar's own closing spread"
+    },
+    {
+      "duration_s": 4.474,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_same_bar_touching_both_is_a_stop",
+      "id": "engine.stop_sin_slippage",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "note": "Patr\u00f3n adaptado al c\u00f3digo actual (slippage por vela tras a\u00f1adir slippage_bps); misma mutaci\u00f3n.",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "stop fills without slippage"
+    },
+    {
+      "duration_s": 4.847,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_daily_swap_with_triple_wednesday",
+      "id": "engine.sin_triple",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "no triple swap day"
+    },
+    {
+      "duration_s": 5.063,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_weekend_is_one_night_and_short_uses_its_own_rate",
+      "id": "engine.cobra_fin_de_semana",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "swap charged on weekends"
+    },
+    {
+      "duration_s": 5.301,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_weekend_is_one_night_and_short_uses_its_own_rate",
+      "id": "engine.corto_con_tasa_larga",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "short swap at long rate"
+    },
+    {
+      "duration_s": 5.254,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_weekend_is_one_night_and_short_uses_its_own_rate",
+      "id": "engine.dia_a_medianoche_utc",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "historical",
+      "safeguard": "zoneinfo_sessions",
+      "status": "killed",
+      "threat": "broker day at UTC midnight"
+    },
+    {
+      "duration_s": 6.017,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_risk.py::test_kill_switch_resets_at_new_york_close_with_dst",
+      "id": "risk.dia_en_utc_medianoche",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "zoneinfo_sessions",
+      "status": "killed",
+      "threat": "kill-switch day at UTC midnight"
+    },
+    {
+      "duration_s": 6.063,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_risk.py::test_kill_switch_survives_restart",
+      "id": "risk.sin_persistencia",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "risk_controls",
+      "status": "killed",
+      "threat": "kill-switch state lost on restart"
+    },
+    {
+      "duration_s": 6.225,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "gold_quant_bot.execution.risk_manager:risk_manager.py:174 Estado del Kill Switch ilegible (Expecting property name enclosed in double quotes: line 1 column 2 (char 1)): bloqueo preventivo",
+      "id": "risk.estado_corrupto_permite",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "risk_controls",
+      "status": "killed",
+      "threat": "corrupt state fails open"
+    },
+    {
+      "duration_s": 5.881,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_risk.py::test_trailing_stop_only_tightens_long",
+      "id": "risk.trailing_afloja",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "risk_controls",
+      "status": "killed",
+      "threat": "trailing stop loosens"
+    },
+    {
+      "duration_s": 5.577,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_risk.py::test_size_risks_at_most_one_percent",
+      "id": "risk.sin_colchon_de_costos",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "risk_controls",
+      "status": "killed",
+      "threat": "position size ignores costs"
+    },
+    {
+      "duration_s": 6.086,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_risk.py::test_kill_switch_triggers_at_three_percent_once",
+      "id": "risk.umbral_estricto",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "risk_controls",
+      "status": "killed",
+      "threat": "kill-switch threshold off by epsilon"
+    },
+    {
+      "duration_s": 6.151,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_risk.py::test_kill_switch_triggers_at_three_percent_once",
+      "id": "risk.close_all_repetido",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "risk_controls",
+      "status": "killed",
+      "threat": "close-all order sent repeatedly"
+    },
+    {
+      "duration_s": 6.006,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_risk.py::test_size_never_exceeds_risk_budget_property",
+      "id": "risk.sin_tope_apalancamiento",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "origin": "historical",
+      "safeguard": "risk_controls",
+      "status": "killed",
+      "threat": "no leverage cap"
+    },
+    {
+      "duration_s": 22.027,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_end_to_end_and_no_fake_skill_on_random_walk",
+      "id": "run.primario_mira_vela_siguiente",
+      "module": "gold_quant_bot/experiments/run.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "primary side from future velocity"
+    },
+    {
+      "duration_s": 18.3,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_holdout_seal_is_fixed_once_created",
+      "id": "holdout.no_se_aplica",
+      "module": "gold_quant_bot/experiments/holdout.py",
+      "origin": "historical",
+      "safeguard": "sealed_holdout",
+      "status": "killed",
+      "threat": "hold-out data accepted"
+    },
+    {
+      "duration_s": 18.71,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_corrupt_seal_is_never_regenerated",
+      "id": "holdout.sello_corrupto_se_regenera",
+      "module": "gold_quant_bot/experiments/holdout.py",
+      "origin": "historical",
+      "safeguard": "sealed_holdout",
+      "status": "killed",
+      "threat": "corrupt seal silently regenerated"
+    },
+    {
+      "duration_s": 31.105,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_log_accumulates_trials_and_feeds_dsr",
+      "id": "run.ensayos_no_se_cuentan",
+      "module": "gold_quant_bot/experiments/run.py",
+      "origin": "historical",
+      "safeguard": "trial_registry_dsr",
+      "status": "killed",
+      "threat": "DSR ignores previous trials"
+    },
+    {
+      "duration_s": 15.848,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_cusum_fires_on_accumulated_move_and_resets",
+      "id": "events.cusum_sin_reinicio",
+      "module": "gold_quant_bot/models/events.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "CUSUM not reset after an event"
+    },
+    {
+      "duration_s": 16.891,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_cusum_ignores_future_threshold_values",
+      "id": "events.cusum_umbral_futuro",
+      "module": "gold_quant_bot/models/events.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "CUSUM threshold from the future"
+    },
+    {
+      "duration_s": 81.177,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_hurst_filter_keeps_only_persistent_events_using_past_data",
+      "id": "run.hurst_futuro",
+      "module": "gold_quant_bot/experiments/run.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "Hurst filter reads future values"
+    },
+    {
+      "duration_s": 10.784,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_mt5_history.py::test_weekly_open_maps_to_new_york_17h_in_summer_and_winter",
+      "id": "mt5.utc_mas_2_fijo",
+      "module": "gold_quant_bot/data/mt5_history.py",
+      "note": "Patr\u00f3n adaptado: el m\u00f3dulo se reescribi\u00f3 con la regla por \u00e9poca; misma mutaci\u00f3n (UTC+2 fijo en toda la muestra).",
+      "origin": "historical",
+      "safeguard": "data_forensics",
+      "status": "killed",
+      "threat": "server time as fixed UTC+2 for all epochs"
+    },
+    {
+      "duration_s": 11.538,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_mt5_history.py::test_gold_weekly_open_is_sunday_18h_new_york_in_both_eras[2019-07-08 00:00-2019-07-07 22:00]",
+      "id": "mt5.sin_regla_por_epoca",
+      "module": "gold_quant_bot/data/mt5_history.py",
+      "origin": "paper",
+      "safeguard": "data_forensics",
+      "status": "killed",
+      "threat": "New York + 7 h applied before April 2021"
+    },
+    {
+      "duration_s": 7.957,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_positions.py::test_gap_before_execution_belongs_to_previous_position",
+      "id": "positions.salto_con_posicion_nueva",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "origin": "historical",
+      "safeguard": "next_open_execution",
+      "status": "killed",
+      "threat": "overnight gap credited to the new position"
+    },
+    {
+      "duration_s": 11.324,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_positions.py::test_buy_and_hold_without_costs",
+      "id": "positions.costo_en_cada_vela",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "cost charged every bar"
+    },
+    {
+      "duration_s": 11.3,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_positions.py::test_overnight_swap_with_triple_wednesday_long_and_short",
+      "id": "positions.sin_triple",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "no triple swap day"
+    },
+    {
+      "duration_s": 11.779,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_positions.py::test_weekend_counts_one_night",
+      "id": "positions.fin_de_semana_cobrado",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "swap charged on weekends"
+    },
+    {
+      "duration_s": 17.961,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_positions.py::test_reopen_multiplier_also_applies_to_legacy_summer_daily_bars",
+      "id": "positions.sin_multiplicador_reapertura",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "no reopen spread multiplier"
+    },
+    {
+      "duration_s": 16.935,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_positions.py::test_overnight_swap_with_triple_wednesday_long_and_short",
+      "id": "positions.swap_con_tasa_larga_siempre",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "short swap at long rate"
+    },
+    {
+      "duration_s": 16.119,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_positions.py::test_nan_target_keeps_the_previous_decision",
+      "id": "positions.nan_cierra_posicion",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "origin": "historical",
+      "safeguard": "next_open_execution",
+      "status": "killed",
+      "threat": "missing target closes the position"
+    },
+    {
+      "duration_s": 19.069,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_portfolio.py::test_single_asset_executes_at_next_open_and_gap_belongs_to_old_position",
+      "id": "portfolio.ejecuta_en_la_sesion_de_decision",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "origin": "historical",
+      "safeguard": "next_open_execution",
+      "status": "killed",
+      "threat": "executes at the decision session"
+    },
+    {
+      "duration_s": 18.921,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_portfolio.py::test_distributions_long_net_of_withholding_short_pays_in_full",
+      "id": "portfolio.corto_cobra_dividendo_al_70",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "origin": "historical",
+      "safeguard": "tax_asymmetry",
+      "status": "killed",
+      "threat": "shorts pay withheld dividend"
+    },
+    {
+      "duration_s": 19.183,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_portfolio.py::test_borrow_fee_accrues_calendar_days_on_short_notional",
+      "id": "portfolio.prestamo_sin_dias_naturales",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "borrow per session not per calendar day"
+    },
+    {
+      "duration_s": 15.185,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_portfolio.py::test_long_positions_pay_no_borrow",
+      "id": "portfolio.prestamo_tambien_en_largos",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "borrow charged on longs"
+    },
+    {
+      "duration_s": 14.92,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_portfolio.py::test_two_assets_and_trading_cost_on_traded_notional",
+      "id": "portfolio.costo_no_descontado",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "trading fee not deducted"
+    },
+    {
+      "duration_s": 13.973,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_portfolio.py::test_integer_shares_round_toward_zero",
+      "id": "portfolio.redondeo_hacia_arriba",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "note": "Solo act\u00faa con fractional=False.",
+      "origin": "historical",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "units rounded up"
+    },
+    {
+      "duration_s": 10.932,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_portfolio.py::test_single_asset_executes_at_next_open_and_gap_belongs_to_old_position",
+      "id": "portfolio.nan_cierra_posicion",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "origin": "historical",
+      "safeguard": "next_open_execution",
+      "status": "killed",
+      "threat": "missing target closes the position"
+    },
+    {
+      "duration_s": 9.296,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_tsmom.py::test_momentum_counts_only_valid_sessions",
+      "id": "tsmom.momentum_mira_al_futuro",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "momentum from future prices"
+    },
+    {
+      "duration_s": 9.622,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_tsmom.py::test_ewma_volatility_formula_is_pinned",
+      "id": "tsmom.volatilidad_sin_anualizar",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "origin": "historical",
+      "safeguard": "signal_spec",
+      "status": "killed",
+      "threat": "volatility not annualised"
+    },
+    {
+      "duration_s": 9.286,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_tsmom.py::test_weight_formula_sign_cap_and_division_by_n",
+      "id": "tsmom.sin_dividir_por_n",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "origin": "historical",
+      "safeguard": "signal_spec",
+      "status": "killed",
+      "threat": "weights not divided by N"
+    },
+    {
+      "duration_s": 8.856,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_tsmom.py::test_low_volatility_asset_is_capped_at_max_weight",
+      "id": "tsmom.sin_tope_de_peso",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "origin": "historical",
+      "safeguard": "signal_spec",
+      "status": "killed",
+      "threat": "no per-asset weight cap"
+    },
+    {
+      "duration_s": 8.718,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_tsmom.py::test_monthly_flags_mark_first_session_of_each_month",
+      "id": "tsmom.rebalanceo_ultimo_dia_con_futuro",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "origin": "historical",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "rebalance flag uses next session"
+    },
+    {
+      "duration_s": 9.155,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_tsmom.py::test_warmup_gives_zero_weights_and_long_only_is_always_positive",
+      "id": "tsmom.siempre_larga_ignorada",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "origin": "historical",
+      "safeguard": "signal_spec",
+      "status": "killed",
+      "threat": "long-only baseline ignored"
+    },
+    {
+      "duration_s": 9.187,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_criteria.py::test_dsr_uses_trial_count_and_variance",
+      "id": "criteria.dsr_sin_penalizacion",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "origin": "historical",
+      "safeguard": "trial_registry_dsr",
+      "status": "killed",
+      "threat": "DSR without trial penalty"
+    },
+    {
+      "duration_s": 9.731,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_criteria.py::test_each_criterion_can_fail_on_its_own",
+      "id": "criteria.maxdd_sin_reduccion",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "origin": "historical",
+      "safeguard": "acceptance_criteria",
+      "status": "killed",
+      "threat": "MaxDD criterion relaxed"
+    },
+    {
+      "duration_s": 9.419,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_criteria.py::test_each_criterion_can_fail_on_its_own",
+      "id": "criteria.calmar_sin_multiplo",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "origin": "historical",
+      "safeguard": "acceptance_criteria",
+      "status": "killed",
+      "threat": "Calmar criterion relaxed"
+    },
+    {
+      "duration_s": 7.704,
+      "exit_code": 0,
+      "expected": "equivalent",
+      "first_failed_test": null,
+      "id": "criteria.regla_cagr_negativa_omitida",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "note": "Mutante equivalente documentado en el c\u00f3digo: con CAGR de la l\u00ednea base <= 0 ambas ramas exigen lo mismo.",
+      "origin": "historical",
+      "safeguard": "acceptance_criteria",
+      "status": "equivalent_confirmed",
+      "threat": "negative-baseline CAGR rule skipped"
+    },
+    {
+      "duration_s": 9.236,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_criteria.py::test_sensitivity_requires_positive_canonical_sharpe",
+      "id": "criteria.sensibilidad_vacia_aprueba",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "origin": "historical",
+      "safeguard": "acceptance_criteria",
+      "status": "killed",
+      "threat": "empty sensitivity passes"
+    },
+    {
+      "duration_s": 8.808,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_criteria.py::test_negative_years_reduce_the_positive_fraction",
+      "id": "criteria.anios_con_cero_cuentan",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "origin": "historical",
+      "safeguard": "acceptance_criteria",
+      "status": "killed",
+      "threat": "flat years counted as positive"
+    },
+    {
+      "duration_s": 264.813,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_rts_exact_against_batch_normal_equations[0.0001-0.01-False]",
+      "id": "ablation.rts_usa_filtrado_siguiente",
+      "module": "gold_quant_bot/paper/leaky.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "wrong RTS recursion"
+    },
+    {
+      "duration_s": 265.001,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_rts_exact_against_batch_normal_equations[0.0001-0.01-False]",
+      "id": "ablation.rts_ganancia_transpuesta",
+      "module": "gold_quant_bot/paper/leaky.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "wrong RTS gain"
+    },
+    {
+      "duration_s": 26.271,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_hmm_smooth_matches_last_step_and_fails_truncation",
+      "id": "ablation.hi_fuga_es_filtro",
+      "module": "gold_quant_bot/paper/leaky.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "leaky HMM lever is actually causal"
+    },
+    {
+      "duration_s": 266.133,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_build_ablation_features_kf_dist_atr_and_safe_equivalence",
+      "id": "ablation.dist_atr_con_nivel_filtrado",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "leaky kf_dist_atr formula broken"
+    },
+    {
+      "duration_s": 65.489,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_ablation_matrix_order_and_exactly_11_backtests",
+      "id": "ablation.sin_recorte_ventana",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "evaluation window not fixed"
+    },
+    {
+      "duration_s": 242.221,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_cv_leaky_with_hf_safe_ignores_future_returns_before_test_start",
+      "id": "ablation.cv_fuga_hf_seguro_ve_futuro",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "safe HMM fit sees future under leaky CV"
+    },
+    {
+      "duration_s": 27.699,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_ablation_matrix_order_and_exactly_11_backtests",
+      "id": "ablation.loo_sin_C",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "leave-one-out row missing"
+    },
+    {
+      "duration_s": 211.724,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_verify_r6_reproduction_rejects_perturbations_and_nan_mismatches",
+      "id": "ablation.r6_siempre_ok",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "reproduction check always passes"
+    },
+    {
+      "duration_s": 26.857,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_all_safe_variant_matches_run_experiment_exactly",
+      "id": "ablation.dsr_sin_ensayos_previos",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "trial_registry_dsr",
+      "status": "killed",
+      "threat": "ablation DSR ignores trials 1-3"
+    },
+    {
+      "duration_s": 211.004,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_verify_r6_reproduction_rejects_perturbations_and_nan_mismatches",
+      "id": "ablation.nan_vs_numero_aprueba",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "NaN accepted as a match"
+    },
+    {
+      "duration_s": 221.215,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_ablation.py::test_lever_c_leaky_uses_data_spread_and_requires_column",
+      "id": "ablation.costo_fuga_ignorado",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "origin": "review",
+      "safeguard": "ablation_correctness",
+      "status": "killed",
+      "threat": "cost lever has no effect"
+    },
+    {
+      "duration_s": 154.263,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_paired_difference_and_exact_sign_test",
+      "id": "noise.umbral_17",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "decision threshold relaxed"
+    },
+    {
+      "duration_s": 153.401,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_paired_difference_and_exact_sign_test",
+      "id": "noise.p_unilateral",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "one-sided p-value"
+    },
+    {
+      "duration_s": 151.672,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_paired_difference_and_exact_sign_test",
+      "id": "noise.empates_positivos",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "ties counted as positive"
+    },
+    {
+      "duration_s": 152.451,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_summarize_series_exact_hand_calculated_and_quantile_method",
+      "id": "noise.std_ddof0",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "population standard deviation"
+    },
+    {
+      "duration_s": 85.389,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_seed_reaches_hmm_and_lightgbm_with_only_meta_seed_changed",
+      "id": "noise.semilla_ignorada",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "seed not applied"
+    },
+    {
+      "duration_s": 281.654,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_parallel_jobs_1_matches_jobs_2_deterministically",
+      "id": "noise.worker_ignora_semilla",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "parallel worker ignores seed"
+    },
+    {
+      "duration_s": 155.205,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_summarize_noise_floor_delta_sign_r0_vs_r6",
+      "id": "noise.delta_invertida",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "paired difference sign inverted"
+    },
+    {
+      "duration_s": 157.031,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_paired_difference_and_exact_sign_test",
+      "id": "noise.percentil_sin_medio",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "percentile rank without mid-rank"
+    },
+    {
+      "duration_s": 156.015,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_summarize_series_exact_hand_calculated_and_quantile_method",
+      "id": "noise.cuantil_nearest",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "quantile method changed"
+    },
+    {
+      "duration_s": 194.618,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_block1_tampering_aborts_without_writing",
+      "id": "noise.sin_control_semilla0",
+      "module": "paper/scripts/run_ablation_noise.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "seed-0 consistency check skipped"
+    },
+    {
+      "duration_s": 122.691,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_paper_noise_floor.py::test_summarize_noise_floor_rejects_r5_not_equal_r6",
+      "id": "noise.r5_sin_control",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "origin": "review",
+      "safeguard": "noise_floor_correctness",
+      "status": "killed",
+      "threat": "R5 identity check skipped"
+    },
+    {
+      "duration_s": 17.845,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_no_leakage.py::test_feature_is_causal[kalman_trend]",
+      "id": "kalman.innovacion_con_dato_siguiente",
+      "module": "gold_quant_bot/features/kalman.py",
+      "origin": "paper",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "Kalman update uses y[t+1]"
+    },
+    {
+      "duration_s": 18.706,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_no_leakage.py::test_feature_is_causal[pipeline_with_dxy]",
+      "id": "pipeline.momentum_centrado",
+      "module": "gold_quant_bot/features/pipeline.py",
+      "origin": "paper",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "centred rolling window"
+    },
+    {
+      "duration_s": 14.569,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_no_leakage.py::test_feature_is_causal[atr_14]",
+      "id": "volatility.atr_con_cierre_siguiente",
+      "module": "gold_quant_bot/features/volatility.py",
+      "note": "Sobrevivi\u00f3 a la prueba de truncamiento con 9 cortes fijos (en esos cortes el cierre siguiente ca\u00eda dentro del rango de la vela); detectado tras densificar CUT_POINTS en tests/test_no_leakage.py.",
+      "origin": "paper",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "true range uses next close"
+    },
+    {
+      "duration_s": 3.803,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_labeling.py::test_take_profit_long_enters_next_open",
+      "id": "labeling.entrada_al_close_del_evento",
+      "module": "gold_quant_bot/models/labeling.py",
+      "origin": "paper",
+      "safeguard": "next_open_execution",
+      "status": "killed",
+      "threat": "label entry at the event close"
+    },
+    {
+      "duration_s": 3.706,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_labeling.py::test_same_bar_touching_both_barriers_counts_as_stop",
+      "id": "labeling.tp_antes_que_sl",
+      "module": "gold_quant_bot/models/labeling.py",
+      "origin": "paper",
+      "safeguard": "conservative_fills",
+      "status": "killed",
+      "threat": "optimistic barrier ordering in labels"
+    },
+    {
+      "duration_s": 6.192,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_data_and_sessions.py::test_broker_trading_day_boundary",
+      "id": "sessions.dia_broker_utc_fijo",
+      "module": "gold_quant_bot/features/sessions.py",
+      "origin": "paper",
+      "safeguard": "zoneinfo_sessions",
+      "status": "killed",
+      "threat": "broker day at fixed UTC hour"
+    },
+    {
+      "duration_s": 11.735,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_data_and_sessions.py::test_align_never_uses_future_and_respects_limit",
+      "id": "synchronizer.asof_mas_cercano",
+      "module": "gold_quant_bot/data/synchronizer.py",
+      "origin": "paper",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "auxiliary data aligned to nearest (future) bar"
+    },
+    {
+      "duration_s": 11.871,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_total_return_yahoo.py::test_dividend_is_added_on_its_ex_date",
+      "id": "total_return.dividendo_adelantado",
+      "module": "gold_quant_bot/data/total_return.py",
+      "origin": "paper",
+      "safeguard": "truncation_invariance",
+      "status": "killed",
+      "threat": "dividend credited one session early"
+    },
+    {
+      "duration_s": 6.958,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_metrics.py::test_psr_hand_calculation_and_dsr_monotonicity",
+      "id": "metrics.dsr_sin_deflactar",
+      "module": "gold_quant_bot/backtest/metrics.py",
+      "origin": "paper",
+      "safeguard": "trial_registry_dsr",
+      "status": "killed",
+      "threat": "expected max Sharpe set to zero"
+    },
+    {
+      "duration_s": 4.733,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_backtest.py::test_execution_cost_vertical_exit_pays_both_sides",
+      "id": "engine.costo_ejecucion_sin_medio_salida",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "origin": "paper",
+      "safeguard": "realistic_costs",
+      "status": "killed",
+      "threat": "execution cost ignores the exit spread"
+    },
+    {
+      "duration_s": 44.119,
+      "exit_code": 1,
+      "expected": "killed",
+      "first_failed_test": "tests/test_experiments.py::test_research_slice_strict_mode_drops_bar_straddling_the_seal",
+      "id": "holdout.estricto_filtra_por_apertura",
+      "module": "gold_quant_bot/experiments/holdout.py",
+      "origin": "paper",
+      "safeguard": "sealed_holdout",
+      "status": "killed",
+      "threat": "strict slice admits the bar straddling the seal"
+    }
+  ],
+  "summary": {
+    "by_module": {
+      "gold_quant_bot/backtest/engine.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 12,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 12
+      },
+      "gold_quant_bot/backtest/metrics.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      },
+      "gold_quant_bot/backtest/portfolio.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 7,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 7
+      },
+      "gold_quant_bot/backtest/positions.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 7,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 7
+      },
+      "gold_quant_bot/data/mt5_history.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 2,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 2
+      },
+      "gold_quant_bot/data/synchronizer.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      },
+      "gold_quant_bot/data/total_return.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      },
+      "gold_quant_bot/execution/risk_manager.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 8,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 8
+      },
+      "gold_quant_bot/experiments/criteria.py": {
+        "equivalent": 1,
+        "error": 0,
+        "killed": 5,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 6
+      },
+      "gold_quant_bot/experiments/holdout.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 3,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 3
+      },
+      "gold_quant_bot/experiments/run.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 3,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 3
+      },
+      "gold_quant_bot/features/kalman.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      },
+      "gold_quant_bot/features/pipeline.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      },
+      "gold_quant_bot/features/sessions.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      },
+      "gold_quant_bot/features/volatility.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      },
+      "gold_quant_bot/models/cv.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 4
+      },
+      "gold_quant_bot/models/events.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 2,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 2
+      },
+      "gold_quant_bot/models/labeling.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 2,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 2
+      },
+      "gold_quant_bot/models/meta_model.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 4
+      },
+      "gold_quant_bot/models/regime.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 4
+      },
+      "gold_quant_bot/paper/ablation.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 8,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 8
+      },
+      "gold_quant_bot/paper/leaky.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 3,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 3
+      },
+      "gold_quant_bot/paper/noise_floor.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 10,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 10
+      },
+      "gold_quant_bot/strategies/tsmom.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 6,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 6
+      },
+      "paper/scripts/run_ablation_noise.py": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 1
+      }
+    },
+    "by_origin": {
+      "historical": {
+        "equivalent": 1,
+        "error": 0,
+        "killed": 64,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 65
+      },
+      "paper": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 12,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 12
+      },
+      "review": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 22,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 22
+      }
+    },
+    "by_safeguard": {
+      "ablation_correctness": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 10,
+        "modules": [
+          "gold_quant_bot/paper/ablation.py",
+          "gold_quant_bot/paper/leaky.py"
+        ],
+        "non_equivalent_total": 10,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "wrong RTS recursion",
+          "wrong RTS gain",
+          "leaky HMM lever is actually causal",
+          "leaky kf_dist_atr formula broken",
+          "evaluation window not fixed",
+          "safe HMM fit sees future under leaky CV",
+          "leave-one-out row missing",
+          "reproduction check always passes",
+          "NaN accepted as a match",
+          "cost lever has no effect"
+        ],
+        "timeout": 0,
+        "total": 10
+      },
+      "acceptance_criteria": {
+        "equivalent": 1,
+        "error": 0,
+        "killed": 4,
+        "modules": [
+          "gold_quant_bot/experiments/criteria.py"
+        ],
+        "non_equivalent_total": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "MaxDD criterion relaxed",
+          "Calmar criterion relaxed",
+          "negative-baseline CAGR rule skipped",
+          "empty sensitivity passes",
+          "flat years counted as positive"
+        ],
+        "timeout": 0,
+        "total": 5
+      },
+      "conservative_fills": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 2,
+        "modules": [
+          "gold_quant_bot/backtest/engine.py",
+          "gold_quant_bot/models/labeling.py"
+        ],
+        "non_equivalent_total": 2,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "optimistic intrabar ordering",
+          "optimistic barrier ordering in labels"
+        ],
+        "timeout": 0,
+        "total": 2
+      },
+      "data_forensics": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 2,
+        "modules": [
+          "gold_quant_bot/data/mt5_history.py"
+        ],
+        "non_equivalent_total": 2,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "server time as fixed UTC+2 for all epochs",
+          "New York + 7 h applied before April 2021"
+        ],
+        "timeout": 0,
+        "total": 2
+      },
+      "forward_only_hmm": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 4,
+        "modules": [
+          "gold_quant_bot/models/meta_model.py",
+          "gold_quant_bot/models/regime.py"
+        ],
+        "non_equivalent_total": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "forward-backward smoothing (predict_proba)",
+          "state labels switch between windows",
+          "scaling with out-of-sample statistics",
+          "HMM fitted with future data"
+        ],
+        "timeout": 0,
+        "total": 4
+      },
+      "next_open_execution": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 6,
+        "modules": [
+          "gold_quant_bot/backtest/engine.py",
+          "gold_quant_bot/backtest/portfolio.py",
+          "gold_quant_bot/backtest/positions.py",
+          "gold_quant_bot/models/labeling.py"
+        ],
+        "non_equivalent_total": 6,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "fills at the signal bar close",
+          "overnight gap credited to the new position",
+          "missing target closes the position",
+          "executes at the decision session",
+          "label entry at the event close"
+        ],
+        "timeout": 0,
+        "total": 6
+      },
+      "noise_floor_correctness": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 11,
+        "modules": [
+          "gold_quant_bot/paper/noise_floor.py",
+          "paper/scripts/run_ablation_noise.py"
+        ],
+        "non_equivalent_total": 11,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "decision threshold relaxed",
+          "one-sided p-value",
+          "ties counted as positive",
+          "population standard deviation",
+          "seed not applied",
+          "parallel worker ignores seed",
+          "paired difference sign inverted",
+          "percentile rank without mid-rank",
+          "quantile method changed",
+          "seed-0 consistency check skipped",
+          "R5 identity check skipped"
+        ],
+        "timeout": 0,
+        "total": 11
+      },
+      "one_position": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "modules": [
+          "gold_quant_bot/backtest/engine.py"
+        ],
+        "non_equivalent_total": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "overlapping positions"
+        ],
+        "timeout": 0,
+        "total": 1
+      },
+      "purged_cv": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 7,
+        "modules": [
+          "gold_quant_bot/models/cv.py",
+          "gold_quant_bot/models/meta_model.py"
+        ],
+        "non_equivalent_total": 7,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "train overlaps test labels",
+          "no post-test embargo",
+          "walk-forward without embargo",
+          "train labels not yet resolved",
+          "model trained on its own test block",
+          "splitter's purge bypassed",
+          "fold features fitted on test events"
+        ],
+        "timeout": 0,
+        "total": 7
+      },
+      "realistic_costs": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 15,
+        "modules": [
+          "gold_quant_bot/backtest/engine.py",
+          "gold_quant_bot/backtest/portfolio.py",
+          "gold_quant_bot/backtest/positions.py"
+        ],
+        "non_equivalent_total": 15,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "exit without spread or slippage",
+          "stop fills without slippage",
+          "no triple swap day",
+          "swap charged on weekends",
+          "short swap at long rate",
+          "cost charged every bar",
+          "no reopen spread multiplier",
+          "borrow per session not per calendar day",
+          "borrow charged on longs",
+          "trading fee not deducted",
+          "units rounded up",
+          "execution cost ignores the exit spread"
+        ],
+        "timeout": 0,
+        "total": 15
+      },
+      "risk_controls": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 7,
+        "modules": [
+          "gold_quant_bot/execution/risk_manager.py"
+        ],
+        "non_equivalent_total": 7,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "kill-switch state lost on restart",
+          "corrupt state fails open",
+          "trailing stop loosens",
+          "position size ignores costs",
+          "kill-switch threshold off by epsilon",
+          "close-all order sent repeatedly",
+          "no leverage cap"
+        ],
+        "timeout": 0,
+        "total": 7
+      },
+      "sealed_holdout": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 3,
+        "modules": [
+          "gold_quant_bot/experiments/holdout.py"
+        ],
+        "non_equivalent_total": 3,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "hold-out data accepted",
+          "corrupt seal silently regenerated",
+          "strict slice admits the bar straddling the seal"
+        ],
+        "timeout": 0,
+        "total": 3
+      },
+      "signal_spec": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 4,
+        "modules": [
+          "gold_quant_bot/strategies/tsmom.py"
+        ],
+        "non_equivalent_total": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "volatility not annualised",
+          "weights not divided by N",
+          "no per-asset weight cap",
+          "long-only baseline ignored"
+        ],
+        "timeout": 0,
+        "total": 4
+      },
+      "tax_asymmetry": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 1,
+        "modules": [
+          "gold_quant_bot/backtest/portfolio.py"
+        ],
+        "non_equivalent_total": 1,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "shorts pay withheld dividend"
+        ],
+        "timeout": 0,
+        "total": 1
+      },
+      "trial_registry_dsr": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 4,
+        "modules": [
+          "gold_quant_bot/backtest/metrics.py",
+          "gold_quant_bot/experiments/criteria.py",
+          "gold_quant_bot/experiments/run.py",
+          "gold_quant_bot/paper/ablation.py"
+        ],
+        "non_equivalent_total": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "DSR ignores previous trials",
+          "DSR without trial penalty",
+          "ablation DSR ignores trials 1-3",
+          "expected max Sharpe set to zero"
+        ],
+        "timeout": 0,
+        "total": 4
+      },
+      "truncation_invariance": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 13,
+        "modules": [
+          "gold_quant_bot/backtest/engine.py",
+          "gold_quant_bot/data/synchronizer.py",
+          "gold_quant_bot/data/total_return.py",
+          "gold_quant_bot/experiments/run.py",
+          "gold_quant_bot/features/kalman.py",
+          "gold_quant_bot/features/pipeline.py",
+          "gold_quant_bot/features/volatility.py",
+          "gold_quant_bot/models/events.py",
+          "gold_quant_bot/models/regime.py",
+          "gold_quant_bot/strategies/tsmom.py"
+        ],
+        "non_equivalent_total": 13,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "Hurst uses future prices",
+          "uses the bar's own closing spread",
+          "primary side from future velocity",
+          "CUSUM not reset after an event",
+          "CUSUM threshold from the future",
+          "Hurst filter reads future values",
+          "momentum from future prices",
+          "rebalance flag uses next session",
+          "Kalman update uses y[t+1]",
+          "centred rolling window",
+          "true range uses next close",
+          "auxiliary data aligned to nearest (future) bar",
+          "dividend credited one session early"
+        ],
+        "timeout": 0,
+        "total": 13
+      },
+      "zoneinfo_sessions": {
+        "equivalent": 0,
+        "error": 0,
+        "killed": 4,
+        "modules": [
+          "gold_quant_bot/backtest/engine.py",
+          "gold_quant_bot/execution/risk_manager.py",
+          "gold_quant_bot/features/sessions.py"
+        ],
+        "non_equivalent_total": 4,
+        "not_applicable": 0,
+        "survived": 0,
+        "threats": [
+          "rollover at fixed UTC hour",
+          "broker day at UTC midnight",
+          "kill-switch day at UTC midnight",
+          "broker day at fixed UTC hour"
+        ],
+        "timeout": 0,
+        "total": 4
+      }
+    },
+    "totals": {
+      "equivalent": 1,
+      "error": 0,
+      "killed": 98,
+      "not_applicable": 0,
+      "survived": 0,
+      "timeout": 0,
+      "total": 99
+    }
+  }
+}

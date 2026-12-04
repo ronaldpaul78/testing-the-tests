@@ -1,0 +1,9 @@
+etf,inicio,fin,sesiones_2014,min_sesiones_anio,huecos_>4d,filas_nan,velas_incoherentes,splits,dividendos_2014,div_por_anio,max_mov_diario,dif_ret_tr_vs_adj_mediana_bps,dif_ret_tr_vs_adj_max_bps,truncamiento_exacto,nasdaq_dias,nasdaq_coinciden_pct,nasdaq_max_dif,split_en_cruce
+GLD,2004-11-18,2025-11-26,2995,250,ninguno,0,0,ninguno,0,0.0,6.4% (2025-10-21),0.0,0.0,True,2263,99.96,0.0545,False
+SPY,2000-01-03,2025-11-26,2995,250,ninguno,0,0,ninguno,47,3.9,10.9% (2020-03-16),0.001,2.52,True,2263,99.96,0.07,False
+EFA,2001-08-27,2025-11-26,2995,250,ninguno,0,0,2005-06-09 x3,24,2.0,11.0% (2020-03-12),0.001,4.55,True,2263,100.0,0.0037,False
+TLT,2002-07-30,2025-11-26,2995,250,ninguno,0,0,ninguno,142,11.9,7.5% (2020-03-20),0.002,0.84,True,2263,99.96,0.09,False
+IEF,2002-07-30,2025-11-26,2995,250,ninguno,0,0,ninguno,142,11.9,2.6% (2020-03-16),0.002,0.38,True,2263,99.96,0.02,False
+DBC,2006-02-06,2025-11-26,2995,250,ninguno,0,0,ninguno,5,0.4,7.9% (2022-03-09),0.0,3.36,True,2263,100.0,0.0017,False
+FXE,2005-12-12,2025-11-26,2995,250,ninguno,0,0,ninguno,36,3.0,3.2% (2015-12-03),0.001,0.17,True,2263,100.0,0.005,False
+UUP,2007-03-01,2025-11-26,2995,250,ninguno,0,0,ninguno,6,0.5,3.8% (2020-03-13),0.0,1.58,True,2263,100.0,0.0024,False

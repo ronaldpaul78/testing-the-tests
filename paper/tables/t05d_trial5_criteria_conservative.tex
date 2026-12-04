@@ -1,0 +1,15 @@
+% source_checks: trial5.scenarios.conservador.checks[*].{threshold_num,value_num,passed}
+\begin{tabular}{llrl}
+\toprule
+Criterion & Threshold & Value & Result \\
+\midrule
+DSR & > 0.95 & 0.012 & Fail \\
+Sharpe vs signal baseline & Higher & $-$0.004 & Fail \\
+Sharpe vs equal-exposure portfolio & Higher & $-$0.004 & Fail \\
+MaxDD vs signal baseline & $\le$ 11.51\% & 21.10\% & Fail \\
+Calmar vs signal baseline & $\ge$ 0.406 & $-$0.001 & Fail \\
+CAGR vs signal baseline & $\ge$ 2.49\% (> 0) & $-$0.02\% & Fail \\
+Positive OOS years & $\ge$ 60\% & 63.6\% & Pass \\
+Sensitivity max drop & < 25\% & -- & Fail \\
+\bottomrule
+\end{tabular}

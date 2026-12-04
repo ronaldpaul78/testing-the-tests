@@ -1,0 +1,98 @@
+{
+  "nasdaq_DBC": {
+    "bytes": 233546,
+    "descargado_utc": "2026-11-29T09:56:18+00:00",
+    "sha256": "a1653d1b08868b0db3d63e0efd79a0eee1da657c1a7a5f60b5645c886ffb7710",
+    "url": "https://api.nasdaq.com/api/quote/DBC/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "nasdaq_EFA": {
+    "bytes": 236875,
+    "descargado_utc": "2026-11-29T09:56:03+00:00",
+    "sha256": "9f8302e712757181154c9730327047afd786a28e3671a3070420762e604debe1",
+    "url": "https://api.nasdaq.com/api/quote/EFA/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "nasdaq_FXE": {
+    "bytes": 236457,
+    "descargado_utc": "2026-11-29T09:56:22+00:00",
+    "sha256": "6dabbf2c1444deca60cefba285c9bd62c50989e67a9e40dd4767b2e4bb229ea9",
+    "url": "https://api.nasdaq.com/api/quote/FXE/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "nasdaq_GLD": {
+    "bytes": 244067,
+    "descargado_utc": "2026-11-29T09:55:53+00:00",
+    "sha256": "ce4b7d974987a71036c33e25bcc20cbbeb42ee4a3a0b8b77178544f911fe7a1f",
+    "url": "https://api.nasdaq.com/api/quote/GLD/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "nasdaq_IEF": {
+    "bytes": 241088,
+    "descargado_utc": "2026-11-29T09:56:11+00:00",
+    "sha256": "bf30a6fab49b1372ff8ca2296c60dbafb666f2f440c35882ffa66d948e7991b3",
+    "url": "https://api.nasdaq.com/api/quote/IEF/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "nasdaq_SPY": {
+    "bytes": 245969,
+    "descargado_utc": "2026-11-29T09:55:58+00:00",
+    "sha256": "a91a3827f8734d9c138750c8ca82a6822509fa6945ee3cb26f5c5058ca8ca6db",
+    "url": "https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "nasdaq_TLT": {
+    "bytes": 242541,
+    "descargado_utc": "2026-11-29T09:56:08+00:00",
+    "sha256": "27e0d09ad6cb47befec6b59d3780c72e4ffa90b580961a9e971adc128086d956",
+    "url": "https://api.nasdaq.com/api/quote/TLT/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "nasdaq_UUP": {
+    "bytes": 233006,
+    "descargado_utc": "2026-11-29T09:56:27+00:00",
+    "sha256": "6acc21f6bf653d30e64fe1d8d038cb3347737aadffecccb24b2a6229f981a51c",
+    "url": "https://api.nasdaq.com/api/quote/UUP/historical?assetclass=etf&fromdate=2016-01-01&todate=2025-11-26&limit=9999"
+  },
+  "yahoo_DBC": {
+    "bytes": 547144,
+    "descargado_utc": "2026-11-29T09:56:13+00:00",
+    "sha256": "5b256ccbdc19a56c787074a46d91b58244ddf630a756f0a1c0e44eb48b771f1b",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  },
+  "yahoo_EFA": {
+    "bytes": 662319,
+    "descargado_utc": "2026-11-29T09:55:59+00:00",
+    "sha256": "4d89965ad00af9ab9d917e780d6837fc2a9981e9c750748dd4bcaa63f16dfa4a",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  },
+  "yahoo_FXE": {
+    "bytes": 552174,
+    "descargado_utc": "2026-11-29T09:56:19+00:00",
+    "sha256": "d47dbe59286e645a2e8cf3ec6dda4b629593279e1e0f57315b398e2520e8637d",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FXE?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  },
+  "yahoo_GLD": {
+    "bytes": 578556,
+    "descargado_utc": "2026-11-29T09:55:38+00:00",
+    "sha256": "15ce8b535fb938632037e2abd9e3c2a947637489b30eea2b5bf4102bf3963567",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  },
+  "yahoo_IEF": {
+    "bytes": 644988,
+    "descargado_utc": "2026-11-29T09:56:09+00:00",
+    "sha256": "a8e5502134efa62fc2658f0c437d725323101e442a5d98b112975ed77ccd4cf9",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  },
+  "yahoo_SPY": {
+    "bytes": 711103,
+    "descargado_utc": "2026-11-29T09:55:54+00:00",
+    "sha256": "8a00d1c2eebe602a52de271c4abf886cde41a27ed3edcbc6e90fa44ef27dd267",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  },
+  "yahoo_TLT": {
+    "bytes": 649907,
+    "descargado_utc": "2026-11-29T09:56:04+00:00",
+    "sha256": "429a999d7c06c2f5627454c305bbcfe320af653d27879aeea101e0970a173515",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  },
+  "yahoo_UUP": {
+    "bytes": 517471,
+    "descargado_utc": "2026-11-29T09:56:23+00:00",
+    "sha256": "23d665e82e072b0e2fd1402df8372a33fdb62b982a7b071f37ba74cfa3bb2ac6",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/UUP?period1=946684800&period2=1764201600&interval=1d&events=div%2Csplit"
+  }
+}

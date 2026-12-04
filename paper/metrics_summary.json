@@ -1,0 +1,4144 @@
+{
+  "ablation": {
+    "loo_ids": [
+      "R6",
+      "L-K",
+      "L-CV",
+      "L-HF",
+      "L-HI",
+      "L-C"
+    ],
+    "meta": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      },
+      "data_end": "2025-11-27T19:00:00+00:00",
+      "data_file": "data_store/XAU_USD_1h.parquet",
+      "data_sha256": "c2718fba1c4275a41224795c4961441c348f05bfdb067ec83e73d9779b200f37",
+      "data_start": "2013-01-02T01:00:00+00:00",
+      "generated_at": "2026-11-29T17:10:10.290265+00:00",
+      "git_commit": "143ec0d5dc3b487d76cbad4b1c94d0ac096ccf49",
+      "lever_order": [
+        "K",
+        "CV",
+        "HF",
+        "HI",
+        "C",
+        "S"
+      ],
+      "log_sha256_after": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b",
+      "log_sha256_before": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b",
+      "n_bars": 76380,
+      "reference_metrics": {
+        "baseline_max_drawdown": 0.38447350569014693,
+        "baseline_n_trades": 2178,
+        "baseline_sharpe_annualized": 0.054567255154587935,
+        "dsr": 0.2905958062801536,
+        "max_drawdown": 0.14402513269210548,
+        "n_events": 11828,
+        "n_trades": 198,
+        "oos_start": "2018-04-17T03:00:00+00:00",
+        "profit_factor": 1.0684234176684244,
+        "psr": 0.6259272993741218,
+        "sharpe_annualized": 0.1161148751238763,
+        "sharpe_per_period": 0.0015169822783743982,
+        "sortino_annualized": 0.17216474282922667,
+        "win_rate": 0.4090909090909091
+      },
+      "reference_trial": 4,
+      "schema_version": "1.0",
+      "seal_holdout_start": "2025-11-27T19:30:00+00:00",
+      "seal_sealed_at": "2026-11-29T05:49:27.180279+00:00",
+      "versions": {
+        "hmmlearn": "0.3.3",
+        "lightgbm": "4.7.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "python": "3.13.0",
+        "scikit_learn": "1.9.1"
+      },
+      "wall_time_s": 168.267
+    },
+    "path_ids": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "rows": [
+      {
+        "auc_oos": 0.77192631186095,
+        "baseline_max_drawdown": 0.1250917209511745,
+        "baseline_n_trades": 1979,
+        "baseline_profit_factor": 1.4764699561604633,
+        "baseline_sharpe_annualized": 2.598125300791618,
+        "delta_auc_vs_r6": 0.2609605565929156,
+        "delta_sharpe_vs_r6": 7.641104851566212,
+        "dsr_real": 1.0,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "R0",
+        "levers": {
+          "C": "leaky",
+          "CV": "leaky",
+          "HF": "leaky",
+          "HI": "leaky",
+          "K": "leaky",
+          "S": "leaky"
+        },
+        "max_drawdown": 0.0650366718700861,
+        "max_drawdown_pct": 6.5036671870086105,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 1243,
+        "profit_factor": 4.754593335780546,
+        "psr_apparent": 1.0,
+        "sharpe_annualized": 7.757219726690088,
+        "sharpe_per_period": 0.10134416320295754,
+        "sortino_annualized": 13.640708578379934,
+        "total_return": 998.7943444819875,
+        "win_rate": 0.7144006436041834,
+        "win_rate_pct": 71.44006436041835,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5242572211784526,
+        "baseline_max_drawdown": 0.3625829331906478,
+        "baseline_n_trades": 2157,
+        "baseline_profit_factor": 1.0382952522594187,
+        "baseline_sharpe_annualized": 0.20020616106477263,
+        "delta_auc_vs_r6": 0.013291465910418299,
+        "delta_sharpe_vs_r6": 0.24673316547154683,
+        "dsr_real": 0.4515787047401932,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "R1",
+        "levers": {
+          "C": "leaky",
+          "CV": "leaky",
+          "HF": "leaky",
+          "HI": "leaky",
+          "K": "safe",
+          "S": "leaky"
+        },
+        "max_drawdown": 0.07299412487884249,
+        "max_drawdown_pct": 7.299412487884249,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 98,
+        "profit_factor": 1.292257020240732,
+        "psr_apparent": 0.8415027803503001,
+        "sharpe_annualized": 0.36284804059542314,
+        "sharpe_per_period": 0.004740426639902119,
+        "sortino_annualized": 0.5350808084803585,
+        "total_return": 0.11820847297293137,
+        "win_rate": 0.45918367346938777,
+        "win_rate_pct": 45.91836734693878,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5208568653190805,
+        "baseline_max_drawdown": 0.3625829331906478,
+        "baseline_n_trades": 2157,
+        "baseline_profit_factor": 1.0382952522594187,
+        "baseline_sharpe_annualized": 0.20020616106477263,
+        "delta_auc_vs_r6": 0.009891110051046148,
+        "delta_sharpe_vs_r6": -0.04660660604756735,
+        "dsr_real": 0.2609456487479521,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "R2",
+        "levers": {
+          "C": "leaky",
+          "CV": "safe",
+          "HF": "leaky",
+          "HI": "leaky",
+          "K": "safe",
+          "S": "leaky"
+        },
+        "max_drawdown": 0.16634100406050023,
+        "max_drawdown_pct": 16.634100406050024,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 195,
+        "profit_factor": 1.045856751759917,
+        "psr_apparent": 0.5760728839780316,
+        "sharpe_annualized": 0.06950826907630896,
+        "sharpe_per_period": 0.0009080904774409739,
+        "sortino_annualized": 0.10070476800486168,
+        "total_return": 0.02513339200679948,
+        "win_rate": 0.40512820512820513,
+        "win_rate_pct": 40.51282051282051,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5190327129551441,
+        "baseline_max_drawdown": 0.3625829331906478,
+        "baseline_n_trades": 2157,
+        "baseline_profit_factor": 1.0382952522594187,
+        "baseline_sharpe_annualized": 0.20020616106477263,
+        "delta_auc_vs_r6": 0.008066957687109744,
+        "delta_sharpe_vs_r6": 0.07692525576753656,
+        "dsr_real": 0.34087141927692666,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "R3",
+        "levers": {
+          "C": "leaky",
+          "CV": "safe",
+          "HF": "safe",
+          "HI": "leaky",
+          "K": "safe",
+          "S": "leaky"
+        },
+        "max_drawdown": 0.11104162552097674,
+        "max_drawdown_pct": 11.104162552097673,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 201,
+        "profit_factor": 1.1068741979224967,
+        "psr_apparent": 0.7031484704008081,
+        "sharpe_annualized": 0.19304013089141286,
+        "sharpe_per_period": 0.0025219719460141087,
+        "sortino_annualized": 0.2831973822982243,
+        "total_return": 0.07221377604430948,
+        "win_rate": 0.40298507462686567,
+        "win_rate_pct": 40.298507462686565,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5109657552680343,
+        "baseline_max_drawdown": 0.3625829331906478,
+        "baseline_n_trades": 2157,
+        "baseline_profit_factor": 1.0382952522594187,
+        "baseline_sharpe_annualized": 0.20020616106477263,
+        "delta_auc_vs_r6": 0.0,
+        "delta_sharpe_vs_r6": 0.0156393306016267,
+        "dsr_real": 0.30070513738858917,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "R4",
+        "levers": {
+          "C": "leaky",
+          "CV": "safe",
+          "HF": "safe",
+          "HI": "safe",
+          "K": "safe",
+          "S": "leaky"
+        },
+        "max_drawdown": 0.14299686515095544,
+        "max_drawdown_pct": 14.299686515095544,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 198,
+        "profit_factor": 1.0763089631637794,
+        "psr_apparent": 0.6422302878904739,
+        "sharpe_annualized": 0.131754205725503,
+        "sharpe_per_period": 0.0017213022446405264,
+        "sortino_annualized": 0.1954363766850778,
+        "total_return": 0.04956313593666898,
+        "win_rate": 0.4090909090909091,
+        "win_rate_pct": 40.909090909090914,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5109657552680343,
+        "baseline_max_drawdown": 0.38447350569014693,
+        "baseline_n_trades": 2178,
+        "baseline_profit_factor": 1.0173775471942204,
+        "baseline_sharpe_annualized": 0.054567255154587935,
+        "delta_auc_vs_r6": 0.0,
+        "delta_sharpe_vs_r6": 0.0,
+        "dsr_real": 0.2905958062801536,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "R5",
+        "levers": {
+          "C": "safe",
+          "CV": "safe",
+          "HF": "safe",
+          "HI": "safe",
+          "K": "safe",
+          "S": "leaky"
+        },
+        "max_drawdown": 0.14402513269210548,
+        "max_drawdown_pct": 14.402513269210548,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 198,
+        "profit_factor": 1.0684234176684244,
+        "psr_apparent": 0.6259272993741218,
+        "sharpe_annualized": 0.1161148751238763,
+        "sharpe_per_period": 0.0015169822783743982,
+        "sortino_annualized": 0.17216474282922667,
+        "total_return": 0.04352515839606423,
+        "win_rate": 0.4090909090909091,
+        "win_rate_pct": 40.909090909090914,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5109657552680343,
+        "baseline_max_drawdown": 0.38447350569014693,
+        "baseline_n_trades": 2178,
+        "baseline_profit_factor": 1.0173775471942204,
+        "baseline_sharpe_annualized": 0.054567255154587935,
+        "delta_auc_vs_r6": 0.0,
+        "delta_sharpe_vs_r6": 0.0,
+        "dsr_real": 0.2905958062801536,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "R6",
+        "levers": {
+          "C": "safe",
+          "CV": "safe",
+          "HF": "safe",
+          "HI": "safe",
+          "K": "safe",
+          "S": "safe"
+        },
+        "max_drawdown": 0.14402513269210548,
+        "max_drawdown_pct": 14.402513269210548,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 198,
+        "profit_factor": 1.0684234176684244,
+        "psr_apparent": 0.6259272993741218,
+        "sharpe_annualized": 0.1161148751238763,
+        "sharpe_per_period": 0.0015169822783743982,
+        "sortino_annualized": 0.17216474282922667,
+        "total_return": 0.04352515839606423,
+        "win_rate": 0.4090909090909091,
+        "win_rate_pct": 40.909090909090914,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.766570680240479,
+        "baseline_max_drawdown": 0.1252722298514778,
+        "baseline_n_trades": 2003,
+        "baseline_profit_factor": 1.4525668283720634,
+        "baseline_sharpe_annualized": 2.5103629750968337,
+        "delta_auc_vs_r6": 0.2556049249724447,
+        "delta_sharpe_vs_r6": 7.4005534151585515,
+        "dsr_real": 1.0,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "L-K",
+        "levers": {
+          "C": "safe",
+          "CV": "safe",
+          "HF": "safe",
+          "HI": "safe",
+          "K": "leaky",
+          "S": "safe"
+        },
+        "max_drawdown": 0.06501374658588543,
+        "max_drawdown_pct": 6.501374658588544,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 1231,
+        "profit_factor": 4.657335902978974,
+        "psr_apparent": 1.0,
+        "sharpe_annualized": 7.5166682902824276,
+        "sharpe_per_period": 0.098201480013757,
+        "sortino_annualized": 13.079388613433931,
+        "total_return": 842.5122467247473,
+        "win_rate": 0.7075548334687246,
+        "win_rate_pct": 70.75548334687247,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5150085825815534,
+        "baseline_max_drawdown": 0.38447350569014693,
+        "baseline_n_trades": 2178,
+        "baseline_profit_factor": 1.0173775471942204,
+        "baseline_sharpe_annualized": 0.054567255154587935,
+        "delta_auc_vs_r6": 0.004042827313519015,
+        "delta_sharpe_vs_r6": 0.4838678406405179,
+        "dsr_real": 0.5972813495008246,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "L-CV",
+        "levers": {
+          "C": "safe",
+          "CV": "leaky",
+          "HF": "safe",
+          "HI": "safe",
+          "K": "safe",
+          "S": "safe"
+        },
+        "max_drawdown": 0.09031418497118704,
+        "max_drawdown_pct": 9.031418497118704,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 104,
+        "profit_factor": 1.4507945851029103,
+        "psr_apparent": 0.9510809931091481,
+        "sharpe_annualized": 0.5999827157643942,
+        "sharpe_per_period": 0.007838471566838692,
+        "sortino_annualized": 0.9049063901178389,
+        "total_return": 0.20279032169375547,
+        "win_rate": 0.47115384615384615,
+        "win_rate_pct": 47.11538461538461,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.509273339141392,
+        "baseline_max_drawdown": 0.38447350569014693,
+        "baseline_n_trades": 2178,
+        "baseline_profit_factor": 1.0173775471942204,
+        "baseline_sharpe_annualized": 0.054567255154587935,
+        "delta_auc_vs_r6": -0.0016924161266423932,
+        "delta_sharpe_vs_r6": 0.08312511006027865,
+        "dsr_real": 0.34470638930584613,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "L-HF",
+        "levers": {
+          "C": "safe",
+          "CV": "safe",
+          "HF": "leaky",
+          "HI": "safe",
+          "K": "safe",
+          "S": "safe"
+        },
+        "max_drawdown": 0.13647726075203137,
+        "max_drawdown_pct": 13.647726075203137,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 170,
+        "profit_factor": 1.1202583254278484,
+        "psr_apparent": 0.7093374334737841,
+        "sharpe_annualized": 0.19923998518415495,
+        "sharpe_per_period": 0.0026029699153144194,
+        "sortino_annualized": 0.29802849982247304,
+        "total_return": 0.0690440780655168,
+        "win_rate": 0.4117647058823529,
+        "win_rate_pct": 41.17647058823529,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5190327129551441,
+        "baseline_max_drawdown": 0.38447350569014693,
+        "baseline_n_trades": 2178,
+        "baseline_profit_factor": 1.0173775471942204,
+        "baseline_sharpe_annualized": 0.054567255154587935,
+        "delta_auc_vs_r6": 0.008066957687109744,
+        "delta_sharpe_vs_r6": 0.048823484256258765,
+        "dsr_real": 0.32252108257981305,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "L-HI",
+        "levers": {
+          "C": "safe",
+          "CV": "safe",
+          "HF": "safe",
+          "HI": "leaky",
+          "K": "safe",
+          "S": "safe"
+        },
+        "max_drawdown": 0.11915406994724376,
+        "max_drawdown_pct": 11.915406994724375,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 202,
+        "profit_factor": 1.0918118739340685,
+        "psr_apparent": 0.6757110840138498,
+        "sharpe_annualized": 0.16493835938013507,
+        "sharpe_per_period": 0.00215483647497256,
+        "sortino_annualized": 0.2419529389973776,
+        "total_return": 0.06114152336651832,
+        "win_rate": 0.39603960396039606,
+        "win_rate_pct": 39.603960396039604,
+        "window_matches_reference": true
+      },
+      {
+        "auc_oos": 0.5109657552680343,
+        "baseline_max_drawdown": 0.3625829331906478,
+        "baseline_n_trades": 2157,
+        "baseline_profit_factor": 1.0382952522594187,
+        "baseline_sharpe_annualized": 0.20020616106477263,
+        "delta_auc_vs_r6": 0.0,
+        "delta_sharpe_vs_r6": 0.0156393306016267,
+        "dsr_real": 0.30070513738858917,
+        "eval_start_effective": "2018-04-17T03:00:00+00:00",
+        "id": "L-C",
+        "levers": {
+          "C": "leaky",
+          "CV": "safe",
+          "HF": "safe",
+          "HI": "safe",
+          "K": "safe",
+          "S": "safe"
+        },
+        "max_drawdown": 0.14299686515095544,
+        "max_drawdown_pct": 14.299686515095544,
+        "n_events": 11828,
+        "n_predictions_in_window": 7097,
+        "n_trades": 198,
+        "profit_factor": 1.0763089631637794,
+        "psr_apparent": 0.6422302878904739,
+        "sharpe_annualized": 0.131754205725503,
+        "sharpe_per_period": 0.0017213022446405264,
+        "sortino_annualized": 0.1954363766850778,
+        "total_return": 0.04956313593666898,
+        "win_rate": 0.4090909090909091,
+        "win_rate_pct": 40.909090909090914,
+        "window_matches_reference": true
+      }
+    ],
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-29T12:10:53-05:00",
+          "git_commit": "d3645c483862d0ca9e9951202b27e4b44ac78688",
+          "path": "paper/data/ablation_results.json",
+          "sha256": "702e3e965a0f17904e9fd507bd54419c189b51179e1d9fb9352cc817ed8bb2e0"
+        }
+      ]
+    }
+  },
+  "cfd_carry": {
+    "by_class": [
+      {
+        "class_en": "Metals",
+        "class_raw": "Metales",
+        "n_symbols": 2,
+        "operable_count": 2,
+        "spread_bps_max": 6.182734142431876,
+        "spread_bps_median": 3.597916619976124,
+        "spread_bps_min": 1.0130990975203715,
+        "swap_long_pct_max": -4.52,
+        "swap_long_pct_median": -5.22,
+        "swap_long_pct_min": -5.92,
+        "swap_short_pct_max": 3.6699999999999995,
+        "swap_short_pct_median": 2.695,
+        "swap_short_pct_min": 1.72
+      },
+      {
+        "class_en": "Indices",
+        "class_raw": "\u00cdndices",
+        "n_symbols": 11,
+        "operable_count": 11,
+        "spread_bps_max": 4.740994931650657,
+        "spread_bps_median": 2.146914277446666,
+        "spread_bps_min": 0.8216589293784151,
+        "swap_long_pct_max": -2.98,
+        "swap_long_pct_median": -6.1,
+        "swap_long_pct_min": -6.9,
+        "swap_short_pct_max": 1.9,
+        "swap_short_pct_median": 1.1,
+        "swap_short_pct_min": -2.02
+      },
+      {
+        "class_en": "Energy",
+        "class_raw": "Energ\u00eda",
+        "n_symbols": 3,
+        "operable_count": 3,
+        "spread_bps_max": 28.832292167227298,
+        "spread_bps_median": 5.92410042535041,
+        "spread_bps_min": 5.4207743204102785,
+        "swap_long_pct_max": 10.9,
+        "swap_long_pct_median": 7.8,
+        "swap_long_pct_min": -39.5,
+        "swap_short_pct_max": 34.5,
+        "swap_short_pct_median": -12.8,
+        "swap_short_pct_min": -15.9
+      },
+      {
+        "class_en": "FX",
+        "class_raw": "Divisas",
+        "n_symbols": 7,
+        "operable_count": 7,
+        "spread_bps_max": 16.245243001759903,
+        "spread_bps_median": 7.787567377727558,
+        "spread_bps_min": 1.1279396928244236,
+        "swap_long_pct_max": 3.6000000000000005,
+        "swap_long_pct_median": -1.51,
+        "swap_long_pct_min": -3.51,
+        "swap_short_pct_max": 1.49,
+        "swap_short_pct_median": -0.54,
+        "swap_short_pct_min": -5.67
+      },
+      {
+        "class_en": "Commodities (info)",
+        "class_raw": "Otras materias primas (informativo)",
+        "n_symbols": 5,
+        "operable_count": 5,
+        "spread_bps_max": 40.56795131845843,
+        "spread_bps_median": 26.863298703434673,
+        "spread_bps_min": 4.513128107325098,
+        "swap_long_pct_max": -8.3,
+        "swap_long_pct_median": -11.5,
+        "swap_long_pct_min": -19.0,
+        "swap_short_pct_max": 14.000000000000002,
+        "swap_short_pct_median": 6.5,
+        "swap_short_pct_min": 3.3000000000000003
+      }
+    ],
+    "n_symbols": 28,
+    "snapshot_commit": "262a4dedb4be993caadc4d4b5c31cac4cbdc5670",
+    "snapshot_committed_at": "2026-11-29T04:44:10-05:00",
+    "snapshot_date": "2026-11-29",
+    "snapshot_note": "Single-date snapshot from MT5 symbol_info commit.",
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-29T04:44:10-05:00",
+          "git_commit": "262a4dedb4be993caadc4d4b5c31cac4cbdc5670",
+          "path": "experiments/auditoria_multiactivo_mt5.csv",
+          "sha256": "027398f5ffdd85c872500dcb611809c61e4c08288805adb80026259ce0d406b0"
+        }
+      ]
+    },
+    "totals": {
+      "n_symbols": 28,
+      "operable_count": 28,
+      "spread_bps_max": 40.56795131845843,
+      "spread_bps_median": 4.627061519487878,
+      "spread_bps_min": 0.8216589293784151,
+      "swap_long_pct_max": 10.9,
+      "swap_long_pct_median": -4.789999999999999,
+      "swap_long_pct_min": -39.5,
+      "swap_short_pct_max": 34.5,
+      "swap_short_pct_median": 1.2850000000000001,
+      "swap_short_pct_min": -15.9
+    }
+  },
+  "data_audit": {
+    "etf_summary": {
+      "max_sessions_2014": 2995,
+      "min_sessions_2014": 2995,
+      "min_sessions_per_year": 250,
+      "n_etfs": 8,
+      "nasdaq_days": 2263,
+      "nasdaq_match_pct_max": 100.0,
+      "nasdaq_match_pct_min": 99.96,
+      "window_end_etf": "2025-11-26",
+      "window_start_2014": "2014-01-01"
+    },
+    "mt5_epochs": {
+      "hole_thresholds_hours": {
+        "15m": 84.0,
+        "1d": 144.0,
+        "1h": 84.0
+      },
+      "legacy_utc_offset_hours": 2.0,
+      "modern_ny_offset_hours": 7.0,
+      "server_rule_switch": "2021-04-10T00:00:00",
+      "server_rule_switch_date": "2021-04-10"
+    },
+    "source": {
+      "files": [
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_15m.parquet",
+          "sha256": "750ec8e21afbce7df5282c094a5c6164e1617e64902421da0f032acedfa79308"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_1h.parquet",
+          "sha256": "c2718fba1c4275a41224795c4961441c348f05bfdb067ec83e73d9779b200f37"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_1d.parquet",
+          "sha256": "eb64c18f7ae52d2abab145474827451e17d62af79603df29c60753d6b511aea8"
+        },
+        {
+          "committed_at": "2026-11-29T02:30:41-05:00",
+          "git_commit": "ac8f37cce1d5af98975d9f9a0f75156e308aed90",
+          "path": "gold_quant_bot/data/mt5_history.py",
+          "sha256": "bffbaeadc88510d277fd638514cf8a27be23fdbe6818118cd06c243750564bab"
+        }
+      ]
+    },
+    "xau": {
+      "15m": {
+        "end": "2025-11-27T19:15:00+00:00",
+        "end_date": "2025-11-27",
+        "hole_threshold_days": 3.5,
+        "hole_threshold_hours": 84.0,
+        "holes": [],
+        "longest_hole": {
+          "duration_days": 3.0520833333333335,
+          "duration_hours": 73.25,
+          "end": "2022-12-26T23:00:00+00:00",
+          "end_date": "2022-12-26",
+          "start": "2022-12-23T21:45:00+00:00",
+          "start_date": "2022-12-23"
+        },
+        "n_bars_total": 76379,
+        "n_bars_valid": 76379,
+        "n_hole_markers": 0,
+        "n_holes": 0,
+        "start": "2022-09-05T11:15:00+00:00",
+        "start_date": "2022-09-05"
+      },
+      "1d": {
+        "end": "2025-11-26T22:00:00+00:00",
+        "end_date": "2025-11-26",
+        "hole_threshold_days": 6.0,
+        "hole_threshold_hours": 144.0,
+        "holes": [
+          {
+            "duration_days": 30.0,
+            "duration_hours": 720.0,
+            "end": "2021-05-19T21:00:00+00:00",
+            "start": "2021-04-19T21:00:00+00:00"
+          }
+        ],
+        "longest_hole": {
+          "duration_days": 30.0,
+          "duration_hours": 720.0,
+          "end": "2021-05-19T21:00:00+00:00",
+          "end_date": "2021-05-19",
+          "start": "2021-04-19T21:00:00+00:00",
+          "start_date": "2021-04-19"
+        },
+        "n_bars_total": 3322,
+        "n_bars_valid": 3321,
+        "n_hole_markers": 1,
+        "n_holes": 1,
+        "start": "2013-01-01T22:00:00+00:00",
+        "start_date": "2013-01-01"
+      },
+      "1h": {
+        "end": "2025-11-27T19:00:00+00:00",
+        "end_date": "2025-11-27",
+        "hole_threshold_days": 3.5,
+        "hole_threshold_hours": 84.0,
+        "holes": [
+          {
+            "duration_days": 30.0,
+            "duration_hours": 720.0,
+            "end": "2021-05-20T10:00:00+00:00",
+            "start": "2021-04-20T10:00:00+00:00"
+          }
+        ],
+        "longest_hole": {
+          "duration_days": 30.0,
+          "duration_hours": 720.0,
+          "end": "2021-05-20T10:00:00+00:00",
+          "end_date": "2021-05-20",
+          "start": "2021-04-20T10:00:00+00:00",
+          "start_date": "2021-04-20"
+        },
+        "n_bars_total": 76380,
+        "n_bars_valid": 76379,
+        "n_hole_markers": 1,
+        "n_holes": 1,
+        "start": "2013-01-02T01:00:00+00:00",
+        "start_date": "2013-01-02"
+      }
+    }
+  },
+  "diagnostic": {
+    "by_session": [
+      {
+        "count": 364,
+        "mean": 0.4010989010989011,
+        "session": "NY 0-2h"
+      },
+      {
+        "count": 1017,
+        "mean": 0.36774827925270404,
+        "session": "Asia 3-7h"
+      },
+      {
+        "count": 1442,
+        "mean": 0.3883495145631068,
+        "session": "Londres/NY 8-11h"
+      },
+      {
+        "count": 987,
+        "mean": 0.36879432624113473,
+        "session": "NY tarde 12-16h"
+      },
+      {
+        "count": 913,
+        "mean": 0.35706462212486306,
+        "session": "Noche 17-23h"
+      }
+    ],
+    "by_side_r": [
+      {
+        "count": 2442,
+        "mean": 0.1274511670563328,
+        "side": -1
+      },
+      {
+        "count": 2281,
+        "mean": -0.0316306061703235,
+        "side": 1
+      }
+    ],
+    "by_volatility_tercile": [
+      {
+        "count": 1574,
+        "mean": 0.39580686149936467,
+        "tercile": "alta"
+      },
+      {
+        "count": 1575,
+        "mean": 0.36444444444444446,
+        "tercile": "baja"
+      },
+      {
+        "count": 1574,
+        "mean": 0.3640406607369759,
+        "tercile": "media"
+      }
+    ],
+    "ci_level": 95,
+    "cutoff": "2018-04-17T03:00:00+00:00",
+    "estimated_conservative_cost_r": 0.06426613847287208,
+    "events_count": 4731,
+    "feature_aucs": [
+      {
+        "auc": 0.48159283964470223,
+        "ci_high": 0.4971779347077732,
+        "ci_low": 0.4637109329557677,
+        "feature": "hurst_500",
+        "significant": true
+      },
+      {
+        "auc": 0.5112297940809021,
+        "ci_high": 0.5290190108421732,
+        "ci_low": 0.4966191029297162,
+        "feature": "sess_overlap",
+        "significant": false
+      },
+      {
+        "auc": 0.5101140083530873,
+        "ci_high": 0.5258737144375994,
+        "ci_low": 0.4947039652168688,
+        "feature": "atr_pct",
+        "significant": false
+      },
+      {
+        "auc": 0.5091881089995618,
+        "ci_high": 0.5231390412453898,
+        "ci_low": 0.4948647098167604,
+        "feature": "sess_london",
+        "significant": false
+      },
+      {
+        "auc": 0.5080284150370876,
+        "ci_high": 0.5268620589608921,
+        "ci_low": 0.4905887884995214,
+        "feature": "kf_velocity",
+        "significant": false
+      },
+      {
+        "auc": 0.5079856547301318,
+        "ci_high": 0.5204360920463657,
+        "ci_low": 0.4943439531053279,
+        "feature": "sess_new_york",
+        "significant": false
+      },
+      {
+        "auc": 0.4967896288558413,
+        "ci_high": 0.5129586036082104,
+        "ci_low": 0.4810570267939208,
+        "feature": "log_ret",
+        "significant": false
+      },
+      {
+        "auc": 0.49703375481412176,
+        "ci_high": 0.5141200427923522,
+        "ci_low": 0.47829366045310523,
+        "feature": "kf_zscore",
+        "significant": false
+      },
+      {
+        "auc": 0.4994977816297129,
+        "ci_high": 0.5218969565131768,
+        "ci_low": 0.4826119327506639,
+        "feature": "mom_4",
+        "significant": false
+      },
+      {
+        "auc": 0.49961544421932313,
+        "ci_high": 0.5157955543069382,
+        "ci_low": 0.481511431122828,
+        "feature": "mom_16",
+        "significant": false
+      },
+      {
+        "auc": 0.49966882285753644,
+        "ci_high": 0.5154382838279125,
+        "ci_low": 0.48089207879709034,
+        "feature": "kf_dist_atr",
+        "significant": false
+      },
+      {
+        "auc": 0.49977711070423453,
+        "ci_high": 0.5020980171330459,
+        "ci_low": 0.49786137710961037,
+        "feature": "rollover",
+        "significant": false
+      }
+    ],
+    "hit_rate_always_long": 0.3377090832098243,
+    "hit_rate_always_long_pct": 33.77090832098243,
+    "hit_rate_kalman": 0.3747618039381749,
+    "hit_rate_kalman_pct": 37.476180393817486,
+    "mean_gross_ret_r": 0.05062171020052017,
+    "n_bars": 31760,
+    "n_features": 12,
+    "random_2to1_hit_rate_approx": 0.33,
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-30T01:58:32-05:00",
+          "git_commit": "02a46d4fd6c0289db210d0a45e43bc04452306f2",
+          "path": "experiments/diagnostico_2013_2018.py",
+          "sha256": "ebd2a40160994561e8c14a293a2adce0cdbd3769d41e4dd5fc2a0d10180c0c16"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_1h.parquet",
+          "sha256": "c2718fba1c4275a41224795c4961441c348f05bfdb067ec83e73d9779b200f37"
+        }
+      ]
+    },
+    "trades_count_kalman": 4723,
+    "trades_count_long": 4723,
+    "vr": [
+      {
+        "k": 2,
+        "vr": 1.0078189838035285,
+        "z": 0.6428701270401236
+      },
+      {
+        "k": 4,
+        "vr": 1.0039245922121214,
+        "z": 0.18650318779414718
+      },
+      {
+        "k": 8,
+        "vr": 1.0108926425397513,
+        "z": 0.3595177655092147
+      },
+      {
+        "k": 12,
+        "vr": 1.0179208134467461,
+        "z": 0.48696199230210035
+      },
+      {
+        "k": 24,
+        "vr": 1.0399636230130407,
+        "z": 0.793267771020662
+      },
+      {
+        "k": 48,
+        "vr": 1.038394810534915,
+        "z": 0.5659759231994526
+      },
+      {
+        "k": 96,
+        "vr": 1.042625275287723,
+        "z": 0.4759178448136697
+      }
+    ],
+    "window_end": "2018-04-17 02:00:00+00:00",
+    "window_start": "2013-01-02 01:00:00+00:00"
+  },
+  "etf_audit": {
+    "correlations": {
+      "DBC": {
+        "DBC": 1.0,
+        "EFA": 0.46,
+        "FXE": 0.27,
+        "GLD": 0.12,
+        "IEF": -0.3,
+        "SPY": 0.39,
+        "TLT": -0.33,
+        "UUP": -0.3
+      },
+      "EFA": {
+        "DBC": 0.46,
+        "EFA": 1.0,
+        "FXE": 0.5,
+        "GLD": 0.19,
+        "IEF": 0.19,
+        "SPY": 0.84,
+        "TLT": 0.14,
+        "UUP": -0.57
+      },
+      "FXE": {
+        "DBC": 0.27,
+        "EFA": 0.5,
+        "FXE": 1.0,
+        "GLD": 0.45,
+        "IEF": 0.25,
+        "SPY": 0.26,
+        "TLT": 0.17,
+        "UUP": -0.96
+      },
+      "GLD": {
+        "DBC": 0.12,
+        "EFA": 0.19,
+        "FXE": 0.45,
+        "GLD": 1.0,
+        "IEF": 0.41,
+        "SPY": 0.07,
+        "TLT": 0.38,
+        "UUP": -0.46
+      },
+      "IEF": {
+        "DBC": -0.3,
+        "EFA": 0.19,
+        "FXE": 0.25,
+        "GLD": 0.41,
+        "IEF": 1.0,
+        "SPY": 0.11,
+        "TLT": 0.93,
+        "UUP": -0.32
+      },
+      "SPY": {
+        "DBC": 0.39,
+        "EFA": 0.84,
+        "FXE": 0.26,
+        "GLD": 0.07,
+        "IEF": 0.11,
+        "SPY": 1.0,
+        "TLT": 0.12,
+        "UUP": -0.33
+      },
+      "TLT": {
+        "DBC": -0.33,
+        "EFA": 0.14,
+        "FXE": 0.17,
+        "GLD": 0.38,
+        "IEF": 0.93,
+        "SPY": 0.12,
+        "TLT": 1.0,
+        "UUP": -0.24
+      },
+      "UUP": {
+        "DBC": -0.3,
+        "EFA": -0.57,
+        "FXE": -0.96,
+        "GLD": -0.46,
+        "IEF": -0.32,
+        "SPY": -0.33,
+        "TLT": -0.24,
+        "UUP": 1.0
+      }
+    },
+    "granularity": [
+      {
+        "acciones_max": 4.35,
+        "error_redondeo_pct_max": 11.5,
+        "etf": "GLD",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 383.12
+      },
+      {
+        "acciones_max": 2.45,
+        "error_redondeo_pct_max": 20.4,
+        "etf": "SPY",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 679.68
+      },
+      {
+        "acciones_max": 17.57,
+        "error_redondeo_pct_max": 2.8,
+        "etf": "EFA",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 94.87
+      },
+      {
+        "acciones_max": 18.39,
+        "error_redondeo_pct_max": 2.7,
+        "etf": "TLT",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 90.64
+      },
+      {
+        "acciones_max": 17.06,
+        "error_redondeo_pct_max": 2.9,
+        "etf": "IEF",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 97.67
+      },
+      {
+        "acciones_max": 73.23,
+        "error_redondeo_pct_max": 0.7,
+        "etf": "DBC",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 22.76
+      },
+      {
+        "acciones_max": 15.58,
+        "error_redondeo_pct_max": 3.2,
+        "etf": "FXE",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 106.99
+      },
+      {
+        "acciones_max": 59.04,
+        "error_redondeo_pct_max": 0.8,
+        "etf": "UUP",
+        "max_por_activo": 1667,
+        "n_assets": 6,
+        "precio": 28.23
+      },
+      {
+        "acciones_max": 3.73,
+        "error_redondeo_pct_max": 13.4,
+        "etf": "GLD",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 383.12
+      },
+      {
+        "acciones_max": 2.1,
+        "error_redondeo_pct_max": 23.8,
+        "etf": "SPY",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 679.68
+      },
+      {
+        "acciones_max": 15.06,
+        "error_redondeo_pct_max": 3.3,
+        "etf": "EFA",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 94.87
+      },
+      {
+        "acciones_max": 15.76,
+        "error_redondeo_pct_max": 3.2,
+        "etf": "TLT",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 90.64
+      },
+      {
+        "acciones_max": 14.63,
+        "error_redondeo_pct_max": 3.4,
+        "etf": "IEF",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 97.67
+      },
+      {
+        "acciones_max": 62.77,
+        "error_redondeo_pct_max": 0.8,
+        "etf": "DBC",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 22.76
+      },
+      {
+        "acciones_max": 13.35,
+        "error_redondeo_pct_max": 3.7,
+        "etf": "FXE",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 106.99
+      },
+      {
+        "acciones_max": 50.6,
+        "error_redondeo_pct_max": 1.0,
+        "etf": "UUP",
+        "max_por_activo": 1429,
+        "n_assets": 7,
+        "precio": 28.23
+      }
+    ],
+    "manifest_sha256": {
+      "nasdaq_DBC": "a1653d1b08868b0db3d63e0efd79a0eee1da657c1a7a5f60b5645c886ffb7710",
+      "nasdaq_EFA": "9f8302e712757181154c9730327047afd786a28e3671a3070420762e604debe1",
+      "nasdaq_FXE": "6dabbf2c1444deca60cefba285c9bd62c50989e67a9e40dd4767b2e4bb229ea9",
+      "nasdaq_GLD": "ce4b7d974987a71036c33e25bcc20cbbeb42ee4a3a0b8b77178544f911fe7a1f",
+      "nasdaq_IEF": "bf30a6fab49b1372ff8ca2296c60dbafb666f2f440c35882ffa66d948e7991b3",
+      "nasdaq_SPY": "a91a3827f8734d9c138750c8ca82a6822509fa6945ee3cb26f5c5058ca8ca6db",
+      "nasdaq_TLT": "27e0d09ad6cb47befec6b59d3780c72e4ffa90b580961a9e971adc128086d956",
+      "nasdaq_UUP": "6acc21f6bf653d30e64fe1d8d038cb3347737aadffecccb24b2a6229f981a51c",
+      "yahoo_DBC": "5b256ccbdc19a56c787074a46d91b58244ddf630a756f0a1c0e44eb48b771f1b",
+      "yahoo_EFA": "4d89965ad00af9ab9d917e780d6837fc2a9981e9c750748dd4bcaa63f16dfa4a",
+      "yahoo_FXE": "d47dbe59286e645a2e8cf3ec6dda4b629593279e1e0f57315b398e2520e8637d",
+      "yahoo_GLD": "15ce8b535fb938632037e2abd9e3c2a947637489b30eea2b5bf4102bf3963567",
+      "yahoo_IEF": "a8e5502134efa62fc2658f0c437d725323101e442a5d98b112975ed77ccd4cf9",
+      "yahoo_SPY": "8a00d1c2eebe602a52de271c4abf886cde41a27ed3edcbc6e90fa44ef27dd267",
+      "yahoo_TLT": "429a999d7c06c2f5627454c305bbcfe320af653d27879aeea101e0970a173515",
+      "yahoo_UUP": "23d665e82e072b0e2fd1402df8372a33fdb62b982a7b071f37ba74cfa3bb2ac6"
+    },
+    "rows": [
+      {
+        "dif_ret_tr_vs_adj_max_bps": 0.0,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.0,
+        "div_por_anio": 0.0,
+        "dividendos_2014": 0,
+        "etf": "GLD",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2004-11-18",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 99.96,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.0545,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      },
+      {
+        "dif_ret_tr_vs_adj_max_bps": 2.52,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.001,
+        "div_por_anio": 3.9,
+        "dividendos_2014": 47,
+        "etf": "SPY",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2000-01-03",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 99.96,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.07,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      },
+      {
+        "dif_ret_tr_vs_adj_max_bps": 4.55,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.001,
+        "div_por_anio": 2.0,
+        "dividendos_2014": 24,
+        "etf": "EFA",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2001-08-27",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 100.0,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.0037,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      },
+      {
+        "dif_ret_tr_vs_adj_max_bps": 0.84,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.002,
+        "div_por_anio": 11.9,
+        "dividendos_2014": 142,
+        "etf": "TLT",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2002-07-30",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 99.96,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.09,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      },
+      {
+        "dif_ret_tr_vs_adj_max_bps": 0.38,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.002,
+        "div_por_anio": 11.9,
+        "dividendos_2014": 142,
+        "etf": "IEF",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2002-07-30",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 99.96,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.02,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      },
+      {
+        "dif_ret_tr_vs_adj_max_bps": 3.36,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.0,
+        "div_por_anio": 0.4,
+        "dividendos_2014": 5,
+        "etf": "DBC",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2006-02-06",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 100.0,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.0017,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      },
+      {
+        "dif_ret_tr_vs_adj_max_bps": 0.17,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.001,
+        "div_por_anio": 3.0,
+        "dividendos_2014": 36,
+        "etf": "FXE",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2005-12-12",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 100.0,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.005,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      },
+      {
+        "dif_ret_tr_vs_adj_max_bps": 1.58,
+        "dif_ret_tr_vs_adj_mediana_bps": 0.0,
+        "div_por_anio": 0.5,
+        "dividendos_2014": 6,
+        "etf": "UUP",
+        "filas_nan": 0,
+        "fin": "2025-11-26",
+        "huecos_gt_4d": "ninguno",
+        "inicio": "2007-03-01",
+        "min_sesiones_anio": 250,
+        "nasdaq_coinciden_pct": 100.0,
+        "nasdaq_dias": 2263,
+        "nasdaq_max_dif": 0.0024,
+        "sesiones_2014": 2995,
+        "split_en_cruce": false,
+        "truncamiento_exacto": true,
+        "velas_incoherentes": 0
+      }
+    ],
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-29T04:59:02-05:00",
+          "git_commit": "c698722a64b63abd619fc130d3586a6101dc8f39",
+          "path": "experiments/auditoria_etfs.csv",
+          "sha256": "f357378293eb1f3442721997c833fd9ace566975b54a6749375754721e14f314"
+        },
+        {
+          "committed_at": "2026-11-29T04:59:02-05:00",
+          "git_commit": "c698722a64b63abd619fc130d3586a6101dc8f39",
+          "path": "experiments/auditoria_etfs_correlaciones.csv",
+          "sha256": "7348ecc78b5013ec80a9d09fa79d93f72012cde37c026dd181294b3982af8291"
+        },
+        {
+          "committed_at": "2026-11-29T04:59:02-05:00",
+          "git_commit": "c698722a64b63abd619fc130d3586a6101dc8f39",
+          "path": "experiments/auditoria_etfs_granularidad.csv",
+          "sha256": "b29b697722f9377a32279034278f924d4b48198364b7affc197838992804c6df"
+        },
+        {
+          "committed_at": "2026-11-29T04:59:02-05:00",
+          "git_commit": "c698722a64b63abd619fc130d3586a6101dc8f39",
+          "path": "experiments/auditoria_etfs_manifest.json",
+          "sha256": "c3368f8eb454e389eceeeafff150cbaeb79c551993d3400811f49da7732b5f8f"
+        }
+      ]
+    }
+  },
+  "holdout_boundary": {
+    "holdout_start": "2025-11-27T19:30:00+00:00",
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-29T05:21:06-05:00",
+          "git_commit": "e2384e3cb04f9da28a9ea11476b762f852fd87bf",
+          "path": "experiments/log.csv",
+          "sha256": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_15m.parquet",
+          "sha256": "750ec8e21afbce7df5282c094a5c6164e1617e64902421da0f032acedfa79308"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_1h.parquet",
+          "sha256": "c2718fba1c4275a41224795c4961441c348f05bfdb067ec83e73d9779b200f37"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_1d.parquet",
+          "sha256": "eb64c18f7ae52d2abab145474827451e17d62af79603df29c60753d6b511aea8"
+        }
+      ]
+    },
+    "trial4_strict_comparison": {
+      "metrics": {
+        "baseline_n_trades": {
+          "delta": 0,
+          "logged": 2178,
+          "strict": 2178
+        },
+        "baseline_sharpe_annualized": {
+          "delta": 4.08673455999653e-07,
+          "logged": 0.054567255154587935,
+          "strict": 0.054567663828043934
+        },
+        "dsr": {
+          "delta": 2.9616840120372245e-06,
+          "logged": 0.2905958062801536,
+          "strict": 0.2905987679641656
+        },
+        "max_drawdown": {
+          "delta": 0.0,
+          "logged": 0.14402513269210548,
+          "strict": 0.14402513269210548
+        },
+        "n_events": {
+          "delta": 0,
+          "logged": 11828,
+          "strict": 11828
+        },
+        "n_trades": {
+          "delta": 0,
+          "logged": 198,
+          "strict": 198
+        },
+        "profit_factor": {
+          "delta": 0.0,
+          "logged": 1.0684234176684244,
+          "strict": 1.0684234176684244
+        },
+        "psr": {
+          "delta": -6.665623608625992e-11,
+          "logged": 0.6259272993741218,
+          "strict": 0.6259272993074656
+        },
+        "sharpe_annualized": {
+          "delta": 8.696276637965017e-07,
+          "logged": 0.1161148751238763,
+          "strict": 0.1161157447515401
+        },
+        "sharpe_per_period": {
+          "delta": 1.6998848819012313e-08,
+          "logged": 0.0015169822783743982,
+          "strict": 0.0015169992772232173
+        }
+      },
+      "note": "Diagnostic only: strict end-of-bar slicing (research_slice(..., bar='1h')) excludes boundary bars closing after the hold-out seal without registering to experiments/log.csv; does not replace registered Trial 4.",
+      "removed_bars_count": 1,
+      "removed_bars_open": [
+        "2025-11-27T19:00:00+00:00"
+      ]
+    },
+    "trial5_etf": {
+      "last_session_bar_timestamp_utc": "2025-11-26T14:30:00+00:00",
+      "last_session_close_ny": "2025-11-26T16:00:00-05:00",
+      "last_session_close_utc": "2025-11-26T21:00:00+00:00",
+      "last_session_date": "2025-11-26",
+      "minutes_before_seal": 1350.0,
+      "strictly_before_seal": true
+    },
+    "xau": {
+      "15m": {
+        "bar_duration": "0 days 00:15:00",
+        "default_slice": {
+          "last_bar_close": "2025-11-27T19:30:00+00:00",
+          "last_bar_open": "2025-11-27T19:15:00+00:00",
+          "minutes_after_seal": 0.0,
+          "n_bars_total": 76379,
+          "straddling_bars_count": 0,
+          "straddling_bars_open": []
+        },
+        "strict_slice": {
+          "last_bar_close": "2025-11-27T19:30:00+00:00",
+          "last_bar_open": "2025-11-27T19:15:00+00:00",
+          "n_bars_total": 76379
+        }
+      },
+      "1d": {
+        "bar_duration": "1 days 00:00:00",
+        "default_slice": {
+          "last_bar_close": "2025-11-27T22:00:00+00:00",
+          "last_bar_open": "2025-11-26T22:00:00+00:00",
+          "minutes_after_seal": 150.0,
+          "n_bars_total": 3322,
+          "straddling_bars_count": 1,
+          "straddling_bars_open": [
+            "2025-11-26T22:00:00+00:00"
+          ]
+        },
+        "strict_slice": {
+          "last_bar_close": "2025-11-26T22:00:00+00:00",
+          "last_bar_open": "2025-11-25T22:00:00+00:00",
+          "n_bars_total": 3321
+        }
+      },
+      "1h": {
+        "bar_duration": "0 days 01:00:00",
+        "default_slice": {
+          "last_bar_close": "2025-11-27T20:00:00+00:00",
+          "last_bar_open": "2025-11-27T19:00:00+00:00",
+          "minutes_after_seal": 30.0,
+          "n_bars_total": 76380,
+          "straddling_bars_count": 1,
+          "straddling_bars_open": [
+            "2025-11-27T19:00:00+00:00"
+          ]
+        },
+        "strict_slice": {
+          "last_bar_close": "2025-11-27T19:00:00+00:00",
+          "last_bar_open": "2025-11-27T18:00:00+00:00",
+          "n_bars_total": 76379
+        }
+      }
+    }
+  },
+  "meta": {
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.34.237.2"
+    },
+    "contract_tolerance": 1e-09,
+    "generated_at": "2026-11-30T23:15:59.451696+00:00",
+    "git_commit": "d5e00ebe4a13aeeaa8145becf6c56abb9de0428b",
+    "log_sha256_after": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b",
+    "log_sha256_before": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b",
+    "schema_version": "1.0",
+    "seal_holdout_date": "2025-11-27",
+    "seal_holdout_start": "2025-11-27T19:30:00+00:00",
+    "seal_sealed_at": "2026-11-29T05:49:27.180279+00:00",
+    "versions": {
+      "hmmlearn": "0.3.3",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "python": "3.13.0",
+      "scikit_learn": "1.9.1"
+    },
+    "wall_time_s": 360.842
+  },
+  "mutations": {
+    "meta": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      },
+      "catalogue_file": "paper/mutations/catalogue.json",
+      "catalogue_schema_version": "1.0",
+      "catalogue_sha256": "53595fa45ddad01ae5e76a4e3860a3c8c2639f7e378d444849ffd668853dea89",
+      "generated_at": "2026-11-30T23:07:54.522391+00:00",
+      "git_commit": "18f71f9b2c2f26806860c4c9454d6488da77cf8c",
+      "n_mutants": 99,
+      "only": null,
+      "schema_version": "1.0",
+      "versions": {
+        "hmmlearn": "0.3.3",
+        "lightgbm": "4.7.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "pytest": "9.2.0",
+        "python": "3.13.0",
+        "scikit_learn": "1.9.1"
+      },
+      "wall_time_s": 2008.489
+    },
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-30T18:09:22-05:00",
+          "git_commit": "d5e00ebe4a13aeeaa8145becf6c56abb9de0428b",
+          "path": "paper/data/mutation_results.json",
+          "sha256": "3df9c188226ef35df0b85d3b304f3bbd87ccbebeda9418b5758a1f501d95df66"
+        }
+      ]
+    },
+    "summary": {
+      "by_module": {
+        "gold_quant_bot/backtest/engine.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 12,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 12
+        },
+        "gold_quant_bot/backtest/metrics.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        },
+        "gold_quant_bot/backtest/portfolio.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 7,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 7
+        },
+        "gold_quant_bot/backtest/positions.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 7,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 7
+        },
+        "gold_quant_bot/data/mt5_history.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 2,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 2
+        },
+        "gold_quant_bot/data/synchronizer.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        },
+        "gold_quant_bot/data/total_return.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        },
+        "gold_quant_bot/execution/risk_manager.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 8,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 8
+        },
+        "gold_quant_bot/experiments/criteria.py": {
+          "equivalent": 1,
+          "error": 0,
+          "killed": 5,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 6
+        },
+        "gold_quant_bot/experiments/holdout.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 3,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 3
+        },
+        "gold_quant_bot/experiments/run.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 3,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 3
+        },
+        "gold_quant_bot/features/kalman.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        },
+        "gold_quant_bot/features/pipeline.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        },
+        "gold_quant_bot/features/sessions.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        },
+        "gold_quant_bot/features/volatility.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        },
+        "gold_quant_bot/models/cv.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 4
+        },
+        "gold_quant_bot/models/events.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 2,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 2
+        },
+        "gold_quant_bot/models/labeling.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 2,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 2
+        },
+        "gold_quant_bot/models/meta_model.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 4
+        },
+        "gold_quant_bot/models/regime.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 4
+        },
+        "gold_quant_bot/paper/ablation.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 8,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 8
+        },
+        "gold_quant_bot/paper/leaky.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 3,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 3
+        },
+        "gold_quant_bot/paper/noise_floor.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 10,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 10
+        },
+        "gold_quant_bot/strategies/tsmom.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 6,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 6
+        },
+        "paper/scripts/run_ablation_noise.py": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 1
+        }
+      },
+      "by_origin": {
+        "historical": {
+          "equivalent": 1,
+          "error": 0,
+          "killed": 64,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 65
+        },
+        "paper": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 12,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 12
+        },
+        "review": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 22,
+          "not_applicable": 0,
+          "survived": 0,
+          "timeout": 0,
+          "total": 22
+        }
+      },
+      "by_safeguard": {
+        "ablation_correctness": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 10,
+          "modules": [
+            "gold_quant_bot/paper/ablation.py",
+            "gold_quant_bot/paper/leaky.py"
+          ],
+          "non_equivalent_total": 10,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "wrong RTS recursion",
+            "wrong RTS gain",
+            "leaky HMM lever is actually causal",
+            "leaky kf_dist_atr formula broken",
+            "evaluation window not fixed",
+            "safe HMM fit sees future under leaky CV",
+            "leave-one-out row missing",
+            "reproduction check always passes",
+            "NaN accepted as a match",
+            "cost lever has no effect"
+          ],
+          "timeout": 0,
+          "total": 10
+        },
+        "acceptance_criteria": {
+          "equivalent": 1,
+          "error": 0,
+          "killed": 4,
+          "modules": [
+            "gold_quant_bot/experiments/criteria.py"
+          ],
+          "non_equivalent_total": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "MaxDD criterion relaxed",
+            "Calmar criterion relaxed",
+            "negative-baseline CAGR rule skipped",
+            "empty sensitivity passes",
+            "flat years counted as positive"
+          ],
+          "timeout": 0,
+          "total": 5
+        },
+        "conservative_fills": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 2,
+          "modules": [
+            "gold_quant_bot/backtest/engine.py",
+            "gold_quant_bot/models/labeling.py"
+          ],
+          "non_equivalent_total": 2,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "optimistic intrabar ordering",
+            "optimistic barrier ordering in labels"
+          ],
+          "timeout": 0,
+          "total": 2
+        },
+        "data_forensics": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 2,
+          "modules": [
+            "gold_quant_bot/data/mt5_history.py"
+          ],
+          "non_equivalent_total": 2,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "server time as fixed UTC+2 for all epochs",
+            "New York + 7 h applied before April 2021"
+          ],
+          "timeout": 0,
+          "total": 2
+        },
+        "forward_only_hmm": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 4,
+          "modules": [
+            "gold_quant_bot/models/meta_model.py",
+            "gold_quant_bot/models/regime.py"
+          ],
+          "non_equivalent_total": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "forward-backward smoothing (predict_proba)",
+            "state labels switch between windows",
+            "scaling with out-of-sample statistics",
+            "HMM fitted with future data"
+          ],
+          "timeout": 0,
+          "total": 4
+        },
+        "next_open_execution": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 6,
+          "modules": [
+            "gold_quant_bot/backtest/engine.py",
+            "gold_quant_bot/backtest/portfolio.py",
+            "gold_quant_bot/backtest/positions.py",
+            "gold_quant_bot/models/labeling.py"
+          ],
+          "non_equivalent_total": 6,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "fills at the signal bar close",
+            "overnight gap credited to the new position",
+            "missing target closes the position",
+            "executes at the decision session",
+            "label entry at the event close"
+          ],
+          "timeout": 0,
+          "total": 6
+        },
+        "noise_floor_correctness": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 11,
+          "modules": [
+            "gold_quant_bot/paper/noise_floor.py",
+            "paper/scripts/run_ablation_noise.py"
+          ],
+          "non_equivalent_total": 11,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "decision threshold relaxed",
+            "one-sided p-value",
+            "ties counted as positive",
+            "population standard deviation",
+            "seed not applied",
+            "parallel worker ignores seed",
+            "paired difference sign inverted",
+            "percentile rank without mid-rank",
+            "quantile method changed",
+            "seed-0 consistency check skipped",
+            "R5 identity check skipped"
+          ],
+          "timeout": 0,
+          "total": 11
+        },
+        "one_position": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "modules": [
+            "gold_quant_bot/backtest/engine.py"
+          ],
+          "non_equivalent_total": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "overlapping positions"
+          ],
+          "timeout": 0,
+          "total": 1
+        },
+        "purged_cv": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 7,
+          "modules": [
+            "gold_quant_bot/models/cv.py",
+            "gold_quant_bot/models/meta_model.py"
+          ],
+          "non_equivalent_total": 7,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "train overlaps test labels",
+            "no post-test embargo",
+            "walk-forward without embargo",
+            "train labels not yet resolved",
+            "model trained on its own test block",
+            "splitter's purge bypassed",
+            "fold features fitted on test events"
+          ],
+          "timeout": 0,
+          "total": 7
+        },
+        "realistic_costs": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 15,
+          "modules": [
+            "gold_quant_bot/backtest/engine.py",
+            "gold_quant_bot/backtest/portfolio.py",
+            "gold_quant_bot/backtest/positions.py"
+          ],
+          "non_equivalent_total": 15,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "exit without spread or slippage",
+            "stop fills without slippage",
+            "no triple swap day",
+            "swap charged on weekends",
+            "short swap at long rate",
+            "cost charged every bar",
+            "no reopen spread multiplier",
+            "borrow per session not per calendar day",
+            "borrow charged on longs",
+            "trading fee not deducted",
+            "units rounded up",
+            "execution cost ignores the exit spread"
+          ],
+          "timeout": 0,
+          "total": 15
+        },
+        "risk_controls": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 7,
+          "modules": [
+            "gold_quant_bot/execution/risk_manager.py"
+          ],
+          "non_equivalent_total": 7,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "kill-switch state lost on restart",
+            "corrupt state fails open",
+            "trailing stop loosens",
+            "position size ignores costs",
+            "kill-switch threshold off by epsilon",
+            "close-all order sent repeatedly",
+            "no leverage cap"
+          ],
+          "timeout": 0,
+          "total": 7
+        },
+        "sealed_holdout": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 3,
+          "modules": [
+            "gold_quant_bot/experiments/holdout.py"
+          ],
+          "non_equivalent_total": 3,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "hold-out data accepted",
+            "corrupt seal silently regenerated",
+            "strict slice admits the bar straddling the seal"
+          ],
+          "timeout": 0,
+          "total": 3
+        },
+        "signal_spec": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 4,
+          "modules": [
+            "gold_quant_bot/strategies/tsmom.py"
+          ],
+          "non_equivalent_total": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "volatility not annualised",
+            "weights not divided by N",
+            "no per-asset weight cap",
+            "long-only baseline ignored"
+          ],
+          "timeout": 0,
+          "total": 4
+        },
+        "tax_asymmetry": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 1,
+          "modules": [
+            "gold_quant_bot/backtest/portfolio.py"
+          ],
+          "non_equivalent_total": 1,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "shorts pay withheld dividend"
+          ],
+          "timeout": 0,
+          "total": 1
+        },
+        "trial_registry_dsr": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 4,
+          "modules": [
+            "gold_quant_bot/backtest/metrics.py",
+            "gold_quant_bot/experiments/criteria.py",
+            "gold_quant_bot/experiments/run.py",
+            "gold_quant_bot/paper/ablation.py"
+          ],
+          "non_equivalent_total": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "DSR ignores previous trials",
+            "DSR without trial penalty",
+            "ablation DSR ignores trials 1-3",
+            "expected max Sharpe set to zero"
+          ],
+          "timeout": 0,
+          "total": 4
+        },
+        "truncation_invariance": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 13,
+          "modules": [
+            "gold_quant_bot/backtest/engine.py",
+            "gold_quant_bot/data/synchronizer.py",
+            "gold_quant_bot/data/total_return.py",
+            "gold_quant_bot/experiments/run.py",
+            "gold_quant_bot/features/kalman.py",
+            "gold_quant_bot/features/pipeline.py",
+            "gold_quant_bot/features/volatility.py",
+            "gold_quant_bot/models/events.py",
+            "gold_quant_bot/models/regime.py",
+            "gold_quant_bot/strategies/tsmom.py"
+          ],
+          "non_equivalent_total": 13,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "Hurst uses future prices",
+            "uses the bar's own closing spread",
+            "primary side from future velocity",
+            "CUSUM not reset after an event",
+            "CUSUM threshold from the future",
+            "Hurst filter reads future values",
+            "momentum from future prices",
+            "rebalance flag uses next session",
+            "Kalman update uses y[t+1]",
+            "centred rolling window",
+            "true range uses next close",
+            "auxiliary data aligned to nearest (future) bar",
+            "dividend credited one session early"
+          ],
+          "timeout": 0,
+          "total": 13
+        },
+        "zoneinfo_sessions": {
+          "equivalent": 0,
+          "error": 0,
+          "killed": 4,
+          "modules": [
+            "gold_quant_bot/backtest/engine.py",
+            "gold_quant_bot/execution/risk_manager.py",
+            "gold_quant_bot/features/sessions.py"
+          ],
+          "non_equivalent_total": 4,
+          "not_applicable": 0,
+          "survived": 0,
+          "threats": [
+            "rollover at fixed UTC hour",
+            "broker day at UTC midnight",
+            "kill-switch day at UTC midnight",
+            "broker day at fixed UTC hour"
+          ],
+          "timeout": 0,
+          "total": 4
+        }
+      },
+      "totals": {
+        "equivalent": 1,
+        "error": 0,
+        "killed": 98,
+        "non_equivalent_total": 98,
+        "not_applicable": 0,
+        "survived": 0,
+        "timeout": 0,
+        "total": 99
+      }
+    },
+    "survived_ids": []
+  },
+  "noise_floor": {
+    "meta": {
+      "ablation_results_sha256": "702e3e965a0f17904e9fd507bd54419c189b51179e1d9fb9352cc817ed8bb2e0",
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      },
+      "bonferroni_tests": 20,
+      "data_end": "2025-11-27T19:00:00+00:00",
+      "data_file": "data_store/XAU_USD_1h.parquet",
+      "data_sha256": "c2718fba1c4275a41224795c4961441c348f05bfdb067ec83e73d9779b200f37",
+      "data_start": "2013-01-02T01:00:00+00:00",
+      "decision_rule": "Paired difference Delta_X(s) = metric_X(s) - metric_R6(s) over seeds s=0..19; ties (Delta == 0) removed and counted; exact two-sided binomial sign test (p = 0.5 on non-ties); distinguishable iff max(n_pos, n_neg) >= 18 (p_sign <= 4.02e-4 < Bonferroni alpha = 0.05/20 = 0.0025). R5 shares R6 backtest (Delta = 0, not contrasted).",
+      "generated_at": "2026-11-29T21:05:14.696129+00:00",
+      "git_commit": "896d15eca6fb88ec9072895437bbbbb6e69257e2",
+      "lever_order": [
+        "K",
+        "CV",
+        "HF",
+        "HI",
+        "C",
+        "S"
+      ],
+      "log_sha256_after": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b",
+      "log_sha256_before": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b",
+      "n_bars": 76380,
+      "note": "Characterisation of already-registered trial 4 and of the frozen ablation rows. Not a new trial; no seed is selected.",
+      "quantile_method": "linear",
+      "reference_metrics": {
+        "baseline_max_drawdown": 0.38447350569014693,
+        "baseline_n_trades": 2178,
+        "baseline_sharpe_annualized": 0.054567255154587935,
+        "dsr": 0.2905958062801536,
+        "max_drawdown": 0.14402513269210548,
+        "n_events": 11828,
+        "n_trades": 198,
+        "oos_start": "2018-04-17T03:00:00+00:00",
+        "profit_factor": 1.0684234176684244,
+        "psr": 0.6259272993741218,
+        "sharpe_annualized": 0.1161148751238763,
+        "sharpe_per_period": 0.0015169822783743982,
+        "sortino_annualized": 0.17216474282922667,
+        "win_rate": 0.4090909090909091
+      },
+      "reference_trial": 4,
+      "schema_version": "1.0",
+      "seal_holdout_start": "2025-11-27T19:30:00+00:00",
+      "seal_sealed_at": "2026-11-29T05:49:27.180279+00:00",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "versions": {
+        "hmmlearn": "0.3.3",
+        "lightgbm": "4.7.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "python": "3.13.0",
+        "scikit_learn": "1.9.1"
+      },
+      "wall_time_s": 1169.267
+    },
+    "n_seeds": 20,
+    "r6_distribution": {
+      "auc_oos": {
+        "max": 0.5154686302227286,
+        "mean": 0.5120318925196974,
+        "min": 0.506573175105762,
+        "n_seeds": 20,
+        "percentile_rank": 32.5,
+        "q05": 0.5097644854542095,
+        "q50": 0.5118828916309923,
+        "q95": 0.5147844637348836,
+        "rank_ascending": 7,
+        "registered_value": 0.5109657552680343,
+        "seed0_value": 0.5109657552680343,
+        "std": 0.002127490852603853
+      },
+      "sharpe_annualized": {
+        "max": 0.688851604514294,
+        "mean": 0.35253008364349564,
+        "min": 0.0783259074502433,
+        "n_seeds": 20,
+        "percentile_rank": 12.5,
+        "q05": 0.09807764341706073,
+        "q50": 0.3609511346407789,
+        "q95": 0.6264305919311732,
+        "rank_ascending": 3,
+        "registered_value": 0.1161148751238763,
+        "seed0_value": 0.1161148751238763,
+        "std": 0.18586880726727104
+      }
+    },
+    "r6_dsr_max": 0.6483601735524814,
+    "r6_dsr_max_seed": 19,
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-29T16:06:37-05:00",
+          "git_commit": "1a466a5917b457aa8ae6590730c425a1c4fe1d61",
+          "path": "paper/data/ablation_noise_floor.json",
+          "sha256": "9095da1c0d440433fb864600c688de423579c40a00a5124495dd380d0b17b2e1"
+        }
+      ]
+    },
+    "summary": {
+      "L-C": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "q05": 0.0,
+            "q50": 0.0,
+            "q95": 0.0,
+            "std": 0.0
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.5154686302227286,
+            "mean": 0.5120318925196974,
+            "min": 0.506573175105762,
+            "q05": 0.5097644854542095,
+            "q50": 0.5118828916309923,
+            "q95": 0.5147844637348836,
+            "std": 0.002127490852603853
+          },
+          "n_neg": 0,
+          "n_pos": 0,
+          "n_ties": 20,
+          "p_sign": 1.0
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.11040690183638469,
+            "mean": 0.03400560034595375,
+            "min": -0.0004925975114371262,
+            "q05": 0.010569083135640997,
+            "q50": 0.02421369696449567,
+            "q95": 0.09006986219036489,
+            "std": 0.0271620111223246
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.7992585063506786,
+            "mean": 0.38653568398944943,
+            "min": 0.11688144106399516,
+            "q05": 0.12146735224087189,
+            "q50": 0.3749548938492005,
+            "q95": 0.6587086224547524,
+            "std": 0.20131765788841505
+          },
+          "n_neg": 1,
+          "n_pos": 19,
+          "n_ties": 0,
+          "p_sign": 4.00543212890625e-05
+        }
+      },
+      "L-CV": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.0066827837719481975,
+            "mean": 0.0018198855164069216,
+            "min": -0.00253180581049417,
+            "q05": -0.0024350920292542932,
+            "q50": 0.0018350446179313806,
+            "q95": 0.006012957322433666,
+            "std": 0.0028305157458695606
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.5181813160621637,
+            "mean": 0.5138517780361043,
+            "min": 0.5106804982854563,
+            "q05": 0.5109619215376913,
+            "q50": 0.513219765718766,
+            "q95": 0.5177273234850205,
+            "std": 0.002321395468944127
+          },
+          "n_neg": 7,
+          "n_pos": 13,
+          "n_ties": 0,
+          "p_sign": 0.26317596435546875
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.5778471100114734,
+            "mean": 0.16567985487034836,
+            "min": -0.19823205202815541,
+            "q05": -0.10500537728417586,
+            "q50": 0.1559567711701565,
+            "q95": 0.4885668041090657,
+            "std": 0.19456988379245885
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.7302626826807395,
+            "mean": 0.518209938513844,
+            "min": 0.2420855509411349,
+            "q05": 0.25767866609254203,
+            "q50": 0.5031783819245705,
+            "q95": 0.7210281399490365,
+            "std": 0.14846849385620242
+          },
+          "n_neg": 5,
+          "n_pos": 15,
+          "n_ties": 0,
+          "p_sign": 0.04138946533203125
+        }
+      },
+      "L-HF": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.005895625447804531,
+            "mean": 0.00019398075175764974,
+            "min": -0.005047573420224327,
+            "q05": -0.004627475479134779,
+            "q50": -0.0001590097551711911,
+            "q95": 0.0055909811107732075,
+            "std": 0.003265588613282748
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.5172608777166954,
+            "mean": 0.512225873271455,
+            "min": 0.5073529575728696,
+            "q05": 0.5087949461999842,
+            "q50": 0.5119104653290978,
+            "q95": 0.5164056899762618,
+            "std": 0.002574779684739463
+          },
+          "n_neg": 10,
+          "n_pos": 10,
+          "n_ties": 0,
+          "p_sign": 1.0
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.5192060441072754,
+            "mean": 0.08946116303073366,
+            "min": -0.4624592786050689,
+            "q05": -0.4085624882289207,
+            "q50": 0.0848611690358579,
+            "q95": 0.5016052242328447,
+            "std": 0.27646225288392917
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.9269522499937299,
+            "mean": 0.4419912466742292,
+            "min": -0.048486252693517584,
+            "q05": 0.07886454750015137,
+            "q50": 0.48676518600812246,
+            "q95": 0.6981404244514461,
+            "std": 0.24529954116401567
+          },
+          "n_neg": 7,
+          "n_pos": 13,
+          "n_ties": 0,
+          "p_sign": 0.26317596435546875
+        }
+      },
+      "L-HI": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.009773353635808668,
+            "mean": 0.0041594945033569695,
+            "min": 8.60230768267023e-05,
+            "q05": 0.0009289077161927618,
+            "q50": 0.003914135761396931,
+            "q95": 0.008152277484544692,
+            "std": 0.0026682533752243644
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.5203960457858898,
+            "mean": 0.5161913870230543,
+            "min": 0.5124428992881612,
+            "q05": 0.5136429812459401,
+            "q50": 0.5158255873969588,
+            "q95": 0.5196148396068428,
+            "std": 0.002112533728688671
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.7656749535340466,
+            "mean": 0.07371721977350207,
+            "min": -0.5154193178514459,
+            "q05": -0.35264770021935016,
+            "q50": 0.04648434968143095,
+            "q95": 0.40488601867105617,
+            "std": 0.2832450792404297
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.9592507311492405,
+            "mean": 0.4262473034169977,
+            "min": 0.15526931594341567,
+            "q05": 0.1644549072082991,
+            "q50": 0.42997839227594825,
+            "q95": 0.6761655683066994,
+            "std": 0.18980319052440323
+          },
+          "n_neg": 6,
+          "n_pos": 14,
+          "n_ties": 0,
+          "p_sign": 0.11531829833984375
+        }
+      },
+      "L-K": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.26047982657264646,
+            "mean": 0.25472874559092784,
+            "min": 0.25078972584477077,
+            "q05": 0.2512506780720536,
+            "q50": 0.25486302333279987,
+            "q95": 0.25846804549528424,
+            "std": 0.002735347672411631
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.7688607513478479,
+            "mean": 0.7667606381106253,
+            "min": 0.764536264981154,
+            "q05": 0.7651508624362872,
+            "q50": 0.766733113294088,
+            "q95": 0.7688198941983005,
+            "std": 0.0010937975373024487
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 7.407320852235631,
+            "mean": 7.121418087355219,
+            "min": 6.783987694786414,
+            "q05": 6.868961793121257,
+            "q50": 7.11671181946841,
+            "q95": 7.400891787012405,
+            "std": 0.20354135277122565
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 7.747652634122446,
+            "mean": 7.473948170998713,
+            "min": 7.211144217540865,
+            "q05": 7.238802368773856,
+            "q50": 7.479243029493292,
+            "q95": 7.68888826149805,
+            "std": 0.1303206373476626
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        }
+      },
+      "R0": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.26582980349990537,
+            "mean": 0.26035101590724496,
+            "min": 0.25632348222889,
+            "q05": 0.2570613683022508,
+            "q50": 0.2602078780025821,
+            "q95": 0.2634354784445603,
+            "std": 0.002272485458111921
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.7738080504035459,
+            "mean": 0.7723829084269425,
+            "min": 0.771287331527973,
+            "q05": 0.7714145939826738,
+            "q50": 0.7723965672985746,
+            "q95": 0.7732655582512249,
+            "std": 0.0006694357893811814
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 7.9195789167660395,
+            "mean": 7.476310769010878,
+            "min": 7.002599773662937,
+            "q05": 7.156585228720137,
+            "q50": 7.548538492111741,
+            "q95": 7.725390126518792,
+            "std": 0.22702372929871237
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 8.018696125233985,
+            "mean": 7.828840852654373,
+            "min": 7.668704535566081,
+            "q05": 7.690314036046674,
+            "q50": 7.797771506706729,
+            "q95": 7.998140127552401,
+            "std": 0.11066912727916602
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        }
+      },
+      "R1": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.013291465910418299,
+            "mean": 0.007720077991969254,
+            "min": 0.0016061357524772557,
+            "q05": 0.003645109952587056,
+            "q50": 0.008526833796725808,
+            "q95": 0.010808276432026889,
+            "std": 0.002800992755786203
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.5242572211784526,
+            "mean": 0.5197519705116667,
+            "min": 0.5153526748888605,
+            "q05": 0.515406042645147,
+            "q50": 0.5193818225605511,
+            "q95": 0.5240975252970456,
+            "std": 0.00288263806975662
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.4931282352336344,
+            "mean": 0.12782046300157981,
+            "min": -0.2615501334228468,
+            "q05": -0.23418724658071954,
+            "q50": 0.1523120201894877,
+            "q95": 0.3707572088874113,
+            "std": 0.19331141608141425
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.7934574360605477,
+            "mean": 0.48035054664507537,
+            "min": 0.22744733889094507,
+            "q05": 0.2959747180018248,
+            "q50": 0.4231273167199283,
+            "q95": 0.7731325645208886,
+            "std": 0.16113909211273092
+          },
+          "n_neg": 4,
+          "n_pos": 16,
+          "n_ties": 0,
+          "p_sign": 0.01181793212890625
+        }
+      },
+      "R2": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.009935107895923556,
+            "mean": 0.005594205904081944,
+            "min": 0.00029546311033712414,
+            "q05": 0.0026629545521987988,
+            "q50": 0.005792277683521141,
+            "q95": 0.009893309943290018,
+            "std": 0.002452374829031946
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.5215854456158334,
+            "mean": 0.5176260984237794,
+            "min": 0.5104889832998589,
+            "q05": 0.5135415374819613,
+            "q50": 0.5178991037647575,
+            "q95": 0.5213146144373654,
+            "std": 0.002713094960661294
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.49067748379350745,
+            "mean": 0.11452439776917314,
+            "min": -0.20595527044642895,
+            "q05": -0.10083548494940145,
+            "q50": 0.07362119657212143,
+            "q95": 0.3863741172130105,
+            "std": 0.1956659449298981
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.7812106896144172,
+            "mean": 0.46705448141266875,
+            "min": 0.06950826907630896,
+            "q05": 0.09683468076116969,
+            "q50": 0.4925968745169268,
+            "q95": 0.7739050559209412,
+            "std": 0.21510063193363735
+          },
+          "n_neg": 8,
+          "n_pos": 12,
+          "n_ties": 0,
+          "p_sign": 0.5034446716308594
+        }
+      },
+      "R3": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.009773353635808668,
+            "mean": 0.0041594945033569695,
+            "min": 8.60230768267023e-05,
+            "q05": 0.0009289077161927618,
+            "q50": 0.003914135761396931,
+            "q95": 0.008152277484544692,
+            "std": 0.0026682533752243644
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.5203960457858898,
+            "mean": 0.5161913870230543,
+            "min": 0.5124428992881612,
+            "q05": 0.5136429812459401,
+            "q50": 0.5158255873969588,
+            "q95": 0.5196148396068428,
+            "std": 0.002112533728688671
+          },
+          "n_neg": 0,
+          "n_pos": 20,
+          "n_ties": 0,
+          "p_sign": 1.9073486328125e-06
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.779850157632398,
+            "mean": 0.09618648023873096,
+            "min": -0.5062456693034781,
+            "q05": -0.33644106418059144,
+            "q50": 0.06421332144257777,
+            "q95": 0.4330937488380633,
+            "std": 0.2829745138729048
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.9734259352475919,
+            "mean": 0.4487165638822265,
+            "min": 0.1826059352108158,
+            "q05": 0.18569998729658774,
+            "q50": 0.44194690491348976,
+            "q95": 0.6997195505831115,
+            "std": 0.18878589323370834
+          },
+          "n_neg": 5,
+          "n_pos": 15,
+          "n_ties": 0,
+          "p_sign": 0.04138946533203125
+        }
+      },
+      "R4": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "q05": 0.0,
+            "q50": 0.0,
+            "q95": 0.0,
+            "std": 0.0
+          },
+          "distinguishable": false,
+          "metric": {
+            "max": 0.5154686302227286,
+            "mean": 0.5120318925196974,
+            "min": 0.506573175105762,
+            "q05": 0.5097644854542095,
+            "q50": 0.5118828916309923,
+            "q95": 0.5147844637348836,
+            "std": 0.002127490852603853
+          },
+          "n_neg": 0,
+          "n_pos": 0,
+          "n_ties": 20,
+          "p_sign": 1.0
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.11040690183638469,
+            "mean": 0.03400560034595375,
+            "min": -0.0004925975114371262,
+            "q05": 0.010569083135640997,
+            "q50": 0.02421369696449567,
+            "q95": 0.09006986219036489,
+            "std": 0.0271620111223246
+          },
+          "distinguishable": true,
+          "metric": {
+            "max": 0.7992585063506786,
+            "mean": 0.38653568398944943,
+            "min": 0.11688144106399516,
+            "q05": 0.12146735224087189,
+            "q50": 0.3749548938492005,
+            "q95": 0.6587086224547524,
+            "std": 0.20131765788841505
+          },
+          "n_neg": 1,
+          "n_pos": 19,
+          "n_ties": 0,
+          "p_sign": 4.00543212890625e-05
+        }
+      },
+      "R5": {
+        "auc_oos": {
+          "delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "q05": 0.0,
+            "q50": 0.0,
+            "q95": 0.0,
+            "std": 0.0
+          },
+          "distinguishable": null,
+          "metric": {
+            "max": 0.5154686302227286,
+            "mean": 0.5120318925196974,
+            "min": 0.506573175105762,
+            "q05": 0.5097644854542095,
+            "q50": 0.5118828916309923,
+            "q95": 0.5147844637348836,
+            "std": 0.002127490852603853
+          },
+          "n_neg": 0,
+          "n_pos": 0,
+          "n_ties": 20,
+          "p_sign": null
+        },
+        "sharpe_annualized": {
+          "delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "q05": 0.0,
+            "q50": 0.0,
+            "q95": 0.0,
+            "std": 0.0
+          },
+          "distinguishable": null,
+          "metric": {
+            "max": 0.688851604514294,
+            "mean": 0.35253008364349564,
+            "min": 0.0783259074502433,
+            "q05": 0.09807764341706073,
+            "q50": 0.3609511346407789,
+            "q95": 0.6264305919311732,
+            "std": 0.18586880726727104
+          },
+          "n_neg": 0,
+          "n_pos": 0,
+          "n_ties": 20,
+          "p_sign": null
+        }
+      },
+      "R6": {
+        "auc_oos": {
+          "delta": null,
+          "distinguishable": null,
+          "metric": {
+            "max": 0.5154686302227286,
+            "mean": 0.5120318925196974,
+            "min": 0.506573175105762,
+            "q05": 0.5097644854542095,
+            "q50": 0.5118828916309923,
+            "q95": 0.5147844637348836,
+            "std": 0.002127490852603853
+          },
+          "n_neg": null,
+          "n_pos": null,
+          "n_ties": null,
+          "p_sign": null
+        },
+        "sharpe_annualized": {
+          "delta": null,
+          "distinguishable": null,
+          "metric": {
+            "max": 0.688851604514294,
+            "mean": 0.35253008364349564,
+            "min": 0.0783259074502433,
+            "q05": 0.09807764341706073,
+            "q50": 0.3609511346407789,
+            "q95": 0.6264305919311732,
+            "std": 0.18586880726727104
+          },
+          "n_neg": null,
+          "n_pos": null,
+          "n_ties": null,
+          "p_sign": null
+        }
+      }
+    }
+  },
+  "trial5": {
+    "basket": [
+      "GLD",
+      "SPY",
+      "EFA",
+      "TLT",
+      "DBC",
+      "UUP"
+    ],
+    "dsr_threshold": 0.95,
+    "first_decision": "2015-01-02T14:30:00+00:00",
+    "n_trials": 5,
+    "oos_end": "2025-11-26T14:30:00+00:00",
+    "oos_start": "2015-01-05T14:30:00+00:00",
+    "scenarios": {
+      "base": {
+        "baseline_trades": 786,
+        "checks": [
+          {
+            "id": "dsr",
+            "label_en": "DSR",
+            "name": "DSR",
+            "passed": false,
+            "threshold": "> 0.95",
+            "threshold_en": "> 0.95",
+            "threshold_num": 0.95,
+            "value": "0.033",
+            "value_num": 0.033102093376372044
+          },
+          {
+            "id": "sharpe_vs_signal",
+            "label_en": "Sharpe vs signal baseline",
+            "name": "Sharpe vs valor de la se\u00f1al",
+            "passed": false,
+            "threshold": "mayor",
+            "threshold_en": "Higher",
+            "threshold_num": 0.7359394947590907,
+            "value": "0.121 vs 0.736",
+            "value_num": 0.12109769229404659
+          },
+          {
+            "id": "sharpe_vs_passive",
+            "label_en": "Sharpe vs equal-exposure portfolio",
+            "name": "Sharpe vs pasiva igual exposici\u00f3n",
+            "passed": false,
+            "threshold": "mayor",
+            "threshold_en": "Higher",
+            "threshold_num": 0.8228058586719423,
+            "value": "0.121 vs 0.823",
+            "value_num": 0.12109769229404659
+          },
+          {
+            "id": "maxdd_vs_signal",
+            "label_en": "MaxDD vs signal baseline",
+            "name": "MaxDD",
+            "passed": false,
+            "threshold": "\u2264 11.51%",
+            "threshold_en": "<= 11.51%",
+            "threshold_num": 11.508177641727855,
+            "value": "17.79% vs 15.34%",
+            "value_num": 17.785131137445397
+          },
+          {
+            "id": "calmar_vs_signal",
+            "label_en": "Calmar vs signal baseline",
+            "name": "Calmar",
+            "passed": false,
+            "threshold": "\u2265 0.411",
+            "threshold_en": ">= 0.411",
+            "threshold_num": 0.4112343066100197,
+            "value": "0.043 vs 0.329",
+            "value_num": 0.043428667348238414
+          },
+          {
+            "id": "cagr_vs_signal",
+            "label_en": "CAGR vs signal baseline",
+            "name": "CAGR",
+            "passed": false,
+            "threshold": "\u2265 2.52% y > 0",
+            "threshold_en": ">= 2.52% (> 0)",
+            "threshold_num": 2.5240306415151395,
+            "value": "0.77% vs 5.05%",
+            "value_num": 0.7723845439129133
+          },
+          {
+            "id": "positive_years",
+            "label_en": "Positive OOS years",
+            "name": "A\u00f1os positivos",
+            "passed": true,
+            "threshold": "\u2265 60%",
+            "threshold_en": ">= 60%",
+            "threshold_num": 60.0,
+            "value": "7/11 = 63.6%",
+            "value_num": 63.63636363636363
+          },
+          {
+            "id": "sensitivity",
+            "label_en": "Sensitivity max drop",
+            "name": "Sensibilidad \u00b120 %",
+            "passed": false,
+            "threshold": "< 25% en las 8",
+            "threshold_en": "< 25%",
+            "threshold_num": 25.0,
+            "value": "ca\u00edda m\u00e1x. 179.9%",
+            "value_num": 179.94138248257858
+          }
+        ],
+        "costs": {
+          "borrow": 0.03403824131887956,
+          "cash_interest": 0.0,
+          "distributions": 0.007882330642038811,
+          "trading": 0.01577208507149007
+        },
+        "gross_mean": 0.9257142104537092,
+        "long_share": 0.6405300267444688,
+        "long_share_pct": 64.05300267444687,
+        "n_decisions": 130,
+        "n_trades": 786,
+        "reports": {
+          "estrategia": {
+            "cagr": 0.007723845439129133,
+            "cagr_pct": 0.7723845439129133,
+            "calmar": 0.043428667348238414,
+            "drawdown_duration_seconds": 305593200.0,
+            "drawdown_peak_date": "2016-01-20T14:30:00+00:00",
+            "drawdown_recovery_date": "2025-09-26T13:30:00+00:00",
+            "drawdown_trough_date": "2021-03-04T14:30:00+00:00",
+            "dsr": 0.033102093376372044,
+            "dsr_benchmark": 0.04276309088269242,
+            "end": "2025-11-26T14:30:00+00:00",
+            "expectancy": null,
+            "exposure": 1.0,
+            "kurtosis": 10.752428931063646,
+            "max_drawdown": 0.17785131137445398,
+            "max_drawdown_pct": 17.785131137445397,
+            "n_bars": 2742,
+            "n_trades": 0,
+            "n_trials": 5,
+            "periods_per_year": 251.76357466063348,
+            "profit_factor": null,
+            "profit_factor_no_losses": false,
+            "psr": 0.6550850198283082,
+            "sharpe_annualized": 0.12109769229404659,
+            "sharpe_per_period": 0.007632018579064333,
+            "sharpe_variance": 0.0012857393492443268,
+            "skewness": -0.30014909879429114,
+            "sortino_annualized": 0.1647744105739289,
+            "sortino_no_downside": false,
+            "sortino_per_period": 0.010384684786569,
+            "start": "2015-01-05T14:30:00+00:00",
+            "total_return": 0.08740976812473908,
+            "total_return_pct": 8.740976812473908,
+            "win_rate": null
+          },
+          "pasiva": {
+            "cagr": 0.060502645538224036,
+            "cagr_pct": 6.050264553822403,
+            "calmar": 0.4034573472458836,
+            "drawdown_duration_seconds": 12524400.0,
+            "drawdown_peak_date": "2020-02-20T14:30:00+00:00",
+            "drawdown_recovery_date": "2020-07-14T13:30:00+00:00",
+            "drawdown_trough_date": "2020-03-18T13:30:00+00:00",
+            "dsr": 0.996102361496101,
+            "dsr_benchmark": 0.0,
+            "end": "2025-11-26T14:30:00+00:00",
+            "expectancy": null,
+            "exposure": 1.0,
+            "kurtosis": 12.483889729705211,
+            "max_drawdown": 0.14996045046950457,
+            "max_drawdown_pct": 14.996045046950456,
+            "n_bars": 2742,
+            "n_trades": 0,
+            "n_trials": 1,
+            "periods_per_year": 251.76357466063348,
+            "profit_factor": null,
+            "profit_factor_no_losses": false,
+            "psr": 0.996102361496101,
+            "sharpe_annualized": 0.8228058586719423,
+            "sharpe_per_period": 0.051856228482860756,
+            "sharpe_variance": 0.0,
+            "skewness": -0.643258418874159,
+            "sortino_annualized": 1.144251511201505,
+            "sortino_no_downside": false,
+            "sortino_per_period": 0.07211490679283288,
+            "start": "2015-01-05T14:30:00+00:00",
+            "total_return": 0.8960635320526191,
+            "total_return_pct": 89.60635320526191,
+            "win_rate": null
+          },
+          "valor_senal": {
+            "cagr": 0.050480612830302786,
+            "cagr_pct": 5.048061283030279,
+            "calmar": 0.32898744528801577,
+            "drawdown_duration_seconds": 36284400.0,
+            "drawdown_peak_date": "2020-02-20T14:30:00+00:00",
+            "drawdown_recovery_date": "2021-04-15T13:30:00+00:00",
+            "drawdown_trough_date": "2020-03-18T13:30:00+00:00",
+            "dsr": 0.9912864178502219,
+            "dsr_benchmark": 0.0,
+            "end": "2025-11-26T14:30:00+00:00",
+            "expectancy": null,
+            "exposure": 1.0,
+            "kurtosis": 15.064622517975291,
+            "max_drawdown": 0.1534423685563714,
+            "max_drawdown_pct": 15.344236855637138,
+            "n_bars": 2742,
+            "n_trades": 0,
+            "n_trials": 1,
+            "periods_per_year": 251.76357466063348,
+            "profit_factor": null,
+            "profit_factor_no_losses": false,
+            "psr": 0.9912864178502219,
+            "sharpe_annualized": 0.7359394947590907,
+            "sharpe_per_period": 0.046381593163891593,
+            "sharpe_variance": 0.0,
+            "skewness": -0.7665782154479037,
+            "sortino_annualized": 1.0132623213922702,
+            "sortino_no_downside": false,
+            "sortino_per_period": 0.0638594899360592,
+            "start": "2015-01-05T14:30:00+00:00",
+            "total_return": 0.7097822618190808,
+            "total_return_pct": 70.97822618190807,
+            "win_rate": null
+          }
+        },
+        "sensitivity": [
+          {
+            "canonical_sharpe": 0.12109769229404659,
+            "drop_pct": 51.166332266975004,
+            "label": "L = 202",
+            "perturbed_sharpe": 0.05913644468723573
+          },
+          {
+            "canonical_sharpe": 0.10877084560459087,
+            "drop_pct": -45.627950791028006,
+            "label": "L = 302",
+            "perturbed_sharpe": 0.15840075351203864
+          },
+          {
+            "canonical_sharpe": 0.12109769229404659,
+            "drop_pct": -7.646447587492973,
+            "label": "com = 48",
+            "perturbed_sharpe": 0.13035736386497437
+          },
+          {
+            "canonical_sharpe": 0.12109769229404659,
+            "drop_pct": 5.463889951095304,
+            "label": "com = 72",
+            "perturbed_sharpe": 0.11448104765378386
+          },
+          {
+            "canonical_sharpe": 0.12109769229404659,
+            "drop_pct": -1.7073900940659965,
+            "label": "\u03c3* = 0.12",
+            "perturbed_sharpe": 0.12316530229641766
+          },
+          {
+            "canonical_sharpe": 0.12109769229404659,
+            "drop_pct": -1.5738157668031618,
+            "label": "\u03c3* = 0.18",
+            "perturbed_sharpe": 0.12300354686860507
+          },
+          {
+            "canonical_sharpe": 0.12109769229404659,
+            "drop_pct": 179.94138248257858,
+            "label": "cada 17 sesiones",
+            "perturbed_sharpe": -0.09680716937435986
+          },
+          {
+            "canonical_sharpe": 0.12109769229404659,
+            "drop_pct": -31.223085766849163,
+            "label": "cada 25 sesiones",
+            "perturbed_sharpe": 0.15890812862069184
+          }
+        ],
+        "weights_mean": {
+          "DBC": -0.0057357236705484,
+          "EFA": 0.049964092886614415,
+          "GLD": 0.04961639831969678,
+          "SPY": 0.11464420087396138,
+          "TLT": 0.0006493532814904848,
+          "UUP": 0.07180689760687889
+        },
+        "years": [
+          {
+            "estrategia": 0.03167147859144989,
+            "estrategia_pct": 3.1671478591449893,
+            "pasiva": -0.054264890966850506,
+            "pasiva_pct": -5.42648909668505,
+            "valor_senal": -0.05689018731103887,
+            "valor_senal_pct": -5.689018731103887,
+            "year": 2015
+          },
+          {
+            "estrategia": -0.08240900823102891,
+            "estrategia_pct": -8.24090082310289,
+            "pasiva": 0.07150220302960006,
+            "pasiva_pct": 7.1502203029600055,
+            "valor_senal": 0.06307289684677735,
+            "valor_senal_pct": 6.307289684677735,
+            "year": 2016
+          },
+          {
+            "estrategia": 0.014936141661886115,
+            "estrategia_pct": 1.4936141661886115,
+            "pasiva": 0.09266462249624949,
+            "pasiva_pct": 9.266462249624949,
+            "valor_senal": 0.10051117605484022,
+            "valor_senal_pct": 10.051117605484022,
+            "year": 2017
+          },
+          {
+            "estrategia": -0.03649604713148822,
+            "estrategia_pct": -3.649604713148822,
+            "pasiva": -0.04300079397626965,
+            "pasiva_pct": -4.300079397626965,
+            "valor_senal": -0.04516573508764689,
+            "valor_senal_pct": -4.516573508764689,
+            "year": 2018
+          },
+          {
+            "estrategia": 0.014426015253808412,
+            "estrategia_pct": 1.4426015253808413,
+            "pasiva": 0.15189239459982717,
+            "pasiva_pct": 15.189239459982717,
+            "valor_senal": 0.15461802575020714,
+            "valor_senal_pct": 15.461802575020714,
+            "year": 2019
+          },
+          {
+            "estrategia": -0.04420723442651431,
+            "estrategia_pct": -4.420723442651431,
+            "pasiva": 0.09410590935884953,
+            "pasiva_pct": 9.410590935884953,
+            "valor_senal": 0.004866038024416834,
+            "valor_senal_pct": 0.4866038024416834,
+            "year": 2020
+          },
+          {
+            "estrategia": 0.02372065238945872,
+            "estrategia_pct": 2.372065238945872,
+            "pasiva": 0.11347811140531151,
+            "pasiva_pct": 11.347811140531151,
+            "valor_senal": 0.10333655745751855,
+            "valor_senal_pct": 10.333655745751855,
+            "year": 2021
+          },
+          {
+            "estrategia": 0.034911929529421404,
+            "estrategia_pct": 3.49119295294214,
+            "pasiva": -0.06240192622333246,
+            "pasiva_pct": -6.240192622333246,
+            "valor_senal": -0.05466624485716358,
+            "valor_senal_pct": -5.466624485716358,
+            "year": 2022
+          },
+          {
+            "estrategia": -0.0009663383035889582,
+            "estrategia_pct": -0.09663383035889582,
+            "pasiva": 0.08075351041087973,
+            "pasiva_pct": 8.075351041087973,
+            "valor_senal": 0.07111072722217829,
+            "valor_senal_pct": 7.111072722217829,
+            "year": 2023
+          },
+          {
+            "estrategia": 0.057699035293722716,
+            "estrategia_pct": 5.769903529372272,
+            "pasiva": 0.08502226715540934,
+            "pasiva_pct": 8.502226715540933,
+            "valor_senal": 0.09396824613520778,
+            "valor_senal_pct": 9.396824613520778,
+            "year": 2024
+          },
+          {
+            "estrategia": 0.08217934500178456,
+            "estrategia_pct": 8.217934500178457,
+            "pasiva": 0.15972995447469457,
+            "pasiva_pct": 15.972995447469456,
+            "valor_senal": 0.1444960136047352,
+            "valor_senal_pct": 14.44960136047352,
+            "year": 2025
+          }
+        ]
+      },
+      "conservador": {
+        "baseline_trades": 786,
+        "checks": [
+          {
+            "id": "dsr",
+            "label_en": "DSR",
+            "name": "DSR",
+            "passed": false,
+            "threshold": "> 0.95",
+            "threshold_en": "> 0.95",
+            "threshold_num": 0.95,
+            "value": "0.012",
+            "value_num": 0.01217488765705177
+          },
+          {
+            "id": "sharpe_vs_signal",
+            "label_en": "Sharpe vs signal baseline",
+            "name": "Sharpe vs valor de la se\u00f1al",
+            "passed": false,
+            "threshold": "mayor",
+            "threshold_en": "Higher",
+            "threshold_num": 0.7275127052815059,
+            "value": "-0.004 vs 0.728",
+            "value_num": -0.0038312346560946775
+          },
+          {
+            "id": "sharpe_vs_passive",
+            "label_en": "Sharpe vs equal-exposure portfolio",
+            "name": "Sharpe vs pasiva igual exposici\u00f3n",
+            "passed": false,
+            "threshold": "mayor",
+            "threshold_en": "Higher",
+            "threshold_num": 0.8172926889141496,
+            "value": "-0.004 vs 0.817",
+            "value_num": -0.0038312346560946775
+          },
+          {
+            "id": "maxdd_vs_signal",
+            "label_en": "MaxDD vs signal baseline",
+            "name": "MaxDD",
+            "passed": false,
+            "threshold": "\u2264 11.51%",
+            "threshold_en": "<= 11.51%",
+            "threshold_num": 11.512577631252974,
+            "value": "21.10% vs 15.35%",
+            "value_num": 21.097450763359483
+          },
+          {
+            "id": "calmar_vs_signal",
+            "label_en": "Calmar vs signal baseline",
+            "name": "Calmar",
+            "passed": false,
+            "threshold": "\u2265 0.406",
+            "threshold_en": ">= 0.406",
+            "threshold_num": 0.40625881962268734,
+            "value": "-0.001 vs 0.325",
+            "value_num": -0.0011542547425324543
+          },
+          {
+            "id": "cagr_vs_signal",
+            "label_en": "CAGR vs signal baseline",
+            "name": "CAGR",
+            "passed": false,
+            "threshold": "\u2265 2.49% y > 0",
+            "threshold_en": ">= 2.49% (> 0)",
+            "threshold_num": 2.4944459729532733,
+            "value": "-0.02% vs 4.99%",
+            "value_num": -0.024351832598952634
+          },
+          {
+            "id": "positive_years",
+            "label_en": "Positive OOS years",
+            "name": "A\u00f1os positivos",
+            "passed": true,
+            "threshold": "\u2265 60%",
+            "threshold_en": ">= 60%",
+            "threshold_num": 60.0,
+            "value": "7/11 = 63.6%",
+            "value_num": 63.63636363636363
+          },
+          {
+            "id": "sensitivity",
+            "label_en": "Sensitivity max drop",
+            "name": "Sensibilidad \u00b120 %",
+            "passed": false,
+            "threshold": "< 25% en las 8",
+            "threshold_en": "< 25%",
+            "threshold_num": 25.0,
+            "value": "Sharpe can\u00f3nico \u2264 0",
+            "value_num": null
+          }
+        ],
+        "costs": {
+          "borrow": 0.0815676560235592,
+          "cash_interest": 0.0,
+          "distributions": 0.007497147405877018,
+          "trading": 0.0453738157950381
+        },
+        "gross_mean": 0.9261231852583667,
+        "long_share": 0.6405300267444688,
+        "long_share_pct": 64.05300267444687,
+        "n_decisions": 130,
+        "n_trades": 786,
+        "reports": {
+          "estrategia": {
+            "cagr": -0.00024351832598952633,
+            "cagr_pct": -0.024351832598952634,
+            "calmar": -0.0011542547425324543,
+            "drawdown_duration_seconds": 310867200.0,
+            "drawdown_peak_date": "2016-01-20T14:30:00+00:00",
+            "drawdown_recovery_date": null,
+            "drawdown_trough_date": "2021-03-04T14:30:00+00:00",
+            "dsr": 0.01217488765705177,
+            "dsr_benchmark": 0.04276309088269242,
+            "end": "2025-11-26T14:30:00+00:00",
+            "expectancy": null,
+            "exposure": 1.0,
+            "kurtosis": 10.741033531762133,
+            "max_drawdown": 0.21097450763359482,
+            "max_drawdown_pct": 21.097450763359483,
+            "n_bars": 2742,
+            "n_trades": 0,
+            "n_trials": 5,
+            "periods_per_year": 251.76357466063348,
+            "profit_factor": null,
+            "profit_factor_no_losses": false,
+            "psr": 0.49495674543814805,
+            "sharpe_annualized": -0.0038312346560946775,
+            "sharpe_per_period": -0.00024145839216382185,
+            "sharpe_variance": 0.0012857393492443268,
+            "skewness": -0.2975315099712504,
+            "sortino_annualized": -0.005186631667481386,
+            "sortino_no_downside": false,
+            "sortino_per_period": -0.0003268804590665797,
+            "start": "2015-01-05T14:30:00+00:00",
+            "total_return": -0.0026490077439203,
+            "total_return_pct": -0.26490077439203,
+            "win_rate": null
+          },
+          "pasiva": {
+            "cagr": 0.060117116533648075,
+            "cagr_pct": 6.011711653364808,
+            "calmar": 0.4006077989592092,
+            "drawdown_duration_seconds": 12524400.0,
+            "drawdown_peak_date": "2020-02-20T14:30:00+00:00",
+            "drawdown_recovery_date": "2020-07-14T13:30:00+00:00",
+            "drawdown_trough_date": "2020-03-18T13:30:00+00:00",
+            "dsr": 0.9958960053057504,
+            "dsr_benchmark": 0.0,
+            "end": "2025-11-26T14:30:00+00:00",
+            "expectancy": null,
+            "exposure": 1.0,
+            "kurtosis": 12.48182951080161,
+            "max_drawdown": 0.1500647683091395,
+            "max_drawdown_pct": 15.00647683091395,
+            "n_bars": 2742,
+            "n_trades": 0,
+            "n_trials": 1,
+            "periods_per_year": 251.76357466063348,
+            "profit_factor": null,
+            "profit_factor_no_losses": false,
+            "psr": 0.9958960053057504,
+            "sharpe_annualized": 0.8172926889141496,
+            "sharpe_per_period": 0.051508768401467626,
+            "sharpe_variance": 0.0,
+            "skewness": -0.6433543856275904,
+            "sortino_annualized": 1.136303875446005,
+            "sortino_no_downside": false,
+            "sortino_per_period": 0.07161401777838058,
+            "start": "2015-01-05T14:30:00+00:00",
+            "total_return": 0.8885699051538127,
+            "total_return_pct": 88.85699051538127,
+            "win_rate": null
+          },
+          "valor_senal": {
+            "cagr": 0.04988891945906546,
+            "cagr_pct": 4.988891945906547,
+            "calmar": 0.32500705569814986,
+            "drawdown_duration_seconds": 36284400.0,
+            "drawdown_peak_date": "2020-02-20T14:30:00+00:00",
+            "drawdown_recovery_date": "2021-04-15T13:30:00+00:00",
+            "drawdown_trough_date": "2020-03-18T13:30:00+00:00",
+            "dsr": 0.9906380460849049,
+            "dsr_benchmark": 0.0,
+            "end": "2025-11-26T14:30:00+00:00",
+            "expectancy": null,
+            "exposure": 1.0,
+            "kurtosis": 15.064444566697471,
+            "max_drawdown": 0.15350103508337298,
+            "max_drawdown_pct": 15.350103508337298,
+            "n_bars": 2742,
+            "n_trades": 0,
+            "n_trials": 1,
+            "periods_per_year": 251.76357466063348,
+            "profit_factor": null,
+            "profit_factor_no_losses": false,
+            "psr": 0.9906380460849049,
+            "sharpe_annualized": 0.7275127052815059,
+            "sharpe_per_period": 0.04585050613294614,
+            "sharpe_variance": 0.0,
+            "skewness": -0.7668826445245659,
+            "sortino_annualized": 1.0012473236000812,
+            "sortino_no_downside": false,
+            "sortino_per_period": 0.06310226092004506,
+            "start": "2015-01-05T14:30:00+00:00",
+            "total_return": 0.6993226741002256,
+            "total_return_pct": 69.93226741002256,
+            "win_rate": null
+          }
+        },
+        "sensitivity": [
+          {
+            "canonical_sharpe": -0.0038312346560946775,
+            "drop_pct": null,
+            "label": "L = 202",
+            "perturbed_sharpe": -0.07352621440656537
+          },
+          {
+            "canonical_sharpe": -0.013552262751169216,
+            "drop_pct": null,
+            "label": "L = 302",
+            "perturbed_sharpe": 0.03268187744225215
+          },
+          {
+            "canonical_sharpe": -0.0038312346560946775,
+            "drop_pct": null,
+            "label": "com = 48",
+            "perturbed_sharpe": 0.004557509086943967
+          },
+          {
+            "canonical_sharpe": -0.0038312346560946775,
+            "drop_pct": null,
+            "label": "com = 72",
+            "perturbed_sharpe": -0.009910195940275496
+          },
+          {
+            "canonical_sharpe": -0.0038312346560946775,
+            "drop_pct": null,
+            "label": "\u03c3* = 0.12",
+            "perturbed_sharpe": -0.004607744849438396
+          },
+          {
+            "canonical_sharpe": -0.0038312346560946775,
+            "drop_pct": null,
+            "label": "\u03c3* = 0.18",
+            "perturbed_sharpe": -0.0004742737549799168
+          },
+          {
+            "canonical_sharpe": -0.0038312346560946775,
+            "drop_pct": null,
+            "label": "cada 17 sesiones",
+            "perturbed_sharpe": -0.22962318003851084
+          },
+          {
+            "canonical_sharpe": -0.0038312346560946775,
+            "drop_pct": null,
+            "label": "cada 25 sesiones",
+            "perturbed_sharpe": 0.03765652012461643
+          }
+        ],
+        "weights_mean": {
+          "DBC": -0.005743860511463888,
+          "EFA": 0.049973750726234625,
+          "GLD": 0.049627238499506635,
+          "SPY": 0.11468789942667121,
+          "TLT": 0.000648172134031354,
+          "UUP": 0.07184214948521832
+        },
+        "years": [
+          {
+            "estrategia": 0.02075664759316016,
+            "estrategia_pct": 2.075664759316016,
+            "pasiva": -0.0554252618909586,
+            "pasiva_pct": -5.54252618909586,
+            "valor_senal": -0.05819226565435303,
+            "valor_senal_pct": -5.819226565435303,
+            "year": 2015
+          },
+          {
+            "estrategia": -0.09212749456877597,
+            "estrategia_pct": -9.212749456877598,
+            "pasiva": 0.07116630726483152,
+            "pasiva_pct": 7.116630726483152,
+            "valor_senal": 0.06246125940462339,
+            "valor_senal_pct": 6.246125940462339,
+            "year": 2016
+          },
+          {
+            "estrategia": 0.00554785515663197,
+            "estrategia_pct": 0.554785515663197,
+            "pasiva": 0.09249971644575385,
+            "pasiva_pct": 9.249971644575385,
+            "valor_senal": 0.10026136668377611,
+            "valor_senal_pct": 10.02613666837761,
+            "year": 2017
+          },
+          {
+            "estrategia": -0.042742708337634466,
+            "estrategia_pct": -4.274270833763446,
+            "pasiva": -0.04324106672828976,
+            "pasiva_pct": -4.324106672828976,
+            "valor_senal": -0.045421109054164986,
+            "valor_senal_pct": -4.542110905416498,
+            "year": 2018
+          },
+          {
+            "estrategia": 0.0055677789682158935,
+            "estrategia_pct": 0.5567778968215894,
+            "pasiva": 0.15163543019900436,
+            "pasiva_pct": 15.163543019900436,
+            "valor_senal": 0.15420140751753436,
+            "valor_senal_pct": 15.420140751753436,
+            "year": 2019
+          },
+          {
+            "estrategia": -0.049612301553962485,
+            "estrategia_pct": -4.961230155396248,
+            "pasiva": 0.09361950020338543,
+            "pasiva_pct": 9.361950020338544,
+            "valor_senal": 0.003958301410616355,
+            "valor_senal_pct": 0.3958301410616355,
+            "year": 2020
+          },
+          {
+            "estrategia": 0.01591634070619738,
+            "estrategia_pct": 1.591634070619738,
+            "pasiva": 0.11320288849824534,
+            "pasiva_pct": 11.320288849824534,
+            "valor_senal": 0.10285783062002969,
+            "valor_senal_pct": 10.285783062002968,
+            "year": 2021
+          },
+          {
+            "estrategia": 0.025602125027164926,
+            "estrategia_pct": 2.560212502716493,
+            "pasiva": -0.06282752324663425,
+            "pasiva_pct": -6.282752324663425,
+            "valor_senal": -0.05516783560357951,
+            "valor_senal_pct": -5.516783560357951,
+            "year": 2022
+          },
+          {
+            "estrategia": -0.00857526995791505,
+            "estrategia_pct": -0.8575269957915049,
+            "pasiva": 0.08049008209984514,
+            "pasiva_pct": 8.049008209984514,
+            "valor_senal": 0.07061398317042784,
+            "valor_senal_pct": 7.0613983170427845,
+            "year": 2023
+          },
+          {
+            "estrategia": 0.05276878766231217,
+            "estrategia_pct": 5.276878766231217,
+            "pasiva": 0.08476232823966857,
+            "pasiva_pct": 8.476232823966857,
+            "valor_senal": 0.09359292538324582,
+            "valor_senal_pct": 9.359292538324581,
+            "year": 2024
+          },
+          {
+            "estrategia": 0.07579062361112995,
+            "estrategia_pct": 7.579062361112995,
+            "pasiva": 0.15953932782179575,
+            "pasiva_pct": 15.953932782179574,
+            "valor_senal": 0.14375426738741312,
+            "valor_senal_pct": 14.375426738741313,
+            "year": 2025
+          }
+        ]
+      }
+    },
+    "sessions_oos": 2742,
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-29T05:19:14-05:00",
+          "git_commit": "2859e2c1adb7fce2c90025b4dc4bf346f7c25c19",
+          "path": "experiments/ensayo5_tsmom_etf.py",
+          "sha256": "553d973e687bcffa053c66460a4ea64fda6c47bae25d0f620f5b8d1b3f70bea6"
+        },
+        {
+          "committed_at": "2026-11-29T04:59:02-05:00",
+          "git_commit": "c698722a64b63abd619fc130d3586a6101dc8f39",
+          "path": "experiments/auditoria_etfs_manifest.json",
+          "sha256": "c3368f8eb454e389eceeeafff150cbaeb79c551993d3400811f49da7732b5f8f"
+        }
+      ]
+    },
+    "variance": 0.0012857393492443268
+  },
+  "trials": {
+    "items": [
+      {
+        "baseline": {
+          "cagr": -0.3581840227527909,
+          "cagr_pct": -35.81840227527909,
+          "calmar": -0.6216530734776611,
+          "max_drawdown": 0.5761799274135851,
+          "max_drawdown_pct": 57.61799274135851,
+          "n_trades": 5680,
+          "sharpe_annualized": -3.6852997733682984,
+          "total_return": -0.5658803094934478,
+          "total_return_pct": -56.588030949344784
+        },
+        "config_summary": {
+          "bar": "0 days 00:15:00",
+          "commission_rate": 0.0,
+          "cusum_mult": 2.0,
+          "hurst_min": null,
+          "max_holding": 16,
+          "meta_seed": 0,
+          "meta_threshold": 0.55,
+          "rollover_spread_mult": 4.0,
+          "slippage": 0.05,
+          "spread": 0.3,
+          "stop_loss_atr": 1.0,
+          "take_profit_atr": 2.0,
+          "use_regime": true,
+          "vol_window": 96
+        },
+        "data_end": "2025-11-27T19:15:00+00:00",
+        "data_start": "2022-09-05T11:15:00+00:00",
+        "hypothesis": "L\u00ednea de partida: CUSUM 2\u03c3 + lado por velocidad Kalman + meta-modelo LightGBM con r\u00e9gimen HMM; solo oro (sin DXY); costos conservadores (spread 0.30, x4 en rollover, slippage 0.05) porque MT5 registra el spread m\u00ednimo.",
+        "log_metrics": {
+          "baseline_max_drawdown": 0.5761799274135851,
+          "baseline_max_drawdown_pct": 57.61799274135851,
+          "baseline_n_trades": 5680,
+          "baseline_sharpe_annualized": -3.6852997733682984,
+          "dsr": 0.28065953062107946,
+          "max_drawdown": 0.03162540896872934,
+          "max_drawdown_pct": 3.162540896872934,
+          "n_events": 12443,
+          "n_trades": 100,
+          "n_trials": 1,
+          "profit_factor": 0.8728706608590304,
+          "psr": 0.28065953062107946,
+          "sharpe_annualized": -0.42524008570315225,
+          "sharpe_per_period": -0.002761075569278155,
+          "sortino_annualized": -0.6145405002710497,
+          "win_rate": 0.35,
+          "win_rate_pct": 35.0
+        },
+        "n_trials": 1,
+        "oos_start": "2024-01-10T12:30:00+00:00",
+        "recomputed_metrics": {
+          "auc_oos": 0.525694063495066,
+          "baseline_cost_execution_mean": 0.00013998501003255635,
+          "baseline_cost_execution_mean_bps": 1.3998501003255635,
+          "baseline_cost_execution_median": 0.00014011295376797081,
+          "baseline_cost_execution_median_bps": 1.4011295376797082,
+          "baseline_cost_execution_total": 0.79511485698492,
+          "baseline_gross_ret_mean": -0.00014690757012781493,
+          "baseline_gross_ret_mean_bps": -1.4690757012781492,
+          "cagr": -0.007108413658957268,
+          "cagr_pct": -0.7108413658957268,
+          "calmar": -0.22476906673320637,
+          "cost_execution_mean": 0.00016015763758635043,
+          "cost_execution_mean_bps": 1.6015763758635044,
+          "cost_execution_median": 0.0001653287190938493,
+          "cost_execution_median_bps": 1.6532871909384932,
+          "cost_execution_total": 0.016015763758635043,
+          "gross_ret_mean": -0.00013423480239857575,
+          "gross_ret_mean_bps": -1.3423480239857575,
+          "total_return": -0.013333787108841179,
+          "total_return_pct": -1.333378710884118
+        },
+        "timeframe": "15m"
+      },
+      {
+        "baseline": {
+          "cagr": -0.10342666326510265,
+          "cagr_pct": -10.342666326510265,
+          "calmar": -0.2994012592702215,
+          "max_drawdown": 0.34544498415671654,
+          "max_drawdown_pct": 34.544498415671654,
+          "n_trades": 2291,
+          "sharpe_annualized": -0.7328139862227763,
+          "total_return": -0.1857502160404498,
+          "total_return_pct": -18.57502160404498
+        },
+        "config_summary": {
+          "bar": "0 days 00:15:00",
+          "commission_rate": 0.0,
+          "cusum_mult": 2.0,
+          "hurst_min": null,
+          "max_holding": 48,
+          "meta_seed": 0,
+          "meta_threshold": 0.55,
+          "rollover_spread_mult": 4.0,
+          "slippage": 0.05,
+          "spread": 0.3,
+          "stop_loss_atr": 2.0,
+          "take_profit_atr": 4.0,
+          "use_regime": true,
+          "vol_window": 96
+        },
+        "data_end": "2025-11-27T19:15:00+00:00",
+        "data_start": "2022-09-05T11:15:00+00:00",
+        "hypothesis": "Ensayo 2 (propuesta de Antigravity/Gemini Pro): duplicar la escala de la Triple Barrera (TP 4 / SL 2 ATR, vertical 48 velas) con CUSUM 2\u03c3 sin cambios, para reducir a la mitad el costo relativo por unidad de riesgo (0.115R -> 0.058R medido).",
+        "log_metrics": {
+          "baseline_max_drawdown": 0.34544498415671654,
+          "baseline_max_drawdown_pct": 34.544498415671654,
+          "baseline_n_trades": 2291,
+          "baseline_sharpe_annualized": -0.7328139862227763,
+          "dsr": 0.43721661091029984,
+          "max_drawdown": 0.0600376055717764,
+          "max_drawdown_pct": 6.00376055717764,
+          "n_events": 12437,
+          "n_trades": 262,
+          "n_trials": 2,
+          "profit_factor": 1.0185039035149737,
+          "psr": 0.5355270119543253,
+          "sharpe_annualized": 0.06499615086188792,
+          "sharpe_per_period": 0.00042199121658737415,
+          "sortino_annualized": 0.09251195584825869,
+          "win_rate": 0.38549618320610685,
+          "win_rate_pct": 38.54961832061068
+        },
+        "n_trials": 2,
+        "oos_start": "2024-01-10T08:00:00+00:00",
+        "recomputed_metrics": {
+          "auc_oos": 0.5257326579874773,
+          "baseline_cost_execution_mean": 0.0001412996255707307,
+          "baseline_cost_execution_mean_bps": 1.4129962557073068,
+          "baseline_cost_execution_median": 0.00014390872601977153,
+          "baseline_cost_execution_median_bps": 1.4390872601977154,
+          "baseline_cost_execution_total": 0.323717442182544,
+          "baseline_gross_ret_mean": -8.969362730261004e-05,
+          "baseline_gross_ret_mean_bps": -0.8969362730261004,
+          "cagr": 0.0035887447581459536,
+          "cagr_pct": 0.35887447581459536,
+          "calmar": 0.05977494811740157,
+          "cost_execution_mean": 0.00014918422331924343,
+          "cost_execution_mean_bps": 1.4918422331924344,
+          "cost_execution_median": 0.0001515799480355226,
+          "cost_execution_median_bps": 1.5157994803552262,
+          "cost_execution_total": 0.03908626650964178,
+          "gross_ret_mean": 2.5735101969111323e-05,
+          "gross_ret_mean_bps": 0.25735101969111324,
+          "total_return": 0.006765379196722583,
+          "total_return_pct": 0.6765379196722583
+        },
+        "timeframe": "15m"
+      },
+      {
+        "baseline": {
+          "cagr": -0.05066704147400811,
+          "cagr_pct": -5.06670414740081,
+          "calmar": -0.3415711314712847,
+          "max_drawdown": 0.14833525671728964,
+          "max_drawdown_pct": 14.833525671728964,
+          "n_trades": 964,
+          "sharpe_annualized": -0.5362108922727765,
+          "total_return": -0.09670649512351048,
+          "total_return_pct": -9.670649512351048
+        },
+        "config_summary": {
+          "bar": "0 days 00:15:00",
+          "commission_rate": 0.0,
+          "cusum_mult": 2.0,
+          "hurst_min": 0.5,
+          "max_holding": 48,
+          "meta_seed": 0,
+          "meta_threshold": 0.55,
+          "rollover_spread_mult": 4.0,
+          "slippage": 0.05,
+          "spread": 0.3,
+          "stop_loss_atr": 2.0,
+          "take_profit_atr": 4.0,
+          "use_regime": true,
+          "vol_window": 96
+        },
+        "data_end": "2025-11-27T19:15:00+00:00",
+        "data_start": "2022-09-05T11:15:00+00:00",
+        "hypothesis": "Ensayo 3 (propuesta de Antigravity/Gemini Pro): sobre el ensayo 2, operar el lado de Kalman solo en eventos con Hurst > 0.50 (ventana 500, retardos hasta 20), porque barreras 4:2 de continuacion requieren persistencia (H > 0.5).",
+        "log_metrics": {
+          "baseline_max_drawdown": 0.14833525671728964,
+          "baseline_max_drawdown_pct": 14.833525671728964,
+          "baseline_n_trades": 964,
+          "baseline_sharpe_annualized": -0.5362108922727765,
+          "dsr": 0.012764711204174606,
+          "max_drawdown": 0.11340032028950464,
+          "max_drawdown_pct": 11.340032028950464,
+          "n_events": 4760,
+          "n_trades": 196,
+          "n_trials": 3,
+          "profit_factor": 0.757650442715416,
+          "psr": 0.062197486836887306,
+          "sharpe_annualized": -1.1098697408616853,
+          "sharpe_per_period": -0.007221234784552507,
+          "sortino_annualized": -1.60217697957171,
+          "win_rate": 0.32653061224489793,
+          "win_rate_pct": 32.6530612244898
+        },
+        "n_trials": 3,
+        "oos_start": "2023-12-14T08:15:00+00:00",
+        "recomputed_metrics": {
+          "auc_oos": 0.4961262753429679,
+          "baseline_cost_execution_mean": 0.000144377000820156,
+          "baseline_cost_execution_mean_bps": 1.44377000820156,
+          "baseline_cost_execution_median": 0.00014630113794854012,
+          "baseline_cost_execution_median_bps": 1.4630113794854012,
+          "baseline_cost_execution_total": 0.1391794287906304,
+          "baseline_gross_ret_mean": -0.00010550595984558649,
+          "baseline_gross_ret_mean_bps": -1.0550595984558648,
+          "cagr": -0.053550376268123395,
+          "cagr_pct": -5.355037626812339,
+          "calmar": -0.4722242065226297,
+          "cost_execution_mean": 0.00014694272892515182,
+          "cost_execution_mean_bps": 1.4694272892515183,
+          "cost_execution_median": 0.0001471369482104962,
+          "cost_execution_median_bps": 1.471369482104962,
+          "cost_execution_total": 0.028800774869329755,
+          "gross_ret_mean": -0.0005492746713338095,
+          "gross_ret_mean_bps": -5.492746713338095,
+          "total_return": -0.10206521479340362,
+          "total_return_pct": -10.206521479340362
+        },
+        "timeframe": "15m"
+      },
+      {
+        "baseline": {
+          "cagr": 0.007503989568202726,
+          "cagr_pct": 0.7503989568202726,
+          "calmar": 0.019517572621116593,
+          "max_drawdown": 0.38447350569014693,
+          "max_drawdown_pct": 38.447350569014695,
+          "n_trades": 2178,
+          "sharpe_annualized": 0.054567255154587935,
+          "total_return": 0.0585874662577589,
+          "total_return_pct": 5.85874662577589
+        },
+        "config_summary": {
+          "bar": "0 days 01:00:00",
+          "commission_rate": 0.0,
+          "cusum_mult": 2.0,
+          "hurst_min": null,
+          "max_holding": 48,
+          "meta_seed": 0,
+          "meta_threshold": 0.55,
+          "rollover_spread_mult": 4.0,
+          "slippage": 0.05,
+          "spread": 0.3,
+          "stop_loss_atr": 2.0,
+          "take_profit_atr": 4.0,
+          "use_regime": true,
+          "vol_window": 96
+        },
+        "data_end": "2025-11-27T19:00:00+00:00",
+        "data_start": "2013-01-02T01:00:00+00:00",
+        "hypothesis": "Ensayo 4 (propuesta de Antigravity/Gemini Pro, revisada): el ensayo 2 en velas de 1 hora sobre 2013-2025, con los parametros en numero de velas (opcion B) y Kalman sin cambios: menos ruido de microestructura y 12.9 anios de regimenes distintos.",
+        "log_metrics": {
+          "baseline_max_drawdown": 0.38447350569014693,
+          "baseline_max_drawdown_pct": 38.447350569014695,
+          "baseline_n_trades": 2178,
+          "baseline_sharpe_annualized": 0.054567255154587935,
+          "dsr": 0.2905958062801536,
+          "max_drawdown": 0.14402513269210548,
+          "max_drawdown_pct": 14.402513269210548,
+          "n_events": 11828,
+          "n_trades": 198,
+          "n_trials": 4,
+          "profit_factor": 1.0684234176684244,
+          "psr": 0.6259272993741218,
+          "sharpe_annualized": 0.1161148751238763,
+          "sharpe_per_period": 0.0015169822783743982,
+          "sortino_annualized": 0.17216474282922667,
+          "win_rate": 0.4090909090909091,
+          "win_rate_pct": 40.909090909090914
+        },
+        "n_trials": 4,
+        "oos_start": "2018-04-17T03:00:00+00:00",
+        "recomputed_metrics": {
+          "auc_oos": 0.5109657552680343,
+          "baseline_cost_execution_mean": 0.00021112184729010953,
+          "baseline_cost_execution_mean_bps": 2.111218472901095,
+          "baseline_cost_execution_median": 0.00020877431977446917,
+          "baseline_cost_execution_median_bps": 2.087743197744692,
+          "baseline_cost_execution_total": 0.45982338339785855,
+          "baseline_gross_ret_mean": 2.6141157230891538e-05,
+          "baseline_gross_ret_mean_bps": 0.2614115723089154,
+          "cagr": 0.0056099182328635516,
+          "cagr_pct": 0.5609918232863551,
+          "calmar": 0.03895096729302337,
+          "cost_execution_mean": 0.00023022511885296753,
+          "cost_execution_mean_bps": 2.3022511885296755,
+          "cost_execution_median": 0.0002258476660727854,
+          "cost_execution_median_bps": 2.258476660727854,
+          "cost_execution_total": 0.04558457353288757,
+          "gross_ret_mean": 0.0002151745296553607,
+          "gross_ret_mean_bps": 2.151745296553607,
+          "total_return": 0.04352515839606423,
+          "total_return_pct": 4.352515839606423
+        },
+        "timeframe": "1h"
+      },
+      {
+        "baseline": {
+          "cagr": 0.050480612830302786,
+          "cagr_pct": 5.048061283030279,
+          "calmar": 0.32898744528801577,
+          "max_drawdown": 0.1534423685563714,
+          "max_drawdown_pct": 15.344236855637138,
+          "n_trades": 786,
+          "sharpe_annualized": 0.7359394947590907,
+          "total_return": 0.7097822618190808,
+          "total_return_pct": 70.97822618190807
+        },
+        "config_summary": {
+          "base_costs": {
+            "borrow_annual": 0.01,
+            "cash_annual": 0.0,
+            "day_count": 360,
+            "long_distribution_factor": 0.7,
+            "short_distribution_factor": 1.0,
+            "trade_bps": 5.0
+          },
+          "basket": [
+            "GLD",
+            "SPY",
+            "EFA",
+            "TLT",
+            "DBC",
+            "UUP"
+          ],
+          "pipeline": "tsmom_portfolio_v1",
+          "spec": {
+            "annualization": 252.0,
+            "every_n": 21,
+            "long_only": false,
+            "lookback": 252,
+            "max_weight": 1.0,
+            "rebalance": "monthly",
+            "target_vol": 0.15,
+            "vol_com": 60.0,
+            "vol_min_periods": 60
+          }
+        },
+        "data_end": "2025-11-26T14:30:00+00:00",
+        "data_start": "2014-01-01T00:00:00+00:00",
+        "hypothesis": "Ensayo 5 (cierre de la l\u00ednea solo-precio): momentum de series temporales can\u00f3nico (Moskowitz-Ooi-Pedersen 2012: 252 sesiones, largo/corto, vol EWMA com=60, objetivo 15 % por activo, tope 1x, 1/N, rebalanceo mensual) sobre GLD, SPY, EFA, TLT, DBC, UUP en D1. Especificaci\u00f3n \u00fanica a priori, sin rejilla; DSR opci\u00f3n 2 con n_trials=5.",
+        "log_metrics": {
+          "baseline_max_drawdown": 0.1534423685563714,
+          "baseline_max_drawdown_pct": 15.344236855637138,
+          "baseline_n_trades": 786,
+          "baseline_sharpe_annualized": 0.7359394947590907,
+          "dsr": 0.033102093376372044,
+          "max_drawdown": 0.17785131137445398,
+          "max_drawdown_pct": 17.785131137445397,
+          "n_events": 130,
+          "n_trades": 786,
+          "n_trials": 5,
+          "profit_factor": null,
+          "psr": 0.6550850198283082,
+          "sharpe_annualized": 0.12109769229404659,
+          "sharpe_per_period": 0.007632018579064333,
+          "sortino_annualized": 0.1647744105739289,
+          "win_rate": null,
+          "win_rate_pct": null
+        },
+        "n_trials": 5,
+        "oos_start": "2015-01-05T14:30:00+00:00",
+        "recomputed_metrics": {
+          "auc_oos": null,
+          "baseline_cost_execution_mean": null,
+          "baseline_cost_execution_mean_bps": null,
+          "baseline_cost_execution_median": null,
+          "baseline_cost_execution_median_bps": null,
+          "baseline_cost_execution_total": null,
+          "baseline_gross_ret_mean": null,
+          "baseline_gross_ret_mean_bps": null,
+          "cagr": 0.007723845439129133,
+          "cagr_pct": 0.7723845439129133,
+          "calmar": 0.043428667348238414,
+          "cost_execution_mean": null,
+          "cost_execution_mean_bps": null,
+          "cost_execution_median": null,
+          "cost_execution_median_bps": null,
+          "cost_execution_total": null,
+          "gross_ret_mean": null,
+          "gross_ret_mean_bps": null,
+          "total_return": 0.08740976812473908,
+          "total_return_pct": 8.740976812473908
+        },
+        "timeframe": "1d"
+      }
+    ],
+    "source": {
+      "files": [
+        {
+          "committed_at": "2026-11-29T05:21:06-05:00",
+          "git_commit": "e2384e3cb04f9da28a9ea11476b762f852fd87bf",
+          "path": "experiments/log.csv",
+          "sha256": "630a8de0277a787bd32a065b92f1e0ad462f486f51595a9d4e790dbb56dd017b"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_15m.parquet",
+          "sha256": "750ec8e21afbce7df5282c094a5c6164e1617e64902421da0f032acedfa79308"
+        },
+        {
+          "committed_at": null,
+          "git_commit": "untracked",
+          "path": "data_store/XAU_USD_1h.parquet",
+          "sha256": "c2718fba1c4275a41224795c4961441c348f05bfdb067ec83e73d9779b200f37"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Non-Farm Employment Change",
+    "country": "USD",
+    "date": "2024-01-05T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "170K",
+    "previous": "199K"
+  },
+  {
+    "title": "CPI m/m",
+    "country": "USD",
+    "date": "2024-07-11T08:30:00-04:00",
+    "impact": "High",
+    "forecast": "0.1%",
+    "previous": "0.0%"
+  },
+  {
+    "title": "ECB Press Conference",
+    "country": "EUR",
+    "date": "2024-07-18T08:45:00-04:00",
+    "impact": "High",
+    "forecast": "",
+    "previous": ""
+  },
+  {
+    "title": "Unemployment Claims",
+    "country": "USD",
+    "date": "2024-07-18T08:30:00-04:00",
+    "impact": "Medium",
+    "forecast": "230K",
+    "previous": "222K"
+  },
+  {
+    "title": "Bank Holiday",
+    "country": "USD",
+    "date": "2024-07-04T00:00:00-04:00",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": ""
+  },
+  {
+    "title": "Fed Chair Speech",
+    "country": "USD",
+    "date": "2024-07-19",
+    "time": "Tentative",
+    "impact": "High",
+    "forecast": "",
+    "previous": ""
+  }
+]

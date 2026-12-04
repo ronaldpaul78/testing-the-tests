@@ -1,0 +1,24 @@
+% source_summary: noise_floor.summary[*].{sharpe_annualized,auc_oos}.{metric,n_pos,n_neg,distinguishable}
+% source_r6: noise_floor.r6_distribution.sharpe_annualized.{registered_value,rank_ascending,n_seeds}
+\begin{tabular}{lclclcl}
+\toprule
+ & \multicolumn{3}{c}{Sharpe} & \multicolumn{3}{c}{AUC} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Row & Mean $\pm$ SD & Signs & Dist. & Mean $\pm$ SD & Signs & Dist. \\
+\midrule
+R0 & 7.829 $\pm$ 0.111 & 20/0 & Yes & 0.7724 $\pm$ 0.0007 & 20/0 & Yes \\
+R1 & 0.480 $\pm$ 0.161 & 16/4 & No & 0.5198 $\pm$ 0.0029 & 20/0 & Yes \\
+R2 & 0.467 $\pm$ 0.215 & 12/8 & No & 0.5176 $\pm$ 0.0027 & 20/0 & Yes \\
+R3 & 0.449 $\pm$ 0.189 & 15/5 & No & 0.5162 $\pm$ 0.0021 & 20/0 & Yes \\
+R4 & 0.387 $\pm$ 0.201 & 19/1 & Yes & 0.5120 $\pm$ 0.0021 & 0/0 & No \\
+R5 & 0.353 $\pm$ 0.186 & -- & -- & 0.5120 $\pm$ 0.0021 & -- & -- \\
+R6 & 0.353 $\pm$ 0.186 & -- & -- & 0.5120 $\pm$ 0.0021 & -- & -- \\
+L-K & 7.474 $\pm$ 0.130 & 20/0 & Yes & 0.7668 $\pm$ 0.0011 & 20/0 & Yes \\
+L-CV & 0.518 $\pm$ 0.148 & 15/5 & No & 0.5139 $\pm$ 0.0023 & 13/7 & No \\
+L-HF & 0.442 $\pm$ 0.245 & 13/7 & No & 0.5122 $\pm$ 0.0026 & 10/10 & No \\
+L-HI & 0.426 $\pm$ 0.190 & 14/6 & No & 0.5162 $\pm$ 0.0021 & 20/0 & Yes \\
+L-C & 0.387 $\pm$ 0.201 & 19/1 & Yes & 0.5120 $\pm$ 0.0021 & 0/0 & No \\
+\midrule
+R6 audited (trial 4) & Reg: 0.116 & Rank 3/20 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}

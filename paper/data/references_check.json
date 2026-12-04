@@ -1,0 +1,460 @@
+{
+  "n_references": 35,
+  "results": [
+    {
+      "detail": "ok",
+      "key": "bailey_dsr",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.3905/jpm.2014.40.5.094",
+        "title": "The Deflated Sharpe Ratio:\n                    <i>Correcting for Selection Bias, Backtest</i>\n                    <i>Overfitting, and Non-Normality</i>",
+        "years": [
+          2014
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "bailey_sref",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.21314/jor.2012.255",
+        "title": "The Sharpe ratio efficient frontier",
+        "years": [
+          2012
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "bailey_pseudo",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1090/noti1105",
+        "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+        "years": [
+          2014
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "bailey_pbo",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.21314/jcf.2016.322",
+        "title": "The probability of backtest overfitting",
+        "years": [
+          2016
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "harvey_cross",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1093/rfs/hhv059",
+        "title": "… and the Cross-Section of Expected Returns",
+        "years": [
+          2015,
+          2016
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "harvey_backtesting",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.3905/jpm.2015.42.1.013",
+        "title": "Backtesting",
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "harvey_presidential",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1111/jofi.12530",
+        "title": "Presidential Address: The Scientific Outlook in Financial Economics",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "white_reality",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1111/1468-0262.00152",
+        "title": "A Reality Check for Data Snooping",
+        "years": [
+          2000
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "hansen_spa",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1198/073500105000000063",
+        "title": "A Test for Superior Predictive Ability",
+        "years": [
+          2005
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "sullivan_snooping",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1111/0022-1082.00163",
+        "title": "Data‐Snooping, Technical Trading Rule Performance, and the Bootstrap",
+        "years": [
+          1999,
+          2002
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "lo_sharpe",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.2469/faj.v58.n4.2453",
+        "title": "The Statistics of Sharpe Ratios",
+        "years": [
+          2002,
+          2019
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "lopezdeprado_afml",
+      "method": "openlibrary",
+      "ok": true,
+      "source": {
+        "isbn": "9781119482086",
+        "publish_date": "2018",
+        "title": "Advances in financial machine learning"
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "bergmeir_cv",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1016/j.ins.2011.12.028",
+        "title": "On the use of cross-validation for time series predictor evaluation",
+        "years": [
+          2012
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "arlot_cv",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1214/09-ss054",
+        "title": "A survey of cross-validation procedures for model selection",
+        "years": [
+          2010
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "kaufman_leakage",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1145/2382577.2382579",
+        "title": "Leakage in data mining",
+        "years": [
+          2012
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "kapoor_leakage",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1016/j.patter.2023.100804",
+        "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "kalman_filter",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1115/1.3662552",
+        "title": "A New Approach to Linear Filtering and Prediction Problems",
+        "years": [
+          1960
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "rauch_smoother",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.2514/3.3166",
+        "title": "Maximum likelihood estimates of linear dynamic systems",
+        "years": [
+          1965
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "rabiner_hmm",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1109/5.18626",
+        "title": "A tutorial on hidden Markov models and selected applications in speech recognition",
+        "years": [
+          1989
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "hamilton_regime",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.2307/1912559",
+        "title": "A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle",
+        "years": [
+          1989
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "page_cusum",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1093/biomet/41.1-2.100",
+        "title": "CONTINUOUS INSPECTION SCHEMES",
+        "years": [
+          1954
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "hurst_storage",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1061/taceat.0006518",
+        "title": "Long-Term Storage Capacity of Reservoirs",
+        "years": [
+          1951
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "lo_varianceratio",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1093/rfs/1.1.41",
+        "title": "Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test",
+        "years": [
+          1988
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "moskowitz_tsmom",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1016/j.jfineco.2011.11.003",
+        "title": "Time series momentum",
+        "years": [
+          2012
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "hurst_trend",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.3905/jpm.2017.44.1.015",
+        "title": "A Century of Evidence on Trend-Following Investing",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "demiguel_naive",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1093/rfs/hhm075",
+        "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/\n                    <i>N</i>\n                    Portfolio Strategy?",
+        "years": [
+          2007,
+          2009
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "barber_hazardous",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1111/0022-1082.00226",
+        "title": "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors",
+        "years": [
+          2000,
+          2002
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "ke_lightgbm",
+      "method": "url",
+      "ok": true,
+      "source": {
+        "title_found": true,
+        "url": "https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html"
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "harris_numpy",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1038/s41586-020-2649-2",
+        "title": "Array programming with NumPy",
+        "years": [
+          2020
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "goldberg_floating",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1145/103162.103163",
+        "title": "What every computer scientist should know about floating-point arithmetic",
+        "years": [
+          1991
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "demmel_summation",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1109/tc.2014.2345391",
+        "title": "Parallel Reproducible Summation",
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "jia_mutation",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1109/tse.2010.62",
+        "title": "An Analysis and Survey of the Development of Mutation Testing",
+        "years": [
+          2011
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "corazza_trading",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1007/s10287-024-00506-1",
+        "title": "A financial trading system with optimized indicator setting, trading rule definition, and signal aggregation through Particle Swarm Optimization",
+        "years": [
+          2024
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "wang_strategyportfolios",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1007/s10287-023-00497-5",
+        "title": "Evaluation of strategy portfolios",
+        "years": [
+          2024
+        ]
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "brabazon_evolving",
+      "method": "crossref",
+      "ok": true,
+      "source": {
+        "doi": "10.1007/s10287-004-0018-5",
+        "title": "Evolving technical trading rules for spot foreign-exchange markets using grammatical evolution",
+        "years": [
+          2004
+        ]
+      }
+    }
+  ]
+}

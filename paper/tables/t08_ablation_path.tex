@@ -1,0 +1,14 @@
+% source: ablation.rows[R0..R6].{n_trades,sharpe,pf,max_drawdown_pct,auc_oos,psr,dsr}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Row & Leaky Levers & Trades & Sharpe & PF & MaxDD & AUC & PSR & DSR \\
+\midrule
+R0 & K, CV, HF, HI, C, S & 1243 & 7.757 & 4.755 & 6.50\% & 0.772 & 1.000 & 1.000 \\
+R1 & CV, HF, HI, C, S & 98 & 0.363 & 1.292 & 7.30\% & 0.524 & 0.842 & 0.452 \\
+R2 & HF, HI, C, S & 195 & 0.070 & 1.046 & 16.63\% & 0.521 & 0.576 & 0.261 \\
+R3 & HI, C, S & 201 & 0.193 & 1.107 & 11.10\% & 0.519 & 0.703 & 0.341 \\
+R4 & C, S & 198 & 0.132 & 1.076 & 14.30\% & 0.511 & 0.642 & 0.301 \\
+R5 & S & 198 & 0.116 & 1.068 & 14.40\% & 0.511 & 0.626 & 0.291 \\
+R6 & All safe & 198 & 0.116 & 1.068 & 14.40\% & 0.511 & 0.626 & 0.291 \\
+\bottomrule
+\end{tabular}

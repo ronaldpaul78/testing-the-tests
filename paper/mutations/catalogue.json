@@ -1,0 +1,1820 @@
+{
+  "schema_version": "1.0",
+  "description": "Mutation catalogue for the leakage-auditable framework. Each mutant applies exact text replacements to one module and must make at least one of its tests fail.",
+  "origins": {
+    "historical": "Applied during development; replacements recovered verbatim from the working-session history.",
+    "review": "Applied by the reviewer to Antigravity's paper code during the paper phase.",
+    "paper": "Added in the paper phase for leakage-sensitive modules with no recorded mutants."
+  },
+  "mutants": [
+    {
+      "id": "cv.sin_purga",
+      "module": "gold_quant_bot/models/cv.py",
+      "safeguard": "purged_cv",
+      "threat": "train overlaps test labels",
+      "tests": [
+        "tests/test_cv.py"
+      ],
+      "replacements": [
+        {
+          "old": "overlapping = (t0 <= test_end) & (t1 >= test_start)",
+          "new": "overlapping = np.zeros(n, dtype=bool)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "cv.sin_embargo",
+      "module": "gold_quant_bot/models/cv.py",
+      "safeguard": "purged_cv",
+      "threat": "no post-test embargo",
+      "tests": [
+        "tests/test_cv.py"
+      ],
+      "replacements": [
+        {
+          "old": "embargoed = (t0 > test_end) & (t0 <= test_end + self._embargo_ns)",
+          "new": "embargoed = np.zeros(n, dtype=bool)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "cv.wf_sin_embargo",
+      "module": "gold_quant_bot/models/cv.py",
+      "safeguard": "purged_cv",
+      "threat": "walk-forward without embargo",
+      "tests": [
+        "tests/test_cv.py"
+      ],
+      "replacements": [
+        {
+          "old": "cutoff = t0[test[0]] - self._embargo_ns",
+          "new": "cutoff = t0[test[0]]"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "cv.wf_usa_t0",
+      "module": "gold_quant_bot/models/cv.py",
+      "safeguard": "purged_cv",
+      "threat": "train labels not yet resolved",
+      "tests": [
+        "tests/test_cv.py"
+      ],
+      "replacements": [
+        {
+          "old": "[t1[: test[0]] < cutoff]",
+          "new": "[t0[: test[0]] < cutoff]"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "regime.suavizado_hmmlearn",
+      "module": "gold_quant_bot/models/regime.py",
+      "safeguard": "forward_only_hmm",
+      "threat": "forward-backward smoothing (predict_proba)",
+      "tests": [
+        "tests/test_regime.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "    probs = np.empty((n, k))",
+          "new": "    _h = GaussianHMM(n_components=k, covariance_type='diag'); _h.startprob_ = model.startprob; _h.transmat_ = model.transmat; _h.means_ = model.means; _h.covars_ = model.covars\n    _ok = ~np.isnan(Z).any(axis=1)\n    probs = np.tile(model.startprob, (n, 1)); probs[_ok] = _h.predict_proba(Z[_ok]) if _ok.any() else probs[_ok]\n    out = pd.DataFrame(probs, index=X.index, columns=[f'regime_p{i}' for i in range(k)]); out['regime_state'] = probs.argmax(axis=1); return out"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "regime.sin_orden_canonico",
+      "module": "gold_quant_bot/models/regime.py",
+      "safeguard": "forward_only_hmm",
+      "threat": "state labels switch between windows",
+      "tests": [
+        "tests/test_regime.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "order = np.argsort(variances[:, columns.index(reference)], kind=\"stable\")",
+          "new": "order = np.arange(n_states)[::-1]"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "regime.escala_con_datos_nuevos",
+      "module": "gold_quant_bot/models/regime.py",
+      "safeguard": "forward_only_hmm",
+      "threat": "scaling with out-of-sample statistics",
+      "tests": [
+        "tests/test_regime.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "        return (values - self.mean) / self.std",
+          "new": "        return (values - np.nanmean(values, axis=0)) / np.nanstd(values, axis=0)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "regime.hurst_futuro",
+      "module": "gold_quant_bot/models/regime.py",
+      "safeguard": "truncation_invariance",
+      "threat": "Hurst uses future prices",
+      "tests": [
+        "tests/test_regime.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "(series - series.shift(int(lag)))",
+          "new": "(series.shift(-int(lag)) - series)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "meta.entrena_con_test",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "safeguard": "purged_cv",
+      "threat": "model trained on its own test block",
+      "tests": [
+        "tests/test_meta_model.py"
+      ],
+      "replacements": [
+        {
+          "old": "        model = fit_meta_model(X_fold.iloc[train], y.iloc[train], config)",
+          "new": "        train = np.union1d(train, test)\n        model = fit_meta_model(X_fold.iloc[train], y.iloc[train], config)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "meta.sin_purga_ni_embargo",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "safeguard": "purged_cv",
+      "threat": "splitter's purge bypassed",
+      "tests": [
+        "tests/test_meta_model.py"
+      ],
+      "replacements": [
+        {
+          "old": "        model = fit_meta_model(X_fold.iloc[train], y.iloc[train], config)",
+          "new": "        train = np.arange(test[0])\n        model = fit_meta_model(X_fold.iloc[train], y.iloc[train], config)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "meta.hmm_con_toda_la_serie",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "safeguard": "forward_only_hmm",
+      "threat": "HMM fitted with future data",
+      "tests": [
+        "tests/test_meta_model.py"
+      ],
+      "replacements": [
+        {
+          "old": "frame.loc[: train_events.max()]",
+          "new": "frame"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "meta.hook_recibe_test",
+      "module": "gold_quant_bot/models/meta_model.py",
+      "safeguard": "purged_cv",
+      "threat": "fold features fitted on test events",
+      "tests": [
+        "tests/test_meta_model.py"
+      ],
+      "replacements": [
+        {
+          "old": "extra = fold_features(events[train], events[test[0]])",
+          "new": "extra = fold_features(events[test], events[test[0]])"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.entra_al_close_de_la_senal",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "next_open_execution",
+      "threat": "fills at the signal bar close",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "entry = opens[entry_bar] + side * (half[entry_bar] + slip[entry_bar])",
+          "new": "entry = closes[t] + side * (half[entry_bar] + slip[entry_bar])"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed",
+      "note": "Patrón adaptado al código actual (slippage por vela tras añadir slippage_bps); misma mutación."
+    },
+    {
+      "id": "engine.tp_antes_que_sl",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "conservative_fills",
+      "threat": "optimistic intrabar ordering",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "            if side * (adverse - stop_loss) <= 0:",
+          "new": "            if side * (favorable - take_profit) >= 0:\n                exit_bar, exit_price, reason = j, take_profit, 'take_profit'\n                break\n            if side * (adverse - stop_loss) <= 0:"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.salida_sin_spread",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "realistic_costs",
+      "threat": "exit without spread or slippage",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "exit_price = closes[exit_bar] - side * (half[exit_bar] + slip[exit_bar])",
+          "new": "exit_price = closes[exit_bar]"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed",
+      "note": "Patrón adaptado al código actual (slippage por vela tras añadir slippage_bps); misma mutación."
+    },
+    {
+      "id": "engine.rollover_utc_fijo",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "zoneinfo_sessions",
+      "threat": "rollover at fixed UTC hour",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "rollover = session_features(ohlc.index)[\"rollover\"].to_numpy(dtype=bool)",
+          "new": "rollover = np.asarray(ohlc.index.hour == 22)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.posiciones_solapadas",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "one_position",
+      "threat": "overlapping positions",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "        if t < busy_until:",
+          "new": "        if False:"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.spread_de_la_misma_vela",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "truncation_invariance",
+      "threat": "uses the bar's own closing spread",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "known = ohlc[\"spread_close\"].shift(1).to_numpy(dtype=float)",
+          "new": "known = ohlc[\"spread_close\"].to_numpy(dtype=float)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.stop_sin_slippage",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "realistic_costs",
+      "threat": "stop fills without slippage",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "exit_bar, exit_price, reason = j, fill - side * slip[j], \"stop\"",
+          "new": "exit_bar, exit_price, reason = j, fill, \"stop\""
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed",
+      "note": "Patrón adaptado al código actual (slippage por vela tras añadir slippage_bps); misma mutación."
+    },
+    {
+      "id": "engine.sin_triple",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "realistic_costs",
+      "threat": "no triple swap day",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "3 if d.day_of_week == costs.triple_swap_weekday else 1",
+          "new": "1"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.cobra_fin_de_semana",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "realistic_costs",
+      "threat": "swap charged on weekends",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "if d.day_of_week < 5",
+          "new": "if True"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.corto_con_tasa_larga",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "realistic_costs",
+      "threat": "short swap at long rate",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "rate = costs.swap_long_annual if side > 0 else costs.swap_short_annual",
+          "new": "rate = costs.swap_long_annual"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.dia_a_medianoche_utc",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "zoneinfo_sessions",
+      "threat": "broker day at UTC midnight",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "pd.to_datetime(broker_trading_day(index))",
+          "new": "pd.to_datetime(index.tz_convert(\"UTC\").date)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.dia_en_utc_medianoche",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "zoneinfo_sessions",
+      "threat": "kill-switch day at UTC midnight",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "day = str(broker_trading_day(pd.DatetimeIndex([now_utc]))[0])",
+          "new": "day = str(now_utc.date())"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.sin_persistencia",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "risk_controls",
+      "threat": "kill-switch state lost on restart",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "        self._load()",
+          "new": "        self._state = None"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.estado_corrupto_permite",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "risk_controls",
+      "threat": "corrupt state fails open",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "            self._corrupt = True",
+          "new": "            self._corrupt = False"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.trailing_afloja",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "risk_controls",
+      "threat": "trailing stop loosens",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "return max(current_stop, candidate) if side > 0 else min(current_stop, candidate)",
+          "new": "return candidate"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.sin_colchon_de_costos",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "risk_controls",
+      "threat": "position size ignores costs",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "loss_per_unit = sl_dist + self.cost_buffer",
+          "new": "loss_per_unit = sl_dist"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.umbral_estricto",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "risk_controls",
+      "threat": "kill-switch threshold off by epsilon",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "daily_return <= -self.max_daily_loss + 1e-12",
+          "new": "daily_return < -self.max_daily_loss - 1e-9"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.close_all_repetido",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "risk_controls",
+      "threat": "close-all order sent repeatedly",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "if not self._state[\"triggered\"] and daily_return",
+          "new": "if daily_return"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "risk.sin_tope_apalancamiento",
+      "module": "gold_quant_bot/execution/risk_manager.py",
+      "safeguard": "risk_controls",
+      "threat": "no leverage cap",
+      "tests": [
+        "tests/test_risk.py"
+      ],
+      "replacements": [
+        {
+          "old": "units = max(0, min(by_risk, by_leverage))",
+          "new": "units = max(0, by_risk)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "run.primario_mira_vela_siguiente",
+      "module": "gold_quant_bot/experiments/run.py",
+      "safeguard": "truncation_invariance",
+      "threat": "primary side from future velocity",
+      "tests": [
+        "tests/test_experiments.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "    velocity = features.loc[events, \"kf_velocity\"]",
+          "new": "    velocity = features[\"kf_velocity\"].shift(-2).loc[events]"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "holdout.no_se_aplica",
+      "module": "gold_quant_bot/experiments/holdout.py",
+      "safeguard": "sealed_holdout",
+      "threat": "hold-out data accepted",
+      "tests": [
+        "tests/test_experiments.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "    if len(index) > 0 and index.max() >= seal.holdout_start:",
+          "new": "    if False:"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "holdout.sello_corrupto_se_regenera",
+      "module": "gold_quant_bot/experiments/holdout.py",
+      "safeguard": "sealed_holdout",
+      "threat": "corrupt seal silently regenerated",
+      "tests": [
+        "tests/test_experiments.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "            raise RuntimeError(f\"Sello del hold-out ilegible en {path}: {exc}\") from exc",
+          "new": "            path.unlink()\n            return seal_holdout(index, months=months, seal_path=path, now=now)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "run.ensayos_no_se_cuentan",
+      "module": "gold_quant_bot/experiments/run.py",
+      "safeguard": "trial_registry_dsr",
+      "threat": "DSR ignores previous trials",
+      "tests": [
+        "tests/test_experiments.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "    n_trials = len(previous) + 1",
+          "new": "    n_trials = 1"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "events.cusum_sin_reinicio",
+      "module": "gold_quant_bot/models/events.py",
+      "safeguard": "truncation_invariance",
+      "threat": "CUSUM not reset after an event",
+      "tests": [
+        "tests/test_experiments.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "            flags[t] = True\n            s_pos = 0.0",
+          "new": "            flags[t] = True"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "events.cusum_umbral_futuro",
+      "module": "gold_quant_bot/models/events.py",
+      "safeguard": "truncation_invariance",
+      "threat": "CUSUM threshold from the future",
+      "tests": [
+        "tests/test_experiments.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "        if s_pos >= h[t]:",
+          "new": "        if s_pos >= h[min(t + 5, r.size - 1)]:"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-28",
+      "expected": "killed"
+    },
+    {
+      "id": "run.hurst_futuro",
+      "module": "gold_quant_bot/experiments/run.py",
+      "safeguard": "truncation_invariance",
+      "threat": "Hurst filter reads future values",
+      "tests": [
+        "tests/test_experiments.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "at_events = hurst.reindex(events).to_numpy()",
+          "new": "at_events = hurst.shift(-10).reindex(events).to_numpy()"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "mt5.utc_mas_2_fijo",
+      "module": "gold_quant_bot/data/mt5_history.py",
+      "safeguard": "data_forensics",
+      "threat": "server time as fixed UTC+2 for all epochs",
+      "tests": [
+        "tests/test_mt5_history.py"
+      ],
+      "replacements": [
+        {
+          "old": "legacy = np.asarray(naive < SERVER_RULE_SWITCH)",
+          "new": "legacy = np.ones(len(naive), dtype=bool)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed",
+      "note": "Patrón adaptado: el módulo se reescribió con la regla por época; misma mutación (UTC+2 fijo en toda la muestra)."
+    },
+    {
+      "id": "mt5.sin_regla_por_epoca",
+      "module": "gold_quant_bot/data/mt5_history.py",
+      "safeguard": "data_forensics",
+      "threat": "New York + 7 h applied before April 2021",
+      "tests": [
+        "tests/test_mt5_history.py"
+      ],
+      "replacements": [
+        {
+          "old": "legacy = np.asarray(naive < SERVER_RULE_SWITCH)",
+          "new": "legacy = np.zeros(len(naive), dtype=bool)"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "positions.salto_con_posicion_nueva",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "safeguard": "next_open_execution",
+      "threat": "overnight gap credited to the new position",
+      "tests": [
+        "tests/test_positions.py"
+      ],
+      "replacements": [
+        {
+          "old": "capital += units * (opens[j] - closes[last])",
+          "new": "capital += (pending * start_capital / opens[j] if pending is not None else units) * (opens[j] - closes[last])"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "positions.costo_en_cada_vela",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "safeguard": "realistic_costs",
+      "threat": "cost charged every bar",
+      "tests": [
+        "tests/test_positions.py"
+      ],
+      "replacements": [
+        {
+          "old": "if pending is not None and pending != current_target:",
+          "new": "if pending is not None:"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "positions.sin_triple",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "safeguard": "realistic_costs",
+      "threat": "no triple swap day",
+      "tests": [
+        "tests/test_positions.py"
+      ],
+      "replacements": [
+        {
+          "old": "3 if d.day_of_week == triple_weekday else 1",
+          "new": "1"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "positions.fin_de_semana_cobrado",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "safeguard": "realistic_costs",
+      "threat": "swap charged on weekends",
+      "tests": [
+        "tests/test_positions.py"
+      ],
+      "replacements": [
+        {
+          "old": "if d.day_of_week < 5)",
+          "new": "if True)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "positions.sin_multiplicador_reapertura",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "safeguard": "realistic_costs",
+      "threat": "no reopen spread multiplier",
+      "tests": [
+        "tests/test_positions.py"
+      ],
+      "replacements": [
+        {
+          "old": "half = np.where(rollover, half, half * costs.rollover_spread_mult)",
+          "new": "half = half"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "positions.swap_con_tasa_larga_siempre",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "safeguard": "realistic_costs",
+      "threat": "short swap at long rate",
+      "tests": [
+        "tests/test_positions.py"
+      ],
+      "replacements": [
+        {
+          "old": "rate = costs.swap_long_annual if units > 0 else costs.swap_short_annual",
+          "new": "rate = costs.swap_long_annual"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "positions.nan_cierra_posicion",
+      "module": "gold_quant_bot/backtest/positions.py",
+      "safeguard": "next_open_execution",
+      "threat": "missing target closes the position",
+      "tests": [
+        "tests/test_positions.py"
+      ],
+      "replacements": [
+        {
+          "old": "if np.isfinite(tgt[j]):",
+          "new": "if True:"
+        },
+        {
+          "old": "pending = float(tgt[j])",
+          "new": "pending = float(np.nan_to_num(tgt[j]))"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "portfolio.ejecuta_en_la_sesion_de_decision",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "safeguard": "next_open_execution",
+      "threat": "executes at the decision session",
+      "tests": [
+        "tests/test_portfolio.py"
+      ],
+      "replacements": [
+        {
+          "old": "        traded_any = np.isfinite(o[j]) | np.isfinite(c[j])",
+          "new": "        pending = np.where(np.isfinite(w_all[j]), w_all[j], pending)\n        traded_any = np.isfinite(o[j]) | np.isfinite(c[j])"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "portfolio.corto_cobra_dividendo_al_70",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "safeguard": "tax_asymmetry",
+      "threat": "shorts pay withheld dividend",
+      "tests": [
+        "tests/test_portfolio.py"
+      ],
+      "replacements": [
+        {
+          "old": "* costs.short_distribution_factor",
+          "new": "* costs.long_distribution_factor"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "portfolio.prestamo_sin_dias_naturales",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "safeguard": "realistic_costs",
+      "threat": "borrow per session not per calendar day",
+      "tests": [
+        "tests/test_portfolio.py"
+      ],
+      "replacements": [
+        {
+          "old": "days = int(day_num[j] - prev_day)",
+          "new": "days = 1"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "portfolio.prestamo_tambien_en_largos",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "safeguard": "realistic_costs",
+      "threat": "borrow charged on longs",
+      "tests": [
+        "tests/test_portfolio.py"
+      ],
+      "replacements": [
+        {
+          "old": "short_notional = float(np.sum(np.abs(units[held_short]) * last_close[held_short]))",
+          "new": "short_notional = float(np.sum(np.abs(units) * np.nan_to_num(last_close)))"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "portfolio.costo_no_descontado",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "safeguard": "realistic_costs",
+      "threat": "trading fee not deducted",
+      "tests": [
+        "tests/test_portfolio.py"
+      ],
+      "replacements": [
+        {
+          "old": "cash -= delta * o[j, k] + fee",
+          "new": "cash -= delta * o[j, k]"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "portfolio.redondeo_hacia_arriba",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "safeguard": "realistic_costs",
+      "threat": "units rounded up",
+      "tests": [
+        "tests/test_portfolio.py"
+      ],
+      "replacements": [
+        {
+          "old": "np.trunc(target_units)",
+          "new": "np.ceil(target_units)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed",
+      "note": "Solo actúa con fractional=False."
+    },
+    {
+      "id": "portfolio.nan_cierra_posicion",
+      "module": "gold_quant_bot/backtest/portfolio.py",
+      "safeguard": "next_open_execution",
+      "threat": "missing target closes the position",
+      "tests": [
+        "tests/test_portfolio.py"
+      ],
+      "replacements": [
+        {
+          "old": "pending = np.where(decided, w_all[j], pending)",
+          "new": "pending = np.where(decided, w_all[j], np.where(np.isfinite(pending), pending, 0.0))"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "tsmom.momentum_mira_al_futuro",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "safeguard": "truncation_invariance",
+      "threat": "momentum from future prices",
+      "tests": [
+        "tests/test_tsmom.py"
+      ],
+      "replacements": [
+        {
+          "old": "valid / valid.shift(lookback)",
+          "new": "valid / valid.shift(-lookback)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "tsmom.volatilidad_sin_anualizar",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "safeguard": "signal_spec",
+      "threat": "volatility not annualised",
+      "tests": [
+        "tests/test_tsmom.py"
+      ],
+      "replacements": [
+        {
+          "old": ".std() * math.sqrt(annualization)",
+          "new": ".std()"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "tsmom.sin_dividir_por_n",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "safeguard": "signal_spec",
+      "threat": "weights not divided by N",
+      "tests": [
+        "tests/test_tsmom.py"
+      ],
+      "replacements": [
+        {
+          "old": "w = direction * size / n_assets",
+          "new": "w = direction * size"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "tsmom.sin_tope_de_peso",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "safeguard": "signal_spec",
+      "threat": "no per-asset weight cap",
+      "tests": [
+        "tests/test_tsmom.py"
+      ],
+      "replacements": [
+        {
+          "old": "size = np.minimum(spec.target_vol / vol.to_numpy(), spec.max_weight)",
+          "new": "size = spec.target_vol / vol.to_numpy()"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "tsmom.rebalanceo_ultimo_dia_con_futuro",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "safeguard": "truncation_invariance",
+      "threat": "rebalance flag uses next session",
+      "tests": [
+        "tests/test_tsmom.py"
+      ],
+      "replacements": [
+        {
+          "old": "flags[1:] = month[1:] != month[:-1]",
+          "new": "flags[:-1] = month[1:] != month[:-1]"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "tsmom.siempre_larga_ignorada",
+      "module": "gold_quant_bot/strategies/tsmom.py",
+      "safeguard": "signal_spec",
+      "threat": "long-only baseline ignored",
+      "tests": [
+        "tests/test_tsmom.py"
+      ],
+      "replacements": [
+        {
+          "old": "direction = np.ones(len(mom)) if spec.long_only else np.sign(mom.to_numpy())",
+          "new": "direction = np.sign(mom.to_numpy())"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "criteria.dsr_sin_penalizacion",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "safeguard": "trial_registry_dsr",
+      "threat": "DSR without trial penalty",
+      "tests": [
+        "tests/test_criteria.py"
+      ],
+      "replacements": [
+        {
+          "old": "s = performance(strategy, n_trials, sharpe_variance)",
+          "new": "s = performance(strategy)"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "criteria.maxdd_sin_reduccion",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "safeguard": "acceptance_criteria",
+      "threat": "MaxDD criterion relaxed",
+      "tests": [
+        "tests/test_criteria.py"
+      ],
+      "replacements": [
+        {
+          "old": "limit_dd = (1 - c.maxdd_reduction) * b.max_drawdown",
+          "new": "limit_dd = b.max_drawdown * 10"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "criteria.calmar_sin_multiplo",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "safeguard": "acceptance_criteria",
+      "threat": "Calmar criterion relaxed",
+      "tests": [
+        "tests/test_criteria.py"
+      ],
+      "replacements": [
+        {
+          "old": "s.calmar >= c.calmar_multiple * b.calmar,",
+          "new": "s.calmar >= b.calmar * 0,"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "criteria.regla_cagr_negativa_omitida",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "safeguard": "acceptance_criteria",
+      "threat": "negative-baseline CAGR rule skipped",
+      "tests": [
+        "tests/test_criteria.py"
+      ],
+      "replacements": [
+        {
+          "old": "    if b.cagr > 0:",
+          "new": "    if True:"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "equivalent",
+      "note": "Mutante equivalente documentado en el código: con CAGR de la línea base <= 0 ambas ramas exigen lo mismo."
+    },
+    {
+      "id": "criteria.sensibilidad_vacia_aprueba",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "safeguard": "acceptance_criteria",
+      "threat": "empty sensitivity passes",
+      "tests": [
+        "tests/test_criteria.py"
+      ],
+      "replacements": [
+        {
+          "old": "bool(drops) and worst < c.max_sensitivity_drop",
+          "new": "worst < c.max_sensitivity_drop or not drops"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "criteria.anios_con_cero_cuentan",
+      "module": "gold_quant_bot/experiments/criteria.py",
+      "safeguard": "acceptance_criteria",
+      "threat": "flat years counted as positive",
+      "tests": [
+        "tests/test_criteria.py"
+      ],
+      "replacements": [
+        {
+          "old": "frac = float((years > 0).mean())",
+          "new": "frac = float((years > -1).mean())"
+        }
+      ],
+      "origin": "historical",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.rts_usa_filtrado_siguiente",
+      "module": "gold_quant_bot/paper/leaky.py",
+      "safeguard": "ablation_correctness",
+      "threat": "wrong RTS recursion",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "c_t @ (x_smooth[t + 1] - x_pred[t + 1])",
+          "new": "c_t @ (x_filt[t + 1] - x_pred[t + 1])"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.rts_ganancia_transpuesta",
+      "module": "gold_quant_bot/paper/leaky.py",
+      "safeguard": "ablation_correctness",
+      "threat": "wrong RTS gain",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "np.linalg.solve(p_pred[t + 1].T, F @ p_filt[t].T).T",
+          "new": "np.linalg.solve(p_pred[t + 1].T, p_filt[t].T).T"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.hi_fuga_es_filtro",
+      "module": "gold_quant_bot/paper/leaky.py",
+      "safeguard": "ablation_correctness",
+      "threat": "leaky HMM lever is actually causal",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "probs[valid] = hmm.predict_proba(Z[valid])",
+          "new": "probs[valid] = hmm.predict_proba(Z[valid])\n        from gold_quant_bot.models.regime import filter_regime_probs as _f\n        probs = _f(model, X)[[f'regime_p{i}' for i in range(k)]].to_numpy()"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.dist_atr_con_nivel_filtrado",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "ablation_correctness",
+      "threat": "leaky kf_dist_atr formula broken",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "out[\"kf_dist_atr\"] = (log_close - rts[\"kf_level\"])",
+          "new": "out[\"kf_dist_atr\"] = (log_close - features[\"kf_dist_atr\"] * 0 - log_close)"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.sin_recorte_ventana",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "ablation_correctness",
+      "threat": "evaluation window not fixed",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "eval_predictions = predictions.loc[predictions.index >= eval_start]",
+          "new": "eval_predictions = predictions"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.cv_fuga_hf_seguro_ve_futuro",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "ablation_correctness",
+      "threat": "safe HMM fit sees future under leaky CV",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "train_slice = frame.loc[frame.index < test_start]",
+          "new": "train_slice = frame"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.loo_sin_C",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "ablation_correctness",
+      "threat": "leave-one-out row missing",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "for name in (\"K\", \"CV\", \"HF\", \"HI\", \"C\"):",
+          "new": "for name in (\"K\", \"CV\", \"HF\", \"HI\"):"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.r6_siempre_ok",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "ablation_correctness",
+      "threat": "reproduction check always passes",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "return len(mismatches) == 0, mismatches",
+          "new": "return True, mismatches"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.dsr_sin_ensayos_previos",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "trial_registry_dsr",
+      "threat": "ablation DSR ignores trials 1-3",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "sharpes = pd.to_numeric(previous.get(\"sharpe_per_period\"), errors=\"coerce\").dropna().tolist()",
+          "new": "sharpes = []"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.nan_vs_numero_aprueba",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "ablation_correctness",
+      "threat": "NaN accepted as a match",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "if not (both_nan or abs(expected - got) <= tolerance * max(1.0, abs(expected))):",
+          "new": "if not both_nan and abs(expected - got) > tolerance * max(1.0, abs(expected)):"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "ablation.costo_fuga_ignorado",
+      "module": "gold_quant_bot/paper/ablation.py",
+      "safeguard": "ablation_correctness",
+      "threat": "cost lever has no effect",
+      "tests": [
+        "tests/test_paper_ablation.py"
+      ],
+      "replacements": [
+        {
+          "old": "if levers[\"C\"] == \"safe\":",
+          "new": "if True:"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.umbral_17",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "decision threshold relaxed",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "MIN_DISTINGUISHABLE_SIGNS = 18",
+          "new": "MIN_DISTINGUISHABLE_SIGNS = 17"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.p_unilateral",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "one-sided p-value",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "(2 * tail) / (1 << n)",
+          "new": "tail / (1 << n)"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.empates_positivos",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "ties counted as positive",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "n_pos = int(np.sum(arr > 0.0))",
+          "new": "n_pos = int(np.sum(arr >= 0.0))"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.std_ddof0",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "population standard deviation",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "float(np.std(arr, ddof=1))",
+          "new": "float(np.std(arr))"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.semilla_ignorada",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "seed not applied",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "dataclasses.replace(config.meta, seed=int(seed))",
+          "new": "dataclasses.replace(config.meta)"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.worker_ignora_semilla",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "parallel worker ignores seed",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "seeded_cfg = with_seed(ctx[\"config\"], seed)",
+          "new": "seeded_cfg = ctx[\"config\"]"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.delta_invertida",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "paired difference sign inverted",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "float(by_key[(s, row_id)][metric]) - float(by_key[(s, \"R6\")][metric])",
+          "new": "float(by_key[(s, \"R6\")][metric]) - float(by_key[(s, row_id)][metric])"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.percentil_sin_medio",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "percentile rank without mid-rank",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "(n_less + 0.5 * n_equal)",
+          "new": "(n_less + n_equal)"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.cuantil_nearest",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "quantile method changed",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "QUANTILE_METHOD = \"linear\"",
+          "new": "QUANTILE_METHOD = \"nearest\""
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.sin_control_semilla0",
+      "module": "paper/scripts/run_ablation_noise.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "seed-0 consistency check skipped",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "    if 0 in seed_list:\n        ok_b1",
+          "new": "    if False:\n        ok_b1"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "noise.r5_sin_control",
+      "module": "gold_quant_bot/paper/noise_floor.py",
+      "safeguard": "noise_floor_correctness",
+      "threat": "R5 identity check skipped",
+      "tests": [
+        "tests/test_paper_noise_floor.py"
+      ],
+      "replacements": [
+        {
+          "old": "if not all(d == 0.0 for d in deltas):",
+          "new": "if False:"
+        }
+      ],
+      "origin": "review",
+      "recorded": "2026-11-29",
+      "expected": "killed"
+    },
+    {
+      "id": "kalman.innovacion_con_dato_siguiente",
+      "module": "gold_quant_bot/features/kalman.py",
+      "safeguard": "truncation_invariance",
+      "threat": "Kalman update uses y[t+1]",
+      "tests": [
+        "tests/test_no_leakage.py",
+        "tests/test_pipeline.py"
+      ],
+      "replacements": [
+        {
+          "old": "            resid = y[t] - float(H @ x)",
+          "new": "            resid = y[min(t + 1, n - 1)] - float(H @ x)"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "pipeline.momentum_centrado",
+      "module": "gold_quant_bot/features/pipeline.py",
+      "safeguard": "truncation_invariance",
+      "threat": "centred rolling window",
+      "tests": [
+        "tests/test_no_leakage.py",
+        "tests/test_pipeline.py"
+      ],
+      "replacements": [
+        {
+          "old": "ret.rolling(bars, min_periods=bars).sum()",
+          "new": "ret.rolling(bars, min_periods=bars, center=True).sum()"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "volatility.atr_con_cierre_siguiente",
+      "module": "gold_quant_bot/features/volatility.py",
+      "safeguard": "truncation_invariance",
+      "threat": "true range uses next close",
+      "tests": [
+        "tests/test_no_leakage.py",
+        "tests/test_pipeline.py"
+      ],
+      "replacements": [
+        {
+          "old": "prev_close = ohlc[\"close\"].shift(1)",
+          "new": "prev_close = ohlc[\"close\"].shift(-1)"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed",
+      "note": "Sobrevivió a la prueba de truncamiento con 9 cortes fijos (en esos cortes el cierre siguiente caía dentro del rango de la vela); detectado tras densificar CUT_POINTS en tests/test_no_leakage.py."
+    },
+    {
+      "id": "labeling.entrada_al_close_del_evento",
+      "module": "gold_quant_bot/models/labeling.py",
+      "safeguard": "next_open_execution",
+      "threat": "label entry at the event close",
+      "tests": [
+        "tests/test_labeling.py"
+      ],
+      "replacements": [
+        {
+          "old": "        entry = opens[pos + 1]",
+          "new": "        entry = closes[pos]"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "labeling.tp_antes_que_sl",
+      "module": "gold_quant_bot/models/labeling.py",
+      "safeguard": "conservative_fills",
+      "threat": "optimistic barrier ordering in labels",
+      "tests": [
+        "tests/test_labeling.py"
+      ],
+      "replacements": [
+        {
+          "old": "            if hit_sl:\n                label, exit_pos, exit_price = LABEL_STOP_LOSS, j, stop_loss\n                break\n            if hit_tp:",
+          "new": "            if hit_tp:\n                label, exit_pos, exit_price = LABEL_TAKE_PROFIT, j, take_profit\n                break\n            if hit_sl:\n                label, exit_pos, exit_price = LABEL_STOP_LOSS, j, stop_loss\n                break\n            if hit_tp:"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "sessions.dia_broker_utc_fijo",
+      "module": "gold_quant_bot/features/sessions.py",
+      "safeguard": "zoneinfo_sessions",
+      "threat": "broker day at fixed UTC hour",
+      "tests": [
+        "tests/test_data_and_sessions.py"
+      ],
+      "replacements": [
+        {
+          "old": "    shifted = utc.tz_convert(NEW_YORK_TZ) + pd.Timedelta(hours=24 - BROKER_DAY_CLOSE_HOUR_NY)",
+          "new": "    shifted = utc + pd.Timedelta(hours=2)"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "synchronizer.asof_mas_cercano",
+      "module": "gold_quant_bot/data/synchronizer.py",
+      "safeguard": "truncation_invariance",
+      "threat": "auxiliary data aligned to nearest (future) bar",
+      "tests": [
+        "tests/test_data_and_sessions.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "        direction=\"backward\",",
+          "new": "        direction=\"nearest\","
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "total_return.dividendo_adelantado",
+      "module": "gold_quant_bot/data/total_return.py",
+      "safeguard": "truncation_invariance",
+      "threat": "dividend credited one session early",
+      "tests": [
+        "tests/test_total_return_yahoo.py",
+        "tests/test_no_leakage.py"
+      ],
+      "replacements": [
+        {
+          "old": "            level *= (c[t] + d[t]) / prev",
+          "new": "            level *= (c[t] + (d[t + 1] if t + 1 < c.size else 0.0)) / prev"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "metrics.dsr_sin_deflactar",
+      "module": "gold_quant_bot/backtest/metrics.py",
+      "safeguard": "trial_registry_dsr",
+      "threat": "expected max Sharpe set to zero",
+      "tests": [
+        "tests/test_metrics.py"
+      ],
+      "replacements": [
+        {
+          "old": "    return math.sqrt(var) * ((1.0 - EULER_GAMMA) * z1 + EULER_GAMMA * z2)",
+          "new": "    return 0.0"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "engine.costo_ejecucion_sin_medio_salida",
+      "module": "gold_quant_bot/backtest/engine.py",
+      "safeguard": "realistic_costs",
+      "threat": "execution cost ignores the exit spread",
+      "tests": [
+        "tests/test_backtest.py"
+      ],
+      "replacements": [
+        {
+          "old": "            exit_mid = closes[exit_bar]",
+          "new": "            exit_mid = exit_price"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    },
+    {
+      "id": "holdout.estricto_filtra_por_apertura",
+      "module": "gold_quant_bot/experiments/holdout.py",
+      "safeguard": "sealed_holdout",
+      "threat": "strict slice admits the bar straddling the seal",
+      "tests": [
+        "tests/test_experiments.py"
+      ],
+      "replacements": [
+        {
+          "old": "    return data.loc[data.index + width <= seal.holdout_start]",
+          "new": "    return data.loc[data.index < seal.holdout_start]"
+        }
+      ],
+      "origin": "paper",
+      "recorded": "2026-11-30",
+      "expected": "killed"
+    }
+  ]
+}

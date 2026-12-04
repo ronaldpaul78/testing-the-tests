@@ -1,0 +1,7 @@
+timestamp_utc,event,impact,currency,scheduled
+2024-03-01T13:30:00Z,Non-Farm Employment Change,high,USD,true
+2024-03-12T12:30:00Z,CPI m/m,high,USD,true
+2024-03-20T18:00:00Z,FOMC Statement,high,USD,true
+2024-03-21T12:30:00Z,Philly Fed Manufacturing Index,medium,USD,true
+2024-03-22T09:00:00Z,German ifo Business Climate,high,EUR,true
+2024-03-25T15:00:00Z,Emergency Fed Rate Cut,high,USD,false

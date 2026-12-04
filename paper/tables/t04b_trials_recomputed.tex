@@ -1,0 +1,13 @@
+% source_recomputed: trials.items[*].recomputed_metrics.{auc_oos,cagr_pct,calmar,cost_execution_mean_bps,gross_ret_mean_bps}
+% source_baseline: trials.items[*].baseline.{sharpe_annualized,max_drawdown_pct}
+\begin{tabular}{rrrrrrrr}
+\toprule
+Trial & AUC & CAGR & Calmar & Exec. cost (bps) & Gross/trade (bps) & Base Sharpe & Base MaxDD \\
+\midrule
+1 & 0.526 & $-$0.71\% & $-$0.225 & 1.60 & $-$1.34 & $-$3.685 & 57.62\% \\
+2 & 0.526 & 0.36\% & 0.060 & 1.49 & 0.26 & $-$0.733 & 34.54\% \\
+3 & 0.496 & $-$5.36\% & $-$0.472 & 1.47 & $-$5.49 & $-$0.536 & 14.83\% \\
+4 & 0.511 & 0.56\% & 0.039 & 2.30 & 2.15 & 0.055 & 38.45\% \\
+5 & -- & 0.77\% & 0.043 & -- & -- & 0.736 & 15.34\% \\
+\bottomrule
+\end{tabular}

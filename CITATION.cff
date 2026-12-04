@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Testing the tests: leakage, frictions and the noise floor in the evaluation of trading strategies (replication package)"
+type: software
+license: MIT
+authors:
+  - family-names: "Santamaria Silupu"
+    given-names: "Ronald Paul"
+    orcid: "https://orcid.org/0009-0007-2226-4815"
+    affiliation: "Universidad Nacional de Piura"
+  - family-names: "Castillo Maza"
+    given-names: "Yheff Alexander"
+    orcid: "https://orcid.org/0009-0005-8158-8460"
+    affiliation: "Universidad Nacional de Piura"
