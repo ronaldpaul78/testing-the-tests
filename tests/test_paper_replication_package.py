@@ -56,20 +56,6 @@ def test_rebuild_keeps_published_git_history(tmp_path: Path) -> None:
     assert not any(c.startswith(".git/") for c in copied)
 
 
-def test_agents_note_is_prepended_and_original_kept(tmp_path: Path) -> None:
-    root = tmp_path / "repo"
-    _clean_tree(root)
-    _write(root, "AGENTS.md", "# Reglas\n\nTexto original.\n")
-    out = tmp_path / "pkg"
-    _, findings = build(root, out)
-    assert findings == []
-    text = (out / "AGENTS.md").read_text(encoding="utf-8")
-    assert text.startswith("> **Nota del paquete de replicación:**")
-    assert text.endswith("# Reglas\n\nTexto original.\n")
-    manifest = (out / "MANIFEST.sha256").read_text(encoding="utf-8")
-    assert hashlib.sha256((out / "AGENTS.md").read_bytes()).hexdigest() in manifest
-
-
 @pytest.mark.parametrize(
     ("rel", "text", "label"),
     [

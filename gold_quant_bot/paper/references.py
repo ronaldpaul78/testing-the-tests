@@ -49,7 +49,7 @@ class RefSpec:
     entry_type: str | None = None
 
 
-# Lista única de referencias del artículo (PLAN_PAPER.md §6). DOI comprobados en Crossref.
+# Lista única de referencias del artículo. DOI comprobados en Crossref.
 REFERENCES: tuple[RefSpec, ...] = (
     RefSpec("bailey_dsr", doi="10.3905/jpm.2014.40.5.094"),
     RefSpec("bailey_sref", doi="10.21314/jor.2012.255"),

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gold_quant_bot"
 version = "0.1.0"
-description = "Bot cuantitativo XAU/USD con cero fuga de datos (ver SPEC.md)"
+description = "Bot cuantitativo XAU/USD con cero fuga de datos"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",

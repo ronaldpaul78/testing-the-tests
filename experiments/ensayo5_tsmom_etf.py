@@ -1,7 +1,6 @@
 """Ensayo 5: momentum de series temporales (MOP 2012) sobre 6 ETFs de EE. UU., D1.
 
-Especificación y criterios congelados en `experiments/preparacion_ensayo5.md` (§5bis, §5ter)
-y `experiments/auditoria_etfs.md` (§5bis). Se ejecuta UNA sola vez:
+Especificación y criterios congelados antes de la ejecución. Se ejecuta UNA sola vez:
 
     .venv\\Scripts\\python experiments\\ensayo5_tsmom_etf.py            # ejecuta y registra
     .venv\\Scripts\\python experiments\\ensayo5_tsmom_etf.py --verificar # reproduce sin escribir

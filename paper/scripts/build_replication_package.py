@@ -30,10 +30,7 @@ INCLUDE: tuple[str, ...] = (
     "tests",
     "experiments",
     "paper",
-    "prompts",
     "pyproject.toml",
-    "SPEC.md",
-    "AGENTS.md",
     ".gitignore",
     "LICENSE",
     "CITATION.cff",
@@ -54,10 +51,8 @@ BINARY_SUFFIXES = {".png", ".pdf"}
 README_SOURCE = ROOT / "paper" / "REPLICATION_README.md"
 CATALOGUE = Path("paper/mutations/catalogue.json")
 
-# Correos que se publican a propósito: el de las coautorías de commits y los de los autores
-# del artículo (aparecen en el manuscrito).
+# Correos que se publican a propósito: los de los autores del artículo.
 ALLOWED_EMAILS = {
-    "noreply@anthropic.com",
     "rsantamarias@egresados.unp.edu.pe",
     "ycastillom@egresados.unp.edu.pe",
 }
@@ -162,16 +157,6 @@ def safeguards_markdown(catalogue: dict) -> str:
 
 
 KEEP_IN_OUTPUT = {".git"}
-# Notas que el paquete antepone a un archivo copiado (el original queda íntegro debajo).
-PACKAGE_NOTES: dict[str, str] = {
-    "AGENTS.md": (
-        "> **Nota del paquete de replicación:** Este archivo se conserva tal como se utilizó en el"
-        " repositorio de desarrollo. Por ello mantiene referencias a archivos internos omitidos"
-        " (`CLAUDE.md`, `GEMINI.md`, `PROGRESS.md`) y a componentes operativos ajenos al artículo"
-        " (monitoreo, notificaciones y Docker). Todos los planes, hipótesis y cambios generados por"
-        " los agentes estuvieron sujetos a la revisión y aprobación explícita de los autores.\n\n"
-    ),
-}
 
 
 def clear_output(out: Path) -> None:
@@ -202,8 +187,6 @@ def build(root: Path, out: Path) -> tuple[list[str], list[str]]:
         dst = out / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
-        if rel in PACKAGE_NOTES:
-            dst.write_bytes(PACKAGE_NOTES[rel].encode("utf-8") + src.read_bytes())
         copied.append(rel)
     catalogue_path = root / CATALOGUE
     if catalogue_path.exists():

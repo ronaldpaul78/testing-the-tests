@@ -57,6 +57,8 @@ def test_missing_citation_and_undefined_macro() -> None:
 @pytest.mark.parametrize("name", ["main.tex", "main_esp.tex"])
 def test_real_manuscript_has_no_errors_in_final_mode(name: str) -> None:
     root = Path("paper")
+    if not (root / name).exists():
+        pytest.skip("El manuscrito no forma parte del repositorio publicado")
     rep = check(
         (root / name).read_text(encoding="utf-8"),
         (root / "references.bib").read_text(encoding="utf-8"),

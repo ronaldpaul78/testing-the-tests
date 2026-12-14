@@ -708,7 +708,7 @@ def test_oanda_practice_integration_open_and_close_one_unit() -> None:
         broker.close_all("XAU_USD")
 
 
-# --- Revisión Claude: respuestas ambiguas a una orden ----------------------------
+# --- Revisión: respuestas ambiguas a una orden ----------------------------
 # Un 504 del gateway o un 2xx con cuerpo ilegible pueden llegar con la orden YA ejecutada.
 # Antes, el adaptador lanzaba error y el bot creía no tener posición. Ahora consulta por
 # client_id y devuelve la operación existente, sin reenviar.
