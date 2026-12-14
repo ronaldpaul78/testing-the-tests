@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from gold_quant_bot.experiments.holdout import HoldoutSeal
 from gold_quant_bot.experiments.run import LOG_COLUMNS, ExperimentConfig
 
 SCRIPT = Path(__file__).resolve().parents[1] / "experiments" / "ensayo5_tsmom_etf.py"
@@ -44,6 +45,14 @@ def synthetic(basket: list[str]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFra
 
 def test_runner_end_to_end_on_synthetic_data(monkeypatch: pytest.MonkeyPatch) -> None:
     runner = load_runner()
+    # Sello ficticio posterior a los datos sintéticos: la prueba no lee el sello real del
+    # hold-out, que no se publica con el repositorio.
+    fake_seal = HoldoutSeal(
+        holdout_start=pd.Timestamp("2030-01-01", tz="UTC"),
+        sealed_at=pd.Timestamp("2029-01-01", tz="UTC"),
+        months=12,
+    )
+    monkeypatch.setattr(runner, "seal_holdout", lambda index: fake_seal)
     monkeypatch.setattr(runner, "load_data", lambda holdout_start: synthetic(runner.BASKET))
     fake_log = pd.DataFrame(
         {"n_trials": [1, 2, 3, 4], "sharpe_annualized": [-0.425, 0.065, -1.110, 0.116]}
