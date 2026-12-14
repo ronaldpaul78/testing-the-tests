@@ -1,5 +1,5 @@
 {
-  "n_references": 35,
+  "n_references": 36,
   "results": [
     {
       "detail": "ok",
@@ -363,6 +363,16 @@
       "source": {
         "title_found": true,
         "url": "https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html"
+      }
+    },
+    {
+      "detail": "ok",
+      "key": "chan_quantcortex",
+      "method": "url",
+      "ok": true,
+      "source": {
+        "title_found": true,
+        "url": "https://arxiv.org/abs/2611.39297"
       }
     },
     {

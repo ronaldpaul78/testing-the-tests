@@ -114,9 +114,17 @@ trial to the registry and changes the deflated Sharpe ratio of every later trial
 
 ## Use of AI tools
 
-The software was written by LLM-based coding agents under the direction of the first author, and the
-manuscript was drafted with AI assistance; see the section "Use of AI tools" of the paper. The
-prompts given to the implementing agent are in `prompts/`.
+Large language models (LLMs) were used as assistive tools to support software implementation,
+analysis scripts, and manuscript editing under the direction and supervision of the first author.
+All plans, candidate hypotheses, and code changes required the first author's explicit review and
+approval, and all code was verified through independent recalculation and mutation testing; full
+details are provided in the section "Use of AI tools" of the paper.
+
+The task prompts used during development are archived in `prompts/`. `AGENTS.md` is included
+verbatim as used in the development repository; it therefore retains references to internal
+tracking files (`CLAUDE.md`, `GEMINI.md`, `PROGRESS.md`) and operational components
+(`PAPER_TRADING`, monitoring, notifications, Docker) that fall outside the scope of the paper and
+are omitted from this replication package.
 
 ## Licence
 

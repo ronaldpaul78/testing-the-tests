@@ -47,7 +47,8 @@ EXCLUDE_DIRS = {
     ".venv",
     "gold_quant_bot.egg-info",
 }
-EXCLUDE_FILES = {"SEAL.json"}
+# SEAL.json: sello del hold-out; cover_letter.tex: correspondencia privada con la revista.
+EXCLUDE_FILES = {"SEAL.json", "cover_letter.tex"}
 FORBIDDEN_SUFFIXES = {".parquet", ".feather", ".h5", ".hdf5", ".pkl", ".pickle", ".db", ".sqlite"}
 BINARY_SUFFIXES = {".png", ".pdf"}
 README_SOURCE = ROOT / "paper" / "REPLICATION_README.md"
@@ -160,11 +161,38 @@ def safeguards_markdown(catalogue: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+KEEP_IN_OUTPUT = {".git"}
+# Notas que el paquete antepone a un archivo copiado (el original queda íntegro debajo).
+PACKAGE_NOTES: dict[str, str] = {
+    "AGENTS.md": (
+        "> **Nota del paquete de replicación:** Este archivo se conserva tal como se utilizó en el"
+        " repositorio de desarrollo. Por ello mantiene referencias a archivos internos omitidos"
+        " (`CLAUDE.md`, `GEMINI.md`, `PROGRESS.md`) y a componentes operativos ajenos al artículo"
+        " (monitoreo, notificaciones y Docker). Todos los planes, hipótesis y cambios generados por"
+        " los agentes estuvieron sujetos a la revisión y aprobación explícita de los autores.\n\n"
+    ),
+}
+
+
+def clear_output(out: Path) -> None:
+    """Borra el contenido de `out` salvo `KEEP_IN_OUTPUT` (el repositorio git publicado)."""
+    out.mkdir(parents=True, exist_ok=True)
+    for child in out.iterdir():
+        if child.name in KEEP_IN_OUTPUT:
+            continue
+        if child.is_dir() and not child.is_symlink():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
+
+
 def build(root: Path, out: Path) -> tuple[list[str], list[str]]:
-    """Copia y escanea. Devuelve (archivos copiados, hallazgos)."""
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
+    """Copia y escanea. Devuelve (archivos copiados, hallazgos).
+
+    Vacía `out` antes de copiar, pero conserva `out/.git`: la carpeta es también el repositorio
+    publicado en GitHub y su historial no se borra al regenerar el paquete.
+    """
+    clear_output(out)
     markers = _local_markers()
     copied: list[str] = []
     findings: list[str] = []
@@ -174,6 +202,8 @@ def build(root: Path, out: Path) -> tuple[list[str], list[str]]:
         dst = out / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
+        if rel in PACKAGE_NOTES:
+            dst.write_bytes(PACKAGE_NOTES[rel].encode("utf-8") + src.read_bytes())
         copied.append(rel)
     catalogue_path = root / CATALOGUE
     if catalogue_path.exists():
@@ -202,8 +232,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     for f in findings:
         print("HALLAZGO:", f)
     if findings:
-        shutil.rmtree(args.out)
-        print(f"{len(findings)} hallazgos: no se deja ningún paquete")
+        clear_output(args.out)
+        print(f"{len(findings)} hallazgos: no se deja ningún paquete (se conserva .git)")
         return 1
     print(f"{len(copied)} archivos -> {args.out.name}/ (MANIFEST.sha256 incluido)")
     return 0

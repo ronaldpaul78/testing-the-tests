@@ -11,12 +11,12 @@
 \usepackage{booktabs}%
 \usepackage{xcolor}%
 \usepackage[title]{appendix}%
+\usepackage{url}% repository and DOI links in the declarations
 
 \input{tables/macros}
 \input{tables/macros_text}
 % Generated tables are inserted as they are (sn-jnl does not allow wrapping a float's tabular).
 \newcommand{\fittable}[1]{\input{#1}}
-% Slightly wide tables: smaller font and less column separation (plain declarations).
 \newcommand{\pending}[1]{\textbf{\textcolor{red}{[#1]}}}
 \newcommand{\figureorplaceholder}[2]{%
   \IfFileExists{figures/#1.pdf}%
@@ -35,24 +35,23 @@ evaluación de estrategias de trading}
 \affil*[1]{\orgname{Universidad Nacional de Piura}, \orgaddress{\city{Piura},
 \country{Perú}}}
 
-\abstract{La investigación de trading basada solo en precios sufre tres fallos que inflan la
-evidencia fuera de muestra: la fuga temporal de información, unas fricciones minoristas poco
-realistas y la selección entre muchos ensayos. Presentamos un marco computacional auditable en
-el que toda variable y señal debe cumplir una invariancia exacta por truncamiento,
-$f(\mathbf{X}_{[:t]}) = f(\mathbf{X})_{[:t]}$, y en el que las pruebas que garantizan esta y
-otras salvaguardas se validan con pruebas de mutación: se detectan \MutationsKilled{} de
-\MutationsTotal{} mutantes catalogados y el restante es equivalente. Lo aplicamos a cinco
-ensayos pre-registrados (cuatro estrategias intradía sobre el oro y una cartera diaria de
-momentum de series temporales sobre seis fondos cotizados de EE.\,UU.), evaluados con un periodo
-reservado sellado, un registro de ensayos y el ratio de Sharpe deflactado (DSR). Ningún ensayo
-se acepta: el mejor ensayo intradía alcanza un ratio de Sharpe anualizado de \TrialFourSharpe{}
-(DSR \TrialFourDsr{}) y la cartera de momentum \TrialFiveSharpe{}, frente a
-\TrialFiveSignalSharpe{} de una referencia siempre comprada. Una ablación de sesgos cuantifica
-cuánto rendimiento aparente fabrican las salvaguardas relajadas: sustituir el filtro de Kalman
-por su suavizador eleva por sí solo el ratio de Sharpe a \AblationLKalmanSharpe{} y el AUC a
-\AblationLKalmanAuc{}, mientras que varias fugas de manual no se distinguen de la variabilidad
-entre semillas del meta-modelo, medida con \TrialFourNoiseSeeds{} semillas. Toda cifra del
-artículo se genera con scripts a partir de artefactos versionados.}
+\abstract{Las salvaguardas contra la anticipación de información, las fricciones poco realistas y la
+selección entre muchos ensayos suelen afirmarse al evaluar estrategias de trading, pero rara vez se
+verifican. Tratamos el proceso de evaluación como software cuya corrección debe demostrarse. Toda
+variable y señal debe cumplir una invariancia exacta por truncamiento,
+$f(\mathbf{X}_{[:t]}) = f(\mathbf{X})_{[:t]}$, y las pruebas que garantizan esta y las demás
+salvaguardas se validan con pruebas de mutación: de \MutationsTotal{} fallos catalogados se detectan
+\MutationsKilled{} y el restante es equivalente. Aplicamos el proceso a cinco ensayos
+pre-registrados (cuatro estrategias intradía sobre el oro y una cartera diaria de momentum sobre
+seis fondos cotizados), con un periodo reservado sellado, un registro de ensayos y el ratio de
+Sharpe deflactado (DSR). Ninguno se acepta: el mejor alcanza un ratio de Sharpe de
+\TrialFourSharpe{} (DSR \TrialFourDsr{}). Una ablación de sesgos muestra que sustituir el filtro de
+Kalman por su suavizador eleva por sí solo el ratio de Sharpe a \AblationLKalmanSharpe{}, mientras
+que otras fugas de manual no se distinguen de la variabilidad entre \TrialFourNoiseSeeds{} semillas
+del meta-modelo. Como las estrategias auditadas apenas tienen información predictiva, un efecto
+pequeño no prueba que una fuga sea inocua: el tamaño del efecto es un mal detector de fugas, y las
+pruebas estructurales validadas con mutaciones no dependen de la estrategia. Toda cifra se genera
+con scripts a partir de artefactos versionados.}
 
 \keywords{Sobreajuste del backtest, Fuga de información, Ratio de Sharpe deflactado, Pruebas de
 mutación, Reproducibilidad, Momentum de series temporales}
@@ -91,20 +90,23 @@ protocolos estrictos, que son necesarios para calibrar expectativas \citep{harve
 
 Este artículo toma como objeto de estudio el propio proceso de evaluación. Describimos y publicamos
 un marco auditable para investigar estrategias basadas solo en precios y lo usamos para responder
-tres preguntas. ¿Sobrevive un conjunto de estrategias razonables a una evaluación sin fugas, con
-costos minoristas realistas y una contabilidad honesta del número de ensayos? ¿Cuánto rendimiento
-ficticio aparece cuando se relajan salvaguardas concretas? ¿Y cuánto de esa diferencia se distingue
-de la variabilidad numérica y estocástica del proceso de aprendizaje?
+tres preguntas. ¿Detectan las pruebas que garantizan las salvaguardas los fallos que deben evitar?
+¿Sobrevive un conjunto de estrategias razonables a una evaluación sin fugas, con costos minoristas
+realistas y una contabilidad honesta del número de ensayos? ¿Y cuánto rendimiento ficticio aparece
+cuando se relajan salvaguardas concretas, en relación con la variabilidad numérica y estocástica
+del proceso de aprendizaje?
 
 Nuestras contribuciones son cuatro.
 \begin{enumerate}
-\item \emph{Un marco auditable.} Toda variable y señal debe cumplir la invariancia exacta por
+\item \emph{Pruebas probadas.} Las salvaguardas por separado son conocidas; nuestra aportación es
+verificar su implementación. Toda variable y señal debe cumplir la invariancia exacta por
 truncamiento a nivel de coma flotante; la estimación de estados es causal por construcción (un
 filtro de Kalman en lugar de un suavizador, y nuestra propia inferencia hacia delante para el
 modelo oculto de Márkov en lugar de la posterior hacia delante y hacia atrás); la validación es
 purgada y con embargo; y cada ensayo se anota en un registro con un periodo reservado sellado y un
 DSR acumulado. Las pruebas que garantizan estas propiedades se validan con pruebas de mutación
-\citep{jia_mutation} frente a un catálogo de \MutationsTotal{} mutantes.
+\citep{jia_mutation} frente a un catálogo de \MutationsTotal{} mutantes, lo que da una tasa de
+detección para cada salvaguarda en lugar de una afirmación de que se cumple.
 \item \emph{Una auditoría forense de los datos y las fricciones.} Documentamos husos horarios del
 servidor que cambian por épocas y un hueco largo en los datos del bróker, el sesgo del diferencial
 mínimo registrado, el costo de financiación de mantener contratos por diferencias (CFD) en
@@ -129,7 +131,10 @@ iguales (\TrialFivePassiveSharpe{}). En la ablación, una sola anticipación en 
 estados fabrica un ratio de Sharpe de \AblationLKalmanSharpe{}. Otras fugas que suelen presentarse
 como graves, como la validación de $k$ particiones sin purga, mueven el ratio de Sharpe menos que
 la dispersión que induce la semilla del meta-modelo, cuya desviación típica entre
-\TrialFourNoiseSeeds{} semillas es \TrialFourNoiseStd{} solo para el ensayo auditado.
+\TrialFourNoiseSeeds{} semillas es \TrialFourNoiseStd{} solo para el ensayo auditado. Como las
+estrategias auditadas apenas tienen información predictiva, leemos este resultado como prueba de
+que el tamaño de un efecto es un mal detector de fugas, no como prueba de que esas fugas sean
+inocuas: con más señal que explotar, la misma fuga puede inflar mucho más los resultados.
 
 El resto del artículo se organiza así. La sección~\ref{sec:related} repasa los trabajos
 relacionados. La sección~\ref{sec:framework} describe el marco y su verificación. La
@@ -163,10 +168,15 @@ resultados irreproducibles en la minería de datos y en la ciencia basada en apr
 ser optimista, y su uso con series temporales exige cuidado \citep{arlot_cv,bergmeir_cv}. En
 finanzas, las etiquetas construidas sobre trayectorias futuras de precios se solapan en el tiempo,
 lo que motivó la validación purgada y con embargo, el etiquetado de triple barrera y el
-meta-etiquetado \citep{lopezdeprado_afml}. Nuestra aportación aquí no es un nuevo esquema de
-validación, sino la verificación de una implementación: mostramos qué fugas detecta la prueba de
-truncamiento, cuáles se le escapan cuando se aplica de forma demasiado dispersa y qué tamaño tiene
-cada fuga en relación con el ruido del proceso.
+meta-etiquetado \citep{lopezdeprado_afml}. Lo más cercano a nuestro objetivo es el trabajo de
+\citet{chan_quantcortex}, que formaliza las reglas contables de un backtest como un contrato de
+evaluación con comprobaciones ejecutables y muestra que atribuir a una nueva asignación retornos
+obtenidos antes de su ejecución puede invertir la clasificación de las estrategias; sus
+comprobaciones se validan con ejemplos sintéticos y fallos simulados. Nuestra aportación aquí no es
+un nuevo esquema de validación, sino la verificación de una implementación: las pruebas de mutación
+dan la fracción de un catálogo de fallos inyectados que las pruebas detectan, muestran qué fugas se
+le escapan a la prueba de truncamiento cuando se aplica de forma demasiado dispersa, y la ablación
+mide qué tamaño tiene cada fuga en relación con el ruido del proceso.
 
 \paragraph{Estimación causal de estados.}
 El filtro de Kalman \citep{kalman_filter} y el modelo oculto de Márkov
@@ -184,8 +194,9 @@ escalado por volatilidad, fijada antes de ver los datos, como último ensayo de 
 precios, y la comparamos con una versión siempre comprada de la misma cartera y con una asignación
 pasiva de pesos iguales, en el espíritu de las referencias ingenuas de \citet{demiguel_naive}.
 
-\paragraph{Sistemas de trading computacionales en la ciencia de la gestión.}
-Esta revista ha publicado sistemas de trading construidos con inteligencia computacional.
+\paragraph{Sistemas de trading computacionales.}
+Los sistemas de trading construidos con inteligencia computacional son una línea de investigación
+consolidada.
 \citet{brabazon_evolving} generaron reglas técnicas para mercados de divisas mediante evolución
 gramatical y obtuvieron rendimientos positivos fuera de muestra tras costos de operación y
 deslizamiento; \citet{corazza_trading} optimizaron conjuntamente la configuración de indicadores,
@@ -388,7 +399,7 @@ cero, y por tanto subestima el costo de operar en un momento cualquiera. Solo lo
 ablación, donde aísla la palanca de costos (sección~\ref{sec:ablation}). Con el modelo de costos
 conservador, el déficit de ejecución de una operación, definido como su retorno a precios medios
 menos su retorno a precios de ejecución, promedia entre \TrialThreeCostBps{} y \TrialFourCostBps{}
-puntos básicos en los ensayos 1 a 4 (tabla~\ref{tab:trialsrecomputed}). En el ensayo 4 el retorno bruto medio
+puntos básicos en los ensayos 1 a 4 (sección~\ref{sec:intraday}). En el ensayo 4 el retorno bruto medio
 por operación, ya descontado ese déficit, es de solo \TrialFourGrossBps{} puntos básicos: los costos
 de ejecución absorben aproximadamente la mitad del margen medido a precios medios.
 
@@ -456,7 +467,7 @@ cierran antes del sello.
 
 \subsection{Ensayos sobre el oro intradía}\label{sec:intraday}
 
-Los ensayos 1 a 4 comparten el proceso de la sección~\ref{sec:framework} y se resumen en la
+Los ensayos 1 a 4 comparten el proceso de la sección~\ref{sec:framework} y se resumen en las
 tablas~\ref{tab:trials} y~\ref{tab:trialsrecomputed}. Su referencia es el modelo primario solo, ejecutando cada evento con los
 mismos costos. El ensayo 1, en velas de quince minutos con barreras a \TrialOneTp{} y \TrialOneSl{}
 ATR y una barrera vertical de \TrialOneHolding{} velas, obtuvo un ratio de Sharpe anualizado de
@@ -536,7 +547,7 @@ Tesoro a largo plazo, materias primas y el dólar estadounidense (GLD, SPY, EFA,
 periodo fuera de muestra va del \TrialFiveOosStart{} al \TrialFiveOosEnd{} (\TrialFiveSessionsOos{}
 sesiones).
 
-Las tablas~\ref{tab:trial5} a~\ref{tab:criteriacons} y la figura~\ref{fig:trial5} recogen los
+Las tablas~\ref{tab:trial5} y~\ref{tab:trial5risk} y la figura~\ref{fig:trial5} recogen los
 resultados. En el escenario de costos base, la estrategia obtuvo un ratio de Sharpe anualizado de
 \TrialFiveSharpe{} y una tasa de crecimiento anual compuesta (CAGR) del \TrialFiveCagr{}\,\%, frente a
 \TrialFiveSignalSharpe{} y el \TrialFiveSignalCagr{}\,\% de la versión siempre comprada de la misma
@@ -748,7 +759,14 @@ distribuciones de los ETF corresponde a una jurisdicción; la ablación cubre un
 camino acumulado atribuye los efectos en un orden que, aunque se fijó de antemano, influye en la
 atribución, razón por la que se informan las filas \emph{leave-one-out} y el umbral de ruido. Los
 resultados registrados incluyen una vela horaria que se solapa en parte con el periodo sellado, cuyo
-efecto medimos y declaramos en la sección~\ref{sec:boundary}. Por último, los resultados negativos
+efecto medimos y declaramos en la sección~\ref{sec:boundary}. Sobre todo, las estrategias auditadas
+apenas tienen información predictiva, así que la ablación mide lo que fabrican las fugas en un
+proceso con poca señal que explotar. Una fuga que aquí no se distingue del ruido puede inflar
+considerablemente una estrategia con capacidad predictiva real. Unos controles positivos sobre datos
+sintéticos con una señal implantada de intensidad conocida medirían cómo crece el efecto de cada
+fuga con la señal disponible y la potencia del umbral de ruido para detectarla; los dejamos para
+trabajos futuros. Esta limitación no afecta a los resultados de mutación, que no dependen de la
+estrategia. Por último, los resultados negativos
 son específicos de las estrategias probadas: no demuestran que no exista ninguna ventaja basada en
 precios, solo que estas candidatas razonables no sobreviven a una evaluación estricta, que es
 precisamente la información que necesita quien toma decisiones.
@@ -763,8 +781,7 @@ por el número de ensayos. Aplicado a cinco ensayos pre-registrados, los rechaz�
 sesgos con umbral de ruido mostró que una sola anticipación en el estimador de estados puede fabricar
 un backtest espectacular, mientras que varias fugas de manual no se distinguen de la variabilidad del
 propio proceso de aprendizaje. El marco, el catálogo de mutantes y los scripts que generan cada cifra
-de este artículo se publican para que otras estrategias, incluidas las propuestas en esta revista,
-puedan evaluarse con la misma auditoría.
+de este artículo se publican para que otras estrategias puedan evaluarse con la misma auditoría.
 
 %% ---------------------------------------------------------------------------------------
 \backmatter
@@ -778,12 +795,12 @@ presentado.
 relevantes que declarar.
 \item \textbf{Disponibilidad de datos} El código, el registro de ensayos, todos los resultados
 derivados (los archivos JSON y CSV de los que se generan cada tabla, figura y cifra) y las huellas
-SHA-256 de los datos de entrada están disponibles en un repositorio público [identificador persistente
-por añadir]. Los datos de mercado del bróker y del proveedor no pueden redistribuirse según sus
+SHA-256 de los datos de entrada están disponibles en un repositorio público, \url{https://github.com/ronaldpaul78/testing-the-tests}, archivado en Zenodo
+en \url{https://doi.org/10.5281/zenodo.24845346}. Los datos de mercado del bróker y del proveedor no pueden redistribuirse según sus
 condiciones de uso; el repositorio incluye los scripts que los descargan y las huellas con las que se
 verifican los archivos descargados.
-\item \textbf{Disponibilidad del código} [Etiqueta del repositorio e identificador persistente por
-añadir.]
+\item \textbf{Disponibilidad del código} El código está disponible en \url{https://github.com/ronaldpaul78/testing-the-tests} con licencia
+MIT. La versión usada en este artículo es la v1.0, archivada en Zenodo en \url{https://doi.org/10.5281/zenodo.24845346}.
 \item \textbf{Aprobación ética} No aplica: el estudio usa solo datos de mercado.
 \item \textbf{Contribución de los autores} R.P.S.S. concibió el estudio, definió las preguntas de
 investigación, el protocolo y los criterios de aceptación, dirigió y supervisó a los agentes de

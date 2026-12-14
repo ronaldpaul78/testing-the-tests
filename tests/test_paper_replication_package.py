@@ -39,6 +39,37 @@ def test_clean_tree_is_copied_with_manifest(tmp_path: Path) -> None:
         assert hashlib.sha256((out / rel).read_bytes()).hexdigest() == digest
 
 
+def test_rebuild_keeps_published_git_history(tmp_path: Path) -> None:
+    """Regenerar el paquete borra los archivos viejos pero nunca el `.git` publicado."""
+    root = tmp_path / "repo"
+    _clean_tree(root)
+    out = tmp_path / "pkg"
+    build(root, out)
+    git_object = out / ".git" / "objects" / "00" / "abc"
+    _write(out, ".git/objects/00/abc", "objeto")
+    git_object.chmod(0o444)  # git deja sus objetos de solo lectura
+    _write(out, "obsoleto.py")
+    copied, findings = build(root, out)
+    assert findings == []
+    assert git_object.read_text(encoding="utf-8") == "objeto"
+    assert not (out / "obsoleto.py").exists()
+    assert not any(c.startswith(".git/") for c in copied)
+
+
+def test_agents_note_is_prepended_and_original_kept(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    _clean_tree(root)
+    _write(root, "AGENTS.md", "# Reglas\n\nTexto original.\n")
+    out = tmp_path / "pkg"
+    _, findings = build(root, out)
+    assert findings == []
+    text = (out / "AGENTS.md").read_text(encoding="utf-8")
+    assert text.startswith("> **Nota del paquete de replicación:**")
+    assert text.endswith("# Reglas\n\nTexto original.\n")
+    manifest = (out / "MANIFEST.sha256").read_text(encoding="utf-8")
+    assert hashlib.sha256((out / "AGENTS.md").read_bytes()).hexdigest() in manifest
+
+
 @pytest.mark.parametrize(
     ("rel", "text", "label"),
     [

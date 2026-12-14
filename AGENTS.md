@@ -1,4 +1,9 @@
-> **Nota del paquete de replicación:** Este archivo se conserva tal como se utilizó en el repositorio de desarrollo. Por ello mantiene referencias a archivos internos omitidos (`CLAUDE.md`, `GEMINI.md`, `PROGRESS.md`) y a componentes operativos ajenos al artículo (monitoreo, notificaciones y Docker). Todos los planes, hipótesis y cambios generados por los agentes estuvieron sujetos a la revisión y aprobación explícita de los autores autor.
+> **Nota del paquete de replicación:** Este archivo se conserva tal como se utilizó en el repositorio de desarrollo. Por ello mantiene referencias a archivos internos omitidos (`CLAUDE.md`, `GEMINI.md`, `PROGRESS.md`) y a componentes operativos ajenos al artículo (monitoreo, notificaciones y Docker). Todos los planes, hipótesis y cambios generados por los agentes estuvieron sujetos a la revisión y aprobación explícita de los autores.
+
+# AGENTS.md — Reglas para todos los agentes IA (Claude Code, Antigravity, Gemini)
+
+Este archivo es el reglamento único. `CLAUDE.md` y `GEMINI.md` solo remiten aquí.
+El contrato técnico está en `SPEC.md`; la hoja de ruta, en `PROGRESS.md`.
 
 ## Flujo de trabajo obligatorio
 1. Lee `SPEC.md`, este archivo y `PROGRESS.md` antes de tocar nada.

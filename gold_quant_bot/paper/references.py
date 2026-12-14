@@ -103,6 +103,20 @@ REFERENCES: tuple[RefSpec, ...] = (
             "year": "2017",
         },
     ),
+    # Preprint de arXiv (su DOI es de DataCite, no de Crossref): se verifica en la página de arXiv.
+    RefSpec(
+        "chan_quantcortex",
+        url="https://arxiv.org/abs/2611.39297",
+        entry_type="misc",
+        manual={
+            "author": "Chan, Jimmy and Lee, Kevin",
+            "title": "{QuantCortex}: Auditing Financial ML Backtests with Evaluation Contracts "
+            "and Executable Checks",
+            "year": "2026",
+            "doi": "10.48550/arXiv.2611.39297",
+            "note": "arXiv preprint arXiv:2611.39297",
+        },
+    ),
     RefSpec("harris_numpy", doi="10.1038/s41586-020-2649-2"),
     RefSpec("goldberg_floating", doi="10.1145/103162.103163"),
     RefSpec("demmel_summation", doi="10.1109/tc.2014.2345391"),

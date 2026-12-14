@@ -41,6 +41,7 @@ ALLOWED_DIGIT_PATTERNS = (
     r"\b[Tt]rials?\s+\d(?:\s+(?:to|and)\s+\d)?\b",
     r"\b[Ee]nsayos?\s+\d(?:\s+(?:a|y)\s+\d)?\b",
     r"\bR\d\b",
+    r"\bv\d+\.\d+\b",  # etiqueta del release archivado en Zenodo (v1.0)
 )
 
 
@@ -101,6 +102,7 @@ def body_text(tex: str) -> str:
         "affil",
         "author",
         "pending",
+        "url",  # enlaces al repositorio y DOI: identificadores, no resultados
     ):
         tex = re.sub(r"\\" + cmd + r"\*?(\[[^\]]*\])*\{[^{}]*\}(\{[^{}]*\})?", " ", tex)
     tex = re.sub(r"\\begin\{[^}]*\}(\[[^\]]*\])?|\\end\{[^}]*\}", " ", tex)
